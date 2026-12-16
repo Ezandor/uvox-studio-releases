@@ -1,0 +1,9 @@
+# UVox Studio — downloads
+
+Resin 3D print preparation for Windows: auto-orientation, automatic supports, hollowing,
+calibration and slicing for Elegoo, Anycubic, Phrozen, Creality and more.
+
+**[Download the latest version](../../releases/latest)** · [Website](https://ezandor.github.io/uvox-studio-releases/)
+
+This repository holds the installers and the website only. Its contents are published
+automatically when a new version is released; please don't edit them here.
