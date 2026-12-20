@@ -9,7 +9,7 @@
 <meta name="uvox-releases-repo" content="Ezandor/uvox-studio-releases" />
 <meta property="og:title" content="UVox Studio — resin print preparation" />
 <meta property="og:description" content="Orient, support, hollow, calibrate and slice resin prints in one app." />
-<meta property="og:image" content="assets/img/build-plate.webp" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
 <meta name="theme-color" content="#0a0f1c" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="assets/favicon.ico" sizes="any" />
@@ -381,15 +381,15 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
         <h2>Get UVox Studio</h2>
         <p class="sub" style="font-size:17px">One installer with everything inside. No Python, no setup, and no administrator rights needed.</p>
         <div class="cta" style="justify-content:flex-start">
-          <a class="btn btn-primary btn-lg js-download" href="#">
+          <a class="btn btn-primary btn-lg js-download" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
             Download for Windows
           </a>
         </div>
         <div class="dl-meta js-dl-meta" style="text-align:left">&nbsp;</div>
         <div class="alt-links">
-          <a class="js-portable" href="#">Portable zip (no install)</a>
-          <a class="js-releases" href="#">All versions &amp; release notes</a>
+          <a class="js-portable" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Portable zip (no install)</a>
+          <a class="js-releases" href="https://github.com/Ezandor/uvox-studio-releases/releases">All versions &amp; release notes</a>
         </div>
         <p class="req">Windows 10 (1809 or later) or Windows 11, 64-bit · about 450 MB of disk space · NVIDIA or AMD graphics card optional.</p>
       </div>
@@ -423,7 +423,7 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> UVox Studio</span>
-    <span><a class="js-releases" href="#">Releases</a> · <a href="#download">Download</a> · <a href="#top">Back to top</a></span>
+    <span><a class="js-releases" href="https://github.com/Ezandor/uvox-studio-releases/releases">Releases</a> · <a href="#download">Download</a> · <a href="#top">Back to top</a></span>
   </div>
 </footer>
 
@@ -441,24 +441,58 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
   mainBtns[1] && (mainBtns[1].href = releasesPage);
 
   const mb = (n) => `${Math.round(n / 1048576)} MB`;
-  fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((rel) => {
-      const ver = String(rel.tag_name || "").replace(/^v/i, "");
-      const assets = rel.assets || [];
-      const setup = assets.find((a) => /-win64-setup\.exe$/i.test(a.name));
-      const zip = assets.find((a) => /-win64-portable\.zip$/i.test(a.name));
-      if (setup) mainBtns.forEach((a) => { a.href = setup.browser_download_url; a.setAttribute("download", ""); });
-      if (zip) document.querySelectorAll(".js-portable").forEach((a) => { a.href = zip.browser_download_url; a.textContent = `Portable zip (${mb(zip.size)})`; });
-      const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
-      document.querySelectorAll(".js-dl-meta").forEach((el) => {
-        el.innerHTML = `Version <b>${ver}</b>${setup ? ` · ${mb(setup.size)}` : ""}${date ? ` · ${date}` : ""} · Windows 10 &amp; 11 (64-bit)`;
-      });
-      document.getElementById("heroVersion").textContent = `Version ${ver} is out`;
-    })
+  const isGitHubUrl = (u) => typeof u === "string" && u.startsWith("https://github.com/");
+  const setMeta = (el, ver, setupSize, date) => {
+    el.textContent = "";
+    if (!ver) {
+      el.textContent = "Windows 10 & 11 (64-bit)";
+      return;
+    }
+    el.appendChild(document.createTextNode("Version "));
+    const b = document.createElement("b");
+    b.textContent = ver;
+    el.appendChild(b);
+    let tail = "";
+    if (setupSize) tail += ` · ${mb(setupSize)}`;
+    if (date) tail += ` · ${date}`;
+    tail += " · Windows 10 & 11 (64-bit)";
+    el.appendChild(document.createTextNode(tail));
+  };
+  const applyRelease = (rel) => {
+    const ver = String(rel.tag_name || "").replace(/^v/i, "");
+    const assets = Array.isArray(rel.assets) ? rel.assets : [];
+    const setup = assets.find((a) => a && /-win64-setup\.exe$/i.test(a.name) && isGitHubUrl(a.browser_download_url));
+    const zip = assets.find((a) => a && /-win64-portable\.zip$/i.test(a.name) && isGitHubUrl(a.browser_download_url));
+    if (setup) mainBtns.forEach((a) => { a.href = setup.browser_download_url; a.setAttribute("download", ""); });
+    if (zip) document.querySelectorAll(".js-portable").forEach((a) => { a.href = zip.browser_download_url; a.textContent = `Portable zip (${mb(zip.size)})`; });
+    const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+    document.querySelectorAll(".js-dl-meta").forEach((el) => setMeta(el, ver, setup ? setup.size : 0, date));
+    document.getElementById("heroVersion").textContent = `Version ${ver} is out`;
+  };
+
+  const cacheKey = `uvox_rel_${repo}`;
+  let cached = null;
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.ts && (Date.now() - parsed.ts) < 600000 && parsed.data) cached = parsed.data;
+    }
+  } catch (_e) {}
+
+  (cached
+    ? Promise.resolve(cached)
+    : fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((rel) => {
+          try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: rel })); } catch (_e) {}
+          return rel;
+        })
+  )
+    .then(applyRelease)
     .catch(() => {
       mainBtns.forEach((a, i) => { if (i === 1) a.href = releasesPage; });
-      document.querySelectorAll(".js-dl-meta").forEach((el) => { el.innerHTML = "Windows 10 &amp; 11 (64-bit)"; });
+      document.querySelectorAll(".js-dl-meta").forEach((el) => setMeta(el, "", 0, ""));
     });
 
   // Reveal on scroll
@@ -470,11 +504,34 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
   // Lightbox
   const lb = document.getElementById("lightbox");
   const lbImg = lb.querySelector("img");
-  document.querySelectorAll(".frame[data-full]").forEach((f) => f.addEventListener("click", () => {
-    lbImg.src = f.dataset.full; lbImg.alt = (f.querySelector("img") || {}).alt || ""; lb.classList.add("open");
-  }));
-  lb.addEventListener("click", () => lb.classList.remove("open"));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+  let lbPrevFocus = null;
+  const openLb = (f) => {
+    lbPrevFocus = document.activeElement;
+    lbImg.src = f.dataset.full;
+    lbImg.alt = (f.querySelector("img") || {}).alt || "";
+    lb.classList.add("open");
+    lb.focus();
+  };
+  const closeLb = () => {
+    if (!lb.classList.contains("open")) return;
+    lb.classList.remove("open");
+    if (lbPrevFocus && typeof lbPrevFocus.focus === "function") lbPrevFocus.focus();
+  };
+  lb.setAttribute("tabindex", "-1");
+  document.querySelectorAll(".frame[data-full]").forEach((f) => {
+    f.setAttribute("role", "button");
+    f.setAttribute("tabindex", "0");
+    if (!f.getAttribute("aria-label")) {
+      const alt = (f.querySelector("img") || {}).alt;
+      f.setAttribute("aria-label", alt ? `Enlarge screenshot: ${alt}` : "Enlarge screenshot");
+    }
+    f.addEventListener("click", () => openLb(f));
+    f.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(f); }
+    });
+  });
+  lb.addEventListener("click", closeLb);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 })();
 </script>
 </body>
