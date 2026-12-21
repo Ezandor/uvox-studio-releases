@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>UVox Studio — resin print preparation for Windows</title>
-<meta name="description" content="UVox Studio prepares resin 3D prints: auto-orientation, smart supports, hollowing, calibration and slicing for Elegoo, Anycubic, Phrozen, Creality and more. Download for Windows." />
+<title>UVox Studio: resin print preparation for Windows</title>
+<meta name="description" content="UVox Studio keeps your model library, fixes and reshapes models, then orients, supports, hollows, checks and slices them for Elegoo, Anycubic, Phrozen, Creality and more. Free download for Windows." />
 <!-- The public repository that holds the releases (also the app's update source). -->
 <meta name="uvox-releases-repo" content="Ezandor/uvox-studio-releases" />
-<meta property="og:title" content="UVox Studio — resin print preparation" />
-<meta property="og:description" content="Orient, support, hollow, calibrate and slice resin prints in one app." />
+<meta property="og:title" content="UVox Studio: resin print preparation" />
+<meta property="og:description" content="Your model library, a full model editor, automatic supports and a layer-by-layer check, all in one Windows app." />
 <meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
 <meta name="theme-color" content="#0a0f1c" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -61,7 +61,7 @@ nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
-@media (max-width: 760px) { .nav-links { display: none; } nav .btn { margin-left: auto; } }
+@media (max-width: 1080px) { .nav-links { display: none; } nav .btn { margin-left: auto; } }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; padding: 12px 20px; font-weight: 600; font-size: 15px;
@@ -114,8 +114,9 @@ h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -1px; line-height: 1.1; 
 
 /* workflow */
 .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 48px; counter-reset: step; }
-.flow div { position: relative; padding: 22px 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); text-align: left; }
-.flow div::before { counter-increment: step; content: "0" counter(step); font: 700 12px/1 "Cascadia Code", Consolas, monospace; color: var(--em); letter-spacing: 1px; }
+.flow > a { position: relative; display: block; color: var(--text); transition: border-color .25s, transform .25s; padding: 22px 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); text-align: left; }
+.flow > a::before { counter-increment: step; content: "0" counter(step); font: 700 12px/1 "Cascadia Code", Consolas, monospace; color: var(--em); letter-spacing: 1px; }
+.flow > a:hover { text-decoration: none; border-color: rgba(16, 185, 129, .35); transform: translateY(-2px); }
 .flow h4 { margin: 10px 0 4px; font-size: 16px; }
 .flow p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 @media (max-width: 980px) { .flow { grid-template-columns: repeat(3, 1fr); } }
@@ -125,6 +126,7 @@ h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -1px; line-height: 1.1; 
 .feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; margin-top: 110px; }
 .feature.flip { grid-template-columns: 1.25fr 1fr; }
 .feature.flip .text { order: 2; }
+.feature.wide { grid-template-columns: .85fr 1.5fr; gap: 52px; }
 .feature .text h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.6px; line-height: 1.15; margin: 10px 0 14px; }
 .feature .text p { color: var(--muted); margin: 0 0 18px; font-size: 16.5px; }
 .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -137,7 +139,7 @@ h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -1px; line-height: 1.1; 
 .stack { display: grid; gap: 18px; }
 .stack .frame:nth-child(2) { width: 78%; margin: -70px 0 0 auto; position: relative; }
 @media (max-width: 900px) {
-  .feature, .feature.flip { grid-template-columns: 1fr; gap: 30px; margin-top: 80px; }
+  .feature, .feature.flip, .feature.wide { grid-template-columns: 1fr; gap: 30px; margin-top: 80px; }
   .feature.flip .text { order: 0; }
 }
 
@@ -200,6 +202,47 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
 .lightbox { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 3vw; background: rgba(3, 6, 14, .88); backdrop-filter: blur(6px); cursor: zoom-out; }
 .lightbox.open { display: grid; }
 .lightbox img { max-height: 92vh; width: auto; border-radius: 12px; box-shadow: var(--shadow); }
+
+/* "new" tag beside an eyebrow */
+.tag-new { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; letter-spacing: 1px; vertical-align: 1px;
+  color: #1e1240; background: linear-gradient(120deg, #c4b5fd, #a78bfa); }
+
+/* Model Editor showcase */
+.showcase { margin: 44px auto 0; max-width: 1100px; position: relative; }
+.showcase::before { content: ""; position: absolute; inset: 12% 8% -4%; z-index: -1; filter: blur(70px); opacity: .5;
+  background: radial-gradient(closest-side, rgba(167, 139, 250, .55), transparent), radial-gradient(closest-side at 20% 80%, rgba(16, 185, 129, .45), transparent); }
+.tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+.tab { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; color: var(--muted);
+  background: rgba(148, 163, 184, .06); border: 1px solid var(--line); transition: color .2s, background .2s, border-color .2s; }
+.tab:hover { color: var(--text); }
+.tab.on { color: #03140d; background: var(--em-hi); border-color: transparent; }
+
+.tool-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.tg { padding: 22px 22px 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); transition: border-color .25s, transform .25s; }
+.tg:hover { border-color: rgba(167, 139, 250, .4); transform: translateY(-3px); }
+.tg-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.tg-head h4 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--em-hi); }
+.tg-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, rgba(167, 139, 250, .22), rgba(16, 185, 129, .14)); border: 1px solid rgba(167, 139, 250, .3); }
+.tg-ic svg { width: 19px; height: 19px; stroke: #c4b5fd; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tg p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font: 600 12px/1 "Cascadia Code", Consolas, ui-monospace, monospace; padding: 6px 9px; border-radius: 8px; color: var(--text);
+  background: rgba(7, 11, 22, .6); border: 1px solid var(--line); }
+.fineprint { color: var(--muted); font-size: 14.5px; text-align: center; margin: 26px auto 0; max-width: 720px; }
+@media (max-width: 980px) { .tool-groups { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .tool-groups { grid-template-columns: 1fr; } }
+
+/* what's new */
+.timeline { max-width: 860px; margin: 40px auto 0; display: grid; gap: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 47px; top: 18px; bottom: 18px; width: 2px; background: linear-gradient(var(--em), rgba(167, 139, 250, .2)); }
+.tl { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: start; padding: 14px 0; text-align: left; }
+.tl-ver { position: relative; z-index: 1; justify-self: center; font: 700 13px/1 "Cascadia Code", Consolas, monospace; padding: 8px 10px; border-radius: 10px;
+  color: #03140d; background: var(--em-hi); box-shadow: 0 0 0 6px var(--bg); white-space: nowrap; }
+.tl:not(:first-child) .tl-ver { color: var(--em-hi); background: var(--bg2); border: 1px solid rgba(16, 185, 129, .35); }
+.tl h4 { margin: 2px 0 4px; font-size: 17px; }
+.tl p { margin: 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 560px) { .tl { grid-template-columns: 76px 1fr; gap: 14px; } .timeline::before { left: 37px; } }
 </style>
 </head>
 <body>
@@ -212,9 +255,12 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
       UVox Studio
     </a>
     <div class="nav-links">
-      <a href="#workflow">Workflow</a>
-      <a href="#features">Features</a>
+      <a href="#library">Library</a>
+      <a href="#editor">Model Editor</a>
+      <a href="#supports">Supports</a>
+      <a href="#check">Check &amp; Slice</a>
       <a href="#printers">Printers</a>
+      <a href="#new">What's new</a>
       <a href="#faq">FAQ</a>
     </div>
     <a class="btn btn-primary btn-sm" href="#download">Download</a>
@@ -224,103 +270,192 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
 <header class="hero" id="top">
   <div class="grid-bg"></div>
   <div class="wrap">
-    <span class="pill reveal"><span class="dot"></span><span id="heroVersion">For Windows 10 &amp; 11</span></span>
-    <h1 class="reveal">Resin prints, <span class="grad">ready to print</span> first time.</h1>
-    <p class="lead reveal">UVox Studio orients, supports, hollows and slices your models in one app. It checks every layer before you print, and it can calibrate to your own resin and printer.</p>
+    <span class="pill reveal"><span class="dot"></span><span id="heroVersion">Free for Windows 10 &amp; 11</span></span>
+    <h1 class="reveal">From model folder to <span class="grad">perfect print</span>.</h1>
+    <p class="lead reveal">UVox Studio keeps your model collection tidy, fixes and reshapes models, then orients, supports, hollows and slices them for your printer. It checks every layer before you print. Everything stays on your PC.</p>
     <div class="cta reveal">
       <a class="btn btn-primary btn-lg js-download" href="#download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
         Download for Windows
       </a>
-      <a class="btn btn-lg" href="#features">See what it does</a>
+      <a class="btn btn-lg" href="#tour">Take the tour</a>
     </div>
     <div class="dl-meta reveal js-dl-meta">&nbsp;</div>
   </div>
   <div class="shot-hero reveal" id="heroShot">
     <div class="frame" data-full="assets/img/build-plate.webp">
-      <div class="bar"><i></i><i></i><i></i><span>UVox Studio — Build Plate</span></div>
-      <img src="assets/img/build-plate.webp" width="1920" height="1200" alt="UVox Studio's Build Plate with a trefoil knot on generated tree supports and a raft" fetchpriority="high" />
+      <div class="bar"><i></i><i></i><i></i><span>UVox Studio: Build Plate</span></div>
+      <img src="assets/img/build-plate.webp" width="1600" height="1000" alt="UVox Studio's Build Plate with a trefoil knot on generated tree supports and a raft" fetchpriority="high" />
     </div>
   </div>
   <div class="wrap">
     <div class="stats reveal">
       <div class="stat"><b>40+</b><span>printers built in</span></div>
+      <div class="stat"><b>22</b><span>Model Editor tools</span></div>
       <div class="stat"><b>8</b><span>print file formats</span></div>
-      <div class="stat"><b>GPU</b><span>NVIDIA &amp; AMD acceleration</span></div>
       <div class="stat"><b>100%</b><span>on your PC, no account</span></div>
     </div>
   </div>
 </header>
 
 <main>
-<section id="workflow">
+<section id="tour">
   <div class="wrap center">
-    <div class="eyebrow reveal">Workflow</div>
-    <h2 class="reveal">From model to printer in six steps</h2>
-    <p class="sub reveal">Drop in an STL, OBJ or 3MF. Each step can run on its own, or all at once with Automate.</p>
+    <div class="eyebrow reveal">How it works</div>
+    <h2 class="reveal">One app, from the download folder to the print queue</h2>
+    <p class="sub reveal">Each step works on its own. Or press Automate and let it orient, place and support the whole plate for you.</p>
     <div class="flow reveal">
-      <div><h4>Load</h4><p>Drag models onto the window, or add them from a project.</p></div>
-      <div><h4>Orient</h4><p>Finds the angle with the least peel force, suction and islands.</p></div>
-      <div><h4>Hollow</h4><p>Hollows big parts and cuts drain holes to save resin.</p></div>
-      <div><h4>Support</h4><p>Routes supports around the model to every overhang.</p></div>
-      <div><h4>Check</h4><p>Floating islands, collisions, suction cups and peel area.</p></div>
-      <div><h4>Print</h4><p>Slices straight into your printer's queue folder.</p></div>
+      <a href="#library"><h4>Collect</h4><p>Import files, folders and archives into your Library.</p></a>
+      <a href="#editor"><h4>Edit</h4><p>Repair, cut, join, hollow, sculpt and reshape.</p></a>
+      <a href="#supports"><h4>Orient</h4><p>Finds the angle with the least peel force and suction.</p></a>
+      <a href="#supports"><h4>Support</h4><p>Routes tree supports and a raft to every overhang.</p></a>
+      <a href="#check"><h4>Check</h4><p>Islands, collisions, suction cups and every layer.</p></a>
+      <a href="#printers"><h4>Print</h4><p>Slices straight into your printer's queue.</p></a>
     </div>
   </div>
 </section>
 
-<section id="features" style="padding-top: 0">
+<!-- ============ LIBRARY ============ -->
+<section id="library">
   <div class="wrap">
-    <div class="feature reveal">
+    <div class="feature wide reveal">
       <div class="text">
-        <div class="eyebrow">Automatic supports</div>
+        <div class="eyebrow">Model Library <span class="tag-new">New</span></div>
+        <h3>Every model you own, finally in one place</h3>
+        <p>Point UVox Studio at your downloads, Patreon folders or zip files. It copies them into one tidy Library, groups kits and variants, and shows each model's size, resin, cost and print time before you open it.</p>
+        <ul class="ticks">
+          <li>Import files, folders and .zip, .7z and .rar archives, with watched folders</li>
+          <li>Kits and variants grouped for you: scales, pre-supported, revisions</li>
+          <li>Folders, tags, collections, smart views and fast search</li>
+          <li>Creator, source and licence on every model, with a warning before you print a non-commercial model to sell</li>
+          <li>Space Savers: compressed 3MF and a duplicate finder</li>
+          <li>Safe with cloud folders: it never downloads files just to look at them</li>
+        </ul>
+      </div>
+      <div class="media"><div class="frame" data-full="assets/img/library.webp"><div class="bar"><i></i><i></i><i></i><span>Library</span></div><img src="assets/img/library.webp" width="1600" height="1000" alt="The Model Library with model cards, folders, tags and licence filters" loading="lazy" /></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODEL EDITOR ============ -->
+<section id="editor">
+  <div class="wrap center">
+    <div class="eyebrow reveal">Model Editor <span class="tag-new">Expanded</span></div>
+    <h2 class="reveal">A workshop for your models, built into the slicer</h2>
+    <p class="sub reveal">Fix a broken download, cut a big model to fit, add magnets and joints, texture a surface or bend a pose. Every change is staged first, so you can undo it, then applied to the part on your plate.</p>
+  </div>
+  <div class="wrap">
+    <div class="showcase reveal">
+      <div class="tabs" role="tablist" aria-label="Model Editor screenshots">
+        <button class="tab on" type="button" role="tab" aria-selected="true" data-shot="cage">Cage deform</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-shot="texture">Surface texture</button>
+      </div>
+      <div class="frame" data-full="assets/img/editor-cage.webp" id="editorFrame">
+        <div class="bar"><i></i><i></i><i></i><span id="editorBar">Model Editor: Cage</span></div>
+        <img id="editorImg" src="assets/img/editor-cage.webp" width="1600" height="1000" alt="Model Editor: a vase reshaped with the Cage tool, with the two-column tool dock" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="tool-groups">
+      <div class="tg reveal">
+        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><h4>Cut</h4></div>
+        <p>Plane, symmetry, grid and freeform cuts with alignment keys, cross-sections and Flatten.</p>
+        <div class="chips"><span>Cut</span><span>Section</span><span>Flatten</span></div>
+      </div>
+      <div class="tg reveal">
+        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/></svg></span><h4>Check</h4></div>
+        <p>Calipers, a wall-thickness heatmap, Thicken Thin Areas and printability pins.</p>
+        <div class="chips"><span>Measure</span><span>Inspect</span></div>
+      </div>
+      <div class="tg reveal">
+        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></span><h4>Build</h4></div>
+        <p>Combine parts, add screw holes and nut traps, pins, pegs and ball joints, pair cut halves with magnets, add text and bases, solidify messy meshes and reduce triangles.</p>
+        <div class="chips"><span>Fuse</span><span>Joint</span><span>Pair</span><span>Hardware</span><span>Text</span><span>Base</span><span>Reduce</span><span>Solid</span></div>
+      </div>
+      <div class="tg reveal">
+        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 21v-4"/></svg></span><h4>Print Prep</h4></div>
+        <p>Hollow with an even wall and optional lattice infill, keep areas solid, and cut drain holes where you click or where it suggests.</p>
+        <div class="chips"><span>Hollow</span><span>Drain</span></div>
+      </div>
+      <div class="tg reveal">
+        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><path d="M4 20c4 0 4-4 8-4s4 4 8 4"/><path d="M4 14c4 0 4-4 8-4s4 4 8 4"/><path d="M4 8c4 0 4-4 8-4s4 4 8 4"/></svg></span><h4>Surface</h4></div>
+        <p>Smooth, flatten and pinch brushes, Erase &amp; Fill to remove a detail and patch the hole, and six textures (or your own image) pressed into the surface.</p>
+        <div class="chips"><span>Sculpt</span><span>Erase</span><span>Texture</span></div>
+      </div>
+      <div class="tg reveal">
+        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><path d="M9 15c1-4 5-4 6-6"/></svg></span><h4>Reshape</h4></div>
+        <p>Chamfer and fillet edges, split a part along a line drawn on its surface, bend a zone, or drag a cage of handles to reshape the whole model.</p>
+        <div class="chips"><span>Edges</span><span>Seam</span><span>Bend</span><span>Cage</span></div>
+      </div>
+    </div>
+    <p class="fineprint reveal">Plus Auto Fix: removes floating shards and hidden inner shells, closes holes and fixes flipped faces, then tells you in plain words what it changed.</p>
+  </div>
+</section>
+
+<!-- ============ SUPPORTS ============ -->
+<section id="supports">
+  <div class="wrap">
+    <div class="feature flip violet reveal">
+      <div class="text">
+        <div class="eyebrow">Orientation &amp; supports</div>
         <h3>Supports that find their own way</h3>
-        <p>UVox Studio looks at your model in 3D and finds every overhang, island and thin edge. Each support is then routed around the model to the plate, never through it.</p>
+        <p>UVox Studio tries many angles and scores each for peel area, suction cups and islands. It then finds every overhang and routes each support around the model to the plate, never through it.</p>
         <ul class="ticks">
           <li>Light, medium and heavy tips, set per resin profile</li>
           <li>Tree branches, braces and a raft that holds it all together</li>
-          <li>Support brush, manual supports, columns and fan cones to fine-tune</li>
+          <li>Support brush, manual supports, movable columns and fan cones</li>
+          <li>Auto-place many parts, stack small ones and split across plates</li>
           <li>Breakaway tips that snap off cleanly</li>
         </ul>
       </div>
-      <div class="media"><div class="frame" data-full="assets/img/automate.webp"><img src="assets/img/automate.webp" width="1400" height="690" alt="The Automate window: printer, resin and support profiles with Generate Supports" loading="lazy" /></div></div>
+      <div class="media"><div class="frame" data-full="assets/img/automate.webp"><img src="assets/img/automate.webp" width="879" height="432" alt="The Automate window: printer, resin and support profiles with Generate Supports" loading="lazy" /></div></div>
     </div>
+  </div>
+</section>
 
-    <div class="feature flip violet reveal">
+<!-- ============ CHECK & SLICE ============ -->
+<section id="check">
+  <div class="wrap">
+    <div class="feature reveal">
       <div class="text">
         <div class="eyebrow">Diagnostics</div>
         <h3>Know it'll print before you press Print</h3>
-        <p>Every supported part gets a report: floating islands, support collisions, enclosed suction cups and the peel area of every layer. You also see the print time and resin cost.</p>
+        <p>Every supported part gets a report: floating islands, support collisions, enclosed suction cups and the peel area of every layer, with the print time and resin cost.</p>
         <ul class="ticks">
-          <li>Pass / fail check that each support reaches the model</li>
+          <li>Pass or fail check that every support reaches the model</li>
           <li>Peel-area curve to spot the heaviest layers</li>
-          <li>Ranked orientation candidates you can preview in 3D</li>
+          <li>Ranked orientations you can preview in 3D</li>
           <li>Printability check for thin walls and unsupported edges</li>
         </ul>
       </div>
-      <div class="media"><div class="frame" data-full="assets/img/diagnostics.webp"><img src="assets/img/diagnostics.webp" width="1600" height="1000" alt="Diagnostics: support audit, peel-area profile and orientation candidates" loading="lazy" /></div></div>
-    </div>
-
-    <div class="feature reveal">
-      <div class="text">
-        <div class="eyebrow">Model Editor</div>
-        <h3>Fix and change models without another app</h3>
-        <p>Cut big models to fit with alignment keys, check wall thickness, and repair broken meshes. Your parts stay on the plate while you edit.</p>
-        <ul class="ticks">
-          <li>Plane, symmetry, grid and freeform cuts with alignment keys</li>
-          <li>Wall-thickness heatmap and Thicken Thin Areas</li>
-          <li>Boolean add / subtract, magnet sockets, text and bases</li>
-          <li>Mesh repair and decimation</li>
-        </ul>
-      </div>
-      <div class="media"><div class="frame" data-full="assets/img/model-editor.webp"><img src="assets/img/model-editor.webp" width="1600" height="1000" alt="Model Editor with a plane cut through the model" loading="lazy" /></div></div>
+      <div class="media"><div class="frame" data-full="assets/img/diagnostics.webp"><div class="bar"><i></i><i></i><i></i><span>Diagnostics</span></div><img src="assets/img/diagnostics.webp" width="1600" height="1000" alt="Diagnostics: support audit, peel-area profile and orientation candidates" loading="lazy" /></div></div>
     </div>
 
     <div class="feature flip violet reveal">
       <div class="text">
-        <div class="eyebrow">Printers &amp; queue</div>
+        <div class="eyebrow">Slice Inspector</div>
+        <h3>Look through every layer of the print file</h3>
+        <p>Slice the plate and step through it in 3D or as the 2D screen image. The inspector finds pixel islands, sealed voids and tiny vents, and fixes the common ones in one click.</p>
+        <ul class="ticks">
+          <li>Open any print file, even one made by another slicer</li>
+          <li>Pixel auto-repair for specks and resin traps</li>
+          <li>XY shrinkage and light-bleed compensation, and variable layer heights</li>
+          <li>Convert between print file formats</li>
+        </ul>
+      </div>
+      <div class="media"><div class="frame" data-full="assets/img/slice-inspector.webp"><div class="bar"><i></i><i></i><i></i><span>Slice Inspector</span></div><img src="assets/img/slice-inspector.webp" width="1600" height="1000" alt="Slice Inspector cutting through the sliced plate at layer 977, with telemetry and suggested fixes" loading="lazy" /></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINTERS & QUEUE ============ -->
+<section id="queue">
+  <div class="wrap">
+    <div class="feature reveal">
+      <div class="text">
+        <div class="eyebrow">Printers, queue &amp; projects</div>
         <h3>Every printer, every job, one place</h3>
-        <p>Add the printers you own. Each one gets its own resin profiles and a queue folder, and print files go straight into that queue. Slide jobs from Waiting to Printing to Removed, and the archive keeps the rest.</p>
+        <p>Add the printers you own. Each one gets its own resin profiles and a queue folder, and print files go straight into that queue. Move jobs from Waiting to Printing to Removed, and the archive keeps the rest.</p>
         <ul class="ticks">
           <li>Resin profiles per printer, copied between machines in a click</li>
           <li>Print times and "free at" times for each printer</li>
@@ -336,25 +471,27 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
   </div>
 </section>
 
+<!-- ============ MORE ============ -->
 <section id="more">
   <div class="wrap center">
     <div class="eyebrow reveal">And a lot more</div>
     <h2 class="reveal">Built for people who print a lot</h2>
     <p class="sub reveal">Tools that usually take three apps, a spreadsheet and some guesswork.</p>
     <div class="cards">
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></div><h4>Auto-orientation</h4><p>Tries many angles and scores each for peel area, suction cups, islands and fit in your printer's build volume.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 21v-4"/></svg></div><h4>Hollowing &amp; drain holes</h4><p>Hollows exactly inside the outer surface, with optional lattice infill, and cuts real drain holes. Enclosed cavities are flagged.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h4>Exposure calibration</h4><p>One test plate with many exposure zones. Enter what you see, and set your resin profile's exposure from it.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20V10M12 20V6M17 20v-7"/></svg></div><h4>Support calibration</h4><p>Test plates for tip size, count, height, bracing, angle and penetration. Score the results to get support settings for your resin.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></div><h4>Slice Inspector</h4><p>Open any print file, look through it layer by layer in 3D or 2D, fix stray pixels and convert between formats.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h14M5 16h14"/></svg></div><h4>Precision slicing</h4><p>XY shrinkage and light-bleed compensation, and variable layer heights by zone. Fine detail where it matters, speed where it doesn't.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h4>GPU acceleration</h4><p>NVIDIA (CUDA) and AMD (DirectML / ROCm) graphics cards speed up the heavy maths. The GPU package installs itself, and the CPU always works.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h4>Packing &amp; multi-plate</h4><p>Auto-place many parts on the plate, stack small parts in Z, and split big jobs across several plates.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h4>Fast, even without a GPU</h4><p>12K and 16K slicing up to 50× faster than before, using far less memory. Slice results are reused when you only change exposure times.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h4>GPU acceleration</h4><p>NVIDIA (CUDA) and AMD (DirectML / ROCm) cards speed up the heavy maths. The GPU package installs itself, and the CPU always works.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/><path d="M8 13h8"/></svg></div><h4>Light project files</h4><p>.uvox projects point to models in your Library instead of copying them, or pack everything into one file to share.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h4>Troubleshooting built in</h4><p>Every error has a code that links to Help. A self-test and a one-click support bundle make problems quick to sort out.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div><h4>Updates itself</h4><p>Checks once a day, shows what's new, checks the download's checksum and installs in a click. Your settings and files stay put.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h4>A proper Windows app</h4><p>Its own window, taskbar progress and a flash when a long job finishes. Interface size from 70% to 150%, and shortcut keys you can change.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>Private &amp; offline</h4><p>Everything runs on your computer. No account, no cloud upload, and your models never leave your PC.</p></div>
     </div>
   </div>
 </section>
 
+<!-- ============ PRINTERS ============ -->
 <section id="printers">
   <div class="wrap center">
     <div class="eyebrow reveal">Printers</div>
@@ -370,9 +507,11 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
       <span class="chip"><b>.sl1 / .sl1s</b>Prusa SL1</span>
       <span class="chip"><b>.cbddlp</b>Legacy ChiTu</span>
     </div>
+    <p class="fineprint reveal" style="margin-top:22px">Models in: STL, OBJ and 3MF, from single files, folders or .zip, .7z and .rar archives.</p>
   </div>
 </section>
 
+<!-- ============ DOWNLOAD ============ -->
 <div class="wrap">
   <div class="download reveal" id="download">
     <div class="dl-grid">
@@ -397,13 +536,31 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
         <li>Run the downloaded installer.
           <span class="note">If Windows shows <i>"Windows protected your PC"</i>, click <b>More info → Run anyway</b>. That appears for new apps that aren't code-signed yet.</span></li>
         <li>Start <b>UVox Studio</b> from the Start menu.</li>
-        <li>Add your printer on the Printers page and drop in a model.</li>
+        <li>Add your printer on the Printers page, then import your models into the Library or drop one on the plate.</li>
         <li>Updates arrive by themselves: the app checks once a day and installs new versions in a click.</li>
       </ol>
     </div>
   </div>
 </div>
 
+<!-- ============ WHAT'S NEW ============ -->
+<section id="new">
+  <div class="wrap center">
+    <div class="eyebrow reveal">What's new</div>
+    <h2 class="reveal">Recent releases</h2>
+    <p class="sub reveal">New versions arrive through the app's own updater. Full notes are on the <a class="js-releases" href="https://github.com/Ezandor/uvox-studio-releases/releases">releases page</a>.</p>
+  </div>
+  <div class="wrap timeline">
+    <div class="tl reveal"><span class="tl-ver">0.47</span><div><h4>Edges, seams, bend and cage</h4><p>Chamfer or fillet edges, split a part along a line drawn on it, bend a zone and reshape with cage handles. Hollow and Drain are now Model Editor tools, in a two-column dock with group headings.</p></div></div>
+    <div class="tl reveal"><span class="tl-ver">0.46</span><div><h4>Library, editor and plate tweaks</h4><p>A full-window Library with folders and a 3D preview, an Assembly card for kitbashing, help pictures on every editor tool, and a Support Brush that paints right on the surface.</p></div></div>
+    <div class="tl reveal"><span class="tl-ver">0.45</span><div><h4>Sculpt, Erase &amp; Fill and Texture</h4><p>Smooth, flatten and pinch brushes, a mask, patching that follows the surrounding curve, and six built-in textures or your own image. The installer was also restyled.</p></div></div>
+    <div class="tl reveal"><span class="tl-ver">0.44</span><div><h4>Booleans, hardware and joints</h4><p>Fuse and imprint parts, screw holes, nut traps and inserts, pins, pegs and ball joints, and pairing of cut halves with magnets.</p></div></div>
+    <div class="tl reveal"><span class="tl-ver">0.43</span><div><h4>Cleanup and Solidify</h4><p>Auto Fix clears hidden shells and floating shards. Solidify turns thin, open or messy models into one watertight solid.</p></div></div>
+    <div class="tl reveal"><span class="tl-ver">0.40–0.42</span><div><h4>The Model Library</h4><p>One Library for all your models, with kits, tags, licences, commercial-print warnings, compressed 3MF and a duplicate finder.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
 <section id="faq">
   <div class="wrap center">
     <div class="eyebrow reveal">FAQ</div>
@@ -411,8 +568,10 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
   </div>
   <div class="wrap faq">
     <details class="reveal"><summary>Do I need an account or an internet connection?</summary><p>No. UVox Studio runs entirely on your PC. It only goes online to check for updates (you can turn that off) and, the first time, to download the GPU package if you have an NVIDIA or AMD card.</p></details>
+    <details class="reveal"><summary>Can it take in the models I already have?</summary><p>Yes. Import single files, whole folders or .zip, .7z and .rar archives. Copy or move them into the Library, and set up watched folders so it asks about new downloads. Kits and variants are grouped for you.</p></details>
+    <details class="reveal"><summary>Does the Model Editor change my original files?</summary><p>No. Edits are staged, then applied to the part on your Build Plate. Your Library files stay as they are, unless you choose Save Copy to Library or Download STL.</p></details>
     <details class="reveal"><summary>Why does Windows warn me when I install it?</summary><p>Windows SmartScreen warns about new apps that aren't signed with a paid code-signing certificate. Click <b>More info → Run anyway</b>. Each release lists the SHA-256 checksum of every file, and the app checks updates against it before installing.</p></details>
-    <details class="reveal"><summary>Where are my files kept?</summary><p>Printer queues, projects, the archive and logs are in <span class="mono">Documents\UVox Studio</span>. Settings, caches and job files are in <span class="mono">%LOCALAPPDATA%\UVox Studio</span>. Updating keeps all of them. Uninstalling always keeps <span class="mono">Documents\UVox Studio</span>, and asks before removing the settings and caches (the default is to keep them).</p></details>
+    <details class="reveal"><summary>Where are my files kept?</summary><p>Your Library, printer queues, projects, the archive and logs are in the <span class="mono">UVox Studio</span> folder in Documents, which you can move to any drive in General Settings. Settings, caches and job files are in <span class="mono">%LOCALAPPDATA%\UVox Studio</span>. Updating keeps all of them. Uninstalling always keeps the <span class="mono">UVox Studio</span> folder, and asks before removing the settings and caches (the default is to keep them).</p></details>
     <details class="reveal"><summary>Does it work with my printer?</summary><p>If your printer uses one of the file formats above, yes. Over 40 popular models are built in. For anything else, choose Custom Printer and enter the build volume and screen resolution.</p></details>
     <details class="reveal"><summary>Do I need a graphics card?</summary><p>No. Every step runs on the CPU using all its cores. An NVIDIA or AMD card with 1 GB or more makes orienting, supports and slicing faster.</p></details>
     <details class="reveal"><summary>How do updates work?</summary><p>Once a day the app looks for a new version and lets you know. Download &amp; Install checks the file, closes the app, installs the update and starts it again, keeping your settings.</p></details>
@@ -532,6 +691,27 @@ footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wr
   });
   lb.addEventListener("click", closeLb);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+})();
+</script>
+<script>
+(() => {
+  // Model Editor screenshot tabs
+  const shots = {
+    cage: { src: "assets/img/editor-cage.webp", bar: "Model Editor: Cage", alt: "Model Editor: a vase reshaped with the Cage tool, with the two-column tool dock" },
+    texture: { src: "assets/img/editor-texture.webp", bar: "Model Editor: Texture", alt: "Model Editor: a sphere with the Scales texture pressed into its surface" },
+  };
+  const frame = document.getElementById("editorFrame");
+  const img = document.getElementById("editorImg");
+  const bar = document.getElementById("editorBar");
+  document.querySelectorAll(".showcase .tab").forEach((t) => {
+    t.addEventListener("click", () => {
+      const s = shots[t.dataset.shot];
+      if (!s) return;
+      document.querySelectorAll(".showcase .tab").forEach((o) => { o.classList.toggle("on", o === t); o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+      img.src = s.src; img.alt = s.alt; bar.textContent = s.bar; frame.dataset.full = s.src;
+      frame.setAttribute("aria-label", `Enlarge screenshot: ${s.alt}`);
+    });
+  });
 })();
 </script>
 </body>
