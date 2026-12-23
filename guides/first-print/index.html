@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Built by site/_src/build_site.py: edit the files in site/_src/, not this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your first resin print, step by step | UVox Studio</title>
+<meta name="description" content="Make your first resin print: add your printer and resin, load a model, add supports, check it, slice it and print, with fixes for common failures." />
+<link rel="canonical" href="https://ezandor.github.io/uvox-studio-releases/guides/first-print/" />
+<!-- The public repository that holds the releases (also the app's update source). -->
+<meta name="uvox-releases-repo" content="Ezandor/uvox-studio-releases" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="UVox Studio" />
+<meta property="og:title" content="Your first resin print, step by step | UVox Studio" />
+<meta property="og:description" content="Make your first resin print: add your printer and resin, load a model, add supports, check it, slice it and print, with fixes for common failures." />
+<meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/guides/first-print/" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0a0f1c" />
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../../assets/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="../../assets/site.css?v=d9c27075" />
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="UVox Studio home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".95"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs><path d="M11 1.5h10l-3 9h-4z" fill="url(#beam)"/><path d="M16 9.5 27 15.5 16 21.5 5 15.5z" fill="#6ee7b7"/><path d="M5 15.5 16 21.5V31L5 25z" fill="#10b981"/><path d="M27 15.5 16 21.5V31L27 25z" fill="#047857"/></svg>
+      UVox Studio
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../../features/">Features</a>
+      <a href="../../printers/">Printers</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../guides/" aria-current="true">Guides</a>
+      <a href="../../download/#new">What&#x27;s new</a>
+      <a href="../../contact/">Contact</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="../../download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 7h16M4 12h16M4 17h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../../guides/">Guides</a></p>
+    <h1>Your first print</h1>
+    <p class="lead">Add your printer, load a model, support it and send it to print. Pick something small for the first one, so you find out quickly if a setting needs changing.</p>
+  </div>
+</header>
+
+<article class="wrap guide">
+  <aside class="note warn"><b>Before you touch any resin</b><p>Uncured resin irritates skin and eyes. Wear nitrile gloves and eye protection, work somewhere with fresh air, and follow the safety sheet for your resin.</p></aside>
+
+  <p>You need UVox Studio <a href="../../download/">installed</a>, a resin printer that is set up and levelled, and a model as an STL, OBJ or 3MF file.</p>
+
+  <ol class="walk">
+    <li id="printer">
+      <h2>Add your printer</h2>
+      <p>Open <b>Printers</b> at the top and press <b>Add Printer</b>. Search for your model, click it and answer Yes. This sets the size of the build plate, the screen resolution and the file type.</p>
+      <p>Can't find it? <a href="../../printers/">Check the printer list</a> for what to do.</p>
+    </li>
+    <li id="resin">
+      <h2>Choose your resin</h2>
+      <p>Click your printer, then press <b>Manufacturer Settings…</b> and look for your resin. <b>Add</b> makes a profile from the settings its maker published.</p>
+      <p>If it isn't there, use the profile you already have. Set <b>Normal Exposure</b> and <b>Bottom Exposure</b> to the times on the bottle or the maker's website for your printer, then press <b>Save Changes</b>.</p>
+    </li>
+    <li id="model">
+      <h2>Load a model</h2>
+      <p>Go to <b>Build Plate</b> and drag your file onto the window.</p>
+      <p>If the model came with supports, UVox Studio may ask what to do with them. Choose <b>Keep as is</b> to print it the way its creator set it up. You can then go straight to step 7.</p>
+      <figure class="frame" data-full="../../assets/img/build-plate.webp"><img src="../../assets/img/build-plate.webp" width="1600" height="1000" alt="The Build Plate page with a supported model on the plate and the Parts list on the right" loading="lazy" /></figure>
+    </li>
+    <li id="hollow">
+      <h2>Hollow it, if it's big and solid</h2>
+      <p>Skip this for miniatures and other small models. Hollowing a large one saves resin and makes it pull less on the plate. Do it before adding supports, because hollowing removes them.</p>
+      <ol class="sub-steps">
+        <li>Pick <b>Rot</b> on the left and press <b>Auto Rotate Now</b>, so the holes end up in the right place.</li>
+        <li>Pick <b>Hole</b>, leave the wall at 2 mm and press <b>Hollow Model</b>.</li>
+        <li>Press <b>Auto-Place at Suction Vents</b>, or <b>Place Hole</b> and click low down on the model.</li>
+        <li>Press <b>Cut Drain Holes</b>. Without a hole, liquid resin stays trapped inside.</li>
+      </ol>
+    </li>
+    <li id="supports">
+      <h2>Add supports</h2>
+      <p>Press <b>Automate</b> above the Parts list. Check that your printer and resin are chosen, leave <b>Auto-Orient Parts</b> ticked and press <b>Generate Supports</b>. UVox Studio turns the model to a good angle and builds the supports.</p>
+      <figure class="frame" data-full="../../assets/img/automate.webp"><img src="../../assets/img/automate.webp" width="879" height="432" alt="The Automate window, with printer, resin and support profile on the left and Generate Supports on the right" loading="lazy" /></figure>
+    </li>
+    <li id="check">
+      <h2>Check it</h2>
+      <p>Open <b>Diagnostics</b>. You want to see <b>PASS</b>, with no floating islands. An island is a spot that starts printing with nothing under it, so it can break off into the resin.</p>
+      <p>If <b>Suction Vents</b> lists anything, press <b>Place Holes</b>, cut the holes on the Build Plate, then generate the supports again.</p>
+    </li>
+    <li id="file">
+      <h2>Make the print file</h2>
+      <p>Press <b>Create Print File</b>. Pick your printer and resin, look over the print time and resin estimate, then press <b>Slice &amp; Send</b>.</p>
+      <p>The file is saved in your printer's folder on this computer. It isn't sent to the printer itself.</p>
+      <figure class="frame narrow" data-full="../../assets/img/print-file.webp"><img src="../../assets/img/print-file.webp" width="1000" height="1004" alt="The Generate Print File window, with the printer, the resin, an estimate and the Slice &amp; Send button" loading="lazy" /></figure>
+    </li>
+    <li id="print">
+      <h2>Print it</h2>
+      <p>Open <b>Print Queue</b> and press <b>Open Folder</b>. Copy the file to a USB stick, put it in your printer and start the print there. Then slide the job to <b>Printing</b>, so the queue can show when it should finish.</p>
+    </li>
+    <li id="finish">
+      <h2>Take it off, wash and cure</h2>
+      <p>With gloves on, remove the model, wash off the liquid resin and cure it under UV light. Follow your resin maker's instructions, as the washing liquid and times differ. Then slide the job to <b>Removed</b>.</p>
+      <p>Never pour resin, or liquid you washed prints in, down the drain.</p>
+    </li>
+  </ol>
+
+  <h2 id="problems">If it didn't work</h2>
+  <div class="faq">
+    <details><summary>Nothing stuck to the plate</summary><p>Level the plate again first. If that doesn't help, raise <b>Bottom Exposure</b> a little.</p></details>
+    <details><summary>Details are soft, thin or missing</summary><p>The layers are probably under-cured. Raise <b>Normal Exposure</b> in small steps, or <a href="../../guides/exposure/">run an exposure test</a>.</p></details>
+    <details><summary>Details are swollen and holes have closed up</summary><p>The layers are probably over-cured. Lower <b>Normal Exposure</b> in small steps.</p></details>
+    <details><summary>The model came away from its supports</summary><p>Try a different angle, or use the Support Brush to paint <b>Force</b> where it needs more. If it always fails at the same height, look at the <b>Peel-Area Curve</b> in Diagnostics: a peak there means a large layer is pulling hard. If it happens with several models, <a href="../../guides/support-test/">run a support test</a>.</p></details>
+  </div>
+
+  <h2 id="next">What to do next: find your exact exposure</h2>
+  <p>Published times are only a starting point. One test print shows you the best time for your own printer and resin, and it's worth doing before you print anything big. <a href="../../guides/exposure/">Find your exact exposure</a> takes you through it.</p>
+</article>
+
+<div class="wrap">
+  <div class="download center">
+    <h2>Ready to try it?</h2>
+    <p class="sub">Free for Windows and Linux, with no account.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="../../download/">Download UVox Studio</a></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> UVox Studio</span>
+    <span class="foot-links"><a href="../../features/">Features</a><a href="../../printers/">Printers</a><a href="../../compare/">Compare</a><a href="../../guides/">Guides</a><a href="../../download/">Download</a><a href="../../download/#new">What's new</a><a href="../../contact/">Contact</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot" tabindex="-1"><img alt="" /></div>
+<script src="../../assets/site.js?v=ec669d90"></script>
+</body>
+</html>

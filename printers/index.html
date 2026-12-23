@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!-- Built by site/_src/build_site.py: edit the files in site/_src/, not this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Supported resin printers: Elegoo, Anycubic, Phrozen, Creality | UVox Studio</title>
+<meta name="description" content="Check whether UVox Studio works with your resin printer. Search over 100 built-in printers by name, with build volume, screen resolution, pixel size and print file type." />
+<link rel="canonical" href="https://ezandor.github.io/uvox-studio-releases/printers/" />
+<!-- The public repository that holds the releases (also the app's update source). -->
+<meta name="uvox-releases-repo" content="Ezandor/uvox-studio-releases" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="UVox Studio" />
+<meta property="og:title" content="Supported resin printers: Elegoo, Anycubic, Phrozen, Creality | UVox Studio" />
+<meta property="og:description" content="Check whether UVox Studio works with your resin printer. Search over 100 built-in printers by name, with build volume, screen resolution, pixel size and print file type." />
+<meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/printers/" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0a0f1c" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="../assets/site.css?v=d9c27075" />
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="UVox Studio home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".95"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs><path d="M11 1.5h10l-3 9h-4z" fill="url(#beam)"/><path d="M16 9.5 27 15.5 16 21.5 5 15.5z" fill="#6ee7b7"/><path d="M5 15.5 16 21.5V31L5 25z" fill="#10b981"/><path d="M27 15.5 16 21.5V31L27 25z" fill="#047857"/></svg>
+      UVox Studio
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../features/">Features</a>
+      <a href="../printers/" aria-current="page">Printers</a>
+      <a href="../compare/">Compare</a>
+      <a href="../guides/">Guides</a>
+      <a href="../download/#new">What&#x27;s new</a>
+      <a href="../contact/">Contact</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="../download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 7h16M4 12h16M4 17h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <h1>Does it work with your printer?</h1>
+    <p class="lead">UVox Studio has 107 printers from 15 brands built in. Type yours to check.</p>
+    <div class="finder">
+      <label>Printer<input id="prnSearch" type="search" placeholder="e.g. Saturn 4 Ultra" autocomplete="off" spellcheck="false" /></label>
+      <label>Brand<select id="prnBrand"><option value="">All brands</option><option value="Elegoo">Elegoo</option><option value="Anycubic">Anycubic</option><option value="Phrozen">Phrozen</option><option value="Creality">Creality</option><option value="UniFormation">UniFormation</option><option value="Apex-Maker">Apex-Maker</option><option value="EPAX">EPAX</option><option value="HeyGears">HeyGears</option><option value="Kelant">Kelant</option><option value="Kingroon">Kingroon</option><option value="Nova3D">Nova3D</option><option value="Peopoly">Peopoly</option><option value="Prusa">Prusa</option><option value="QIDI Tech">QIDI Tech</option><option value="Wanhao">Wanhao</option></select></label>
+      <label>File type<select id="prnType"><option value="">All types</option><option value="ctb">.ctb</option><option value="goo">.goo</option><option value="sl1s">.sl1s</option><option value="cbddlp">.cbddlp</option><option value="pwmo">.pwmo</option><option value="pwma">.pwma</option><option value="pwmx">.pwmx</option><option value="pm3n">.pm3n</option><option value="px6s">.px6s</option><option value="pm4n">.pm4n</option><option value="pm5s">.pm5s</option><option value="m5sp">.m5sp</option><option value="pm4u">.pm4u</option><option value="pm7">.pm7</option><option value="pwsz">.pwsz</option><option value="pm7m">.pm7m</option><option value="cxdlp">.cxdlp</option><option value="cxdlpv4">.cxdlpv4</option></select></label>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="prn-count" id="prnCount" role="status">107 printers</p>
+  <table class="prn-table" id="prnTable">
+    <thead><tr><th scope="col">Printer</th><th scope="col">Build volume (mm)</th><th scope="col">Screen (pixels)</th><th scope="col">Pixel size (µm)</th><th scope="col">Resin settings</th><th scope="col">File type</th></tr></thead>
+<tbody data-brand="Elegoo">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Elegoo</th></tr>
+<tr data-type="goo"><th scope="row">Jupiter 2</th><td class="vol">302 × 162 × 300<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">20 × 26<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="ctb"><th scope="row">Jupiter / Jupiter SE</th><td class="vol">278 × 156 × 300<i> mm</i></td><td class="res">5448 × 3064</td><td class="px">51<i> µm</i></td><td class="set">6<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Mars 2</th><td class="vol">129 × 80 × 150<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">51<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Mars 2 Pro</th><td class="vol">129 × 80 × 160<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">51<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Mars 3 / 3 Pro</th><td class="vol">143 × 90 × 175<i> mm</i></td><td class="res">4098 × 2560</td><td class="px">35<i> µm</i></td><td class="set">3<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="goo"><th scope="row">Mars 4</th><td class="vol">153 × 78 × 175<i> mm</i></td><td class="res">8520 × 4320</td><td class="px">18<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Mars 4 DLP</th><td class="vol">133 × 75 × 150<i> mm</i></td><td class="res">2560 × 1440</td><td class="px">52<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Mars 4 Max</th><td class="vol">196 × 122 × 150<i> mm</i></td><td class="res">5760 × 3600</td><td class="px">34<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Mars 4 Ultra</th><td class="vol">153 × 78 × 165<i> mm</i></td><td class="res">8520 × 4320</td><td class="px">18<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Mars 5</th><td class="vol">143 × 90 × 150<i> mm</i></td><td class="res">4098 × 2560</td><td class="px">35<i> µm</i></td><td class="set">3<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Mars 5 Ultra</th><td class="vol">153 × 78 × 165<i> mm</i></td><td class="res">8520 × 4320</td><td class="px">18<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="ctb"><th scope="row">Mars / Mars Pro</th><td class="vol">120 × 68 × 155<i> mm</i></td><td class="res">2560 × 1440</td><td class="px">47<i> µm</i></td><td class="set">8<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Mars C</th><td class="vol">120 × 68 × 155<i> mm</i></td><td class="res">2560 × 1440</td><td class="px">47<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Saturn</th><td class="vol">192 × 120 × 200<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Saturn 2</th><td class="vol">219 × 123 × 250<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">28<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="goo"><th scope="row">Saturn 3</th><td class="vol">219 × 123 × 250<i> mm</i></td><td class="res">11520 × 5120</td><td class="px">19 × 24<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Saturn 3 Ultra</th><td class="vol">219 × 123 × 260<i> mm</i></td><td class="res">11520 × 5120</td><td class="px">19 × 24<i> µm</i></td><td class="set">3<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Saturn 4</th><td class="vol">219 × 123 × 220<i> mm</i></td><td class="res">11520 × 5120</td><td class="px">19 × 24<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Saturn 4 Ultra 12K</th><td class="vol">219 × 123 × 220<i> mm</i></td><td class="res">11520 × 5120</td><td class="px">19 × 24<i> µm</i></td><td class="set">9<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="goo"><th scope="row">Saturn 4 Ultra 16K</th><td class="vol">212 × 118 × 220<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">14 × 19<i> µm</i></td><td class="set">8<i> resin settings</i></td><td class="type"><code>.goo</code></td></tr>
+<tr data-type="ctb"><th scope="row">Saturn 8K</th><td class="vol">219 × 123 × 210<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">29<i> µm</i></td><td class="set">5<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Saturn S</th><td class="vol">196 × 122 × 210<i> mm</i></td><td class="res">4098 × 2560</td><td class="px">48<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="Anycubic">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Anycubic</th></tr>
+<tr data-type="pwmo"><th scope="row">Photon Mono</th><td class="vol">130 × 80 × 165<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">51<i> µm</i></td><td class="set">1<i> resin settings</i></td><td class="type"><code>.pwmo</code></td></tr>
+<tr data-type="pm3n"><th scope="row">Photon Mono 2</th><td class="vol">143 × 89 × 165<i> mm</i></td><td class="res">4096 × 2560</td><td class="px">35<i> µm</i></td><td class="set">8<i> resin settings</i></td><td class="type"><code>.pm3n</code></td></tr>
+<tr data-type="pm4n"><th scope="row">Photon Mono 4</th><td class="vol">153 × 87 × 165<i> mm</i></td><td class="res">9024 × 5120</td><td class="px">17<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.pm4n</code></td></tr>
+<tr data-type="pm4u"><th scope="row">Photon Mono 4 Ultra</th><td class="vol">153 × 87 × 165<i> mm</i></td><td class="res">9024 × 5120</td><td class="px">17<i> µm</i></td><td class="set">3<i> resin settings</i></td><td class="type"><code>.pm4u</code></td></tr>
+<tr data-type="pwma"><th scope="row">Photon Mono 4K</th><td class="vol">132 × 80 × 165<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">35<i> µm</i></td><td class="set">8<i> resin settings</i></td><td class="type"><code>.pwma</code></td></tr>
+<tr data-type="pm5s"><th scope="row">Photon Mono M5s</th><td class="vol">218 × 123 × 200<i> mm</i></td><td class="res">11520 × 5120</td><td class="px">19 × 24<i> µm</i></td><td class="set">3<i> resin settings</i></td><td class="type"><code>.pm5s</code></td></tr>
+<tr data-type="m5sp"><th scope="row">Photon Mono M5s Pro</th><td class="vol">223 × 126 × 200<i> mm</i></td><td class="res">13312 × 5120</td><td class="px">17 × 25<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.m5sp</code></td></tr>
+<tr data-type="pm7"><th scope="row">Photon Mono M7</th><td class="vol">224 × 126 × 230<i> mm</i></td><td class="res">13312 × 5120</td><td class="px">17 × 25<i> µm</i></td><td class="set">3<i> resin settings</i></td><td class="type"><code>.pm7</code></td></tr>
+<tr data-type="pm7m"><th scope="row">Photon Mono M7 Max</th><td class="vol">298 × 164 × 300<i> mm</i></td><td class="res">6480 × 3600</td><td class="px">46<i> µm</i></td><td class="set">2<i> resin settings</i></td><td class="type"><code>.pm7m</code></td></tr>
+<tr data-type="pwsz"><th scope="row">Photon Mono M7 Pro</th><td class="vol">223 × 126 × 230<i> mm</i></td><td class="res">13312 × 5120</td><td class="px">17 × 25<i> µm</i></td><td class="set">5<i> resin settings</i></td><td class="type"><code>.pwsz</code></td></tr>
+<tr data-type="pwmx"><th scope="row">Photon Mono X</th><td class="vol">192 × 120 × 245<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">1<i> resin settings</i></td><td class="type"><code>.pwmx</code></td></tr>
+<tr data-type="px6s"><th scope="row">Photon Mono X 6Ks</th><td class="vol">196 × 122 × 200<i> mm</i></td><td class="res">5760 × 3600</td><td class="px">34<i> µm</i></td><td class="set">8<i> resin settings</i></td><td class="type"><code>.px6s</code></td></tr>
+</tbody>
+<tbody data-brand="Phrozen">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Phrozen</th></tr>
+<tr data-type="cbddlp"><th scope="row">Shuffle XL Lite</th><td class="vol">190 × 120 × 200<i> mm</i></td><td class="res">2560 × 1600</td><td class="px">75<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cbddlp</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic 4K</th><td class="vol">134 × 75 × 200<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">35<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mega 8K</th><td class="vol">330 × 185 × 400<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">43<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mega 8K S</th><td class="vol">330 × 185 × 300<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">43<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mega 8K V2</th><td class="vol">330 × 185 × 400<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">43<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mighty 4K</th><td class="vol">200 × 125 × 220<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">52<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mighty 8K</th><td class="vol">218 × 123 × 235<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">28<i> µm</i></td><td class="set">4<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mighty 12K</th><td class="vol">218 × 123 × 235<i> mm</i></td><td class="res">11520 × 5120</td><td class="px">19 × 24<i> µm</i></td><td class="set">3<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mighty Revo 14K</th><td class="vol">223 × 126 × 235<i> mm</i></td><td class="res">13320 × 5120</td><td class="px">17 × 25<i> µm</i></td><td class="set">7<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mighty Revo 16K</th><td class="vol">212 × 118 × 235<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">14 × 19<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mini 4K</th><td class="vol">134 × 75 × 130<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">35<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mini 8K</th><td class="vol">165 × 72 × 180<i> mm</i></td><td class="res">7500 × 3240</td><td class="px">22<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Sonic Mini 8K S</th><td class="vol">165 × 72 × 170<i> mm</i></td><td class="res">7536 × 3240</td><td class="px">22<i> µm</i></td><td class="set">7<i> resin settings</i></td><td class="type"><code>.ctb</code> <a class="unsure" href="#unsure">Check first</a></td></tr>
+</tbody>
+<tbody data-brand="Creality">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Creality</th></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-LITE</th><td class="vol">192 × 120 × 200<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="cxdlpv4"><th scope="row">HALOT-MAGE</th><td class="vol">228 × 128 × 230<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">30<i> µm</i></td><td class="set">1<i> resin settings</i></td><td class="type"><code>.cxdlpv4</code></td></tr>
+<tr data-type="cxdlpv4"><th scope="row">HALOT-MAGE Pro</th><td class="vol">228 × 128 × 230<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">30<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlpv4</code> <a class="unsure" href="#unsure">Check first</a></td></tr>
+<tr data-type="cxdlpv4"><th scope="row">HALOT-MAGE S</th><td class="vol">223 × 126 × 230<i> mm</i></td><td class="res">13320 × 5120</td><td class="px">17 × 25<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlpv4</code> <a class="unsure" href="#unsure">Check first</a></td></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-MAX</th><td class="vol">293 × 165 × 300<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">76<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-ONE</th><td class="vol">128 × 81 × 160<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-ONE Plus</th><td class="vol">173 × 102 × 160<i> mm</i></td><td class="res">4320 × 2560</td><td class="px">40<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-ONE Pro</th><td class="vol">130 × 122 × 160<i> mm</i></td><td class="res">2560 × 2400</td><td class="px">51<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-RAY</th><td class="vol">198 × 123 × 210<i> mm</i></td><td class="res">5760 × 3600</td><td class="px">34<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-SKY</th><td class="vol">192 × 120 × 200<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="cxdlp"><th scope="row">HALOT-SKY 2022</th><td class="vol">198 × 123 × 200<i> mm</i></td><td class="res">5760 × 3600</td><td class="px">34<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.cxdlp</code></td></tr>
+<tr data-type="ctb"><th scope="row">LD-002H</th><td class="vol">130 × 82 × 160<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">51<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">LD-002R</th><td class="vol">119 × 65 × 160<i> mm</i></td><td class="res">2560 × 1440</td><td class="px">47<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">LD-006</th><td class="vol">192 × 120 × 245<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="UniFormation">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">UniFormation</th></tr>
+<tr data-type="ctb"><th scope="row">GK3 / GK3 Pro</th><td class="vol">211 × 118 × 240<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">14 × 19<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">GK3 Ultra</th><td class="vol">300 × 160 × 300<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">20 × 26<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">GKtwo</th><td class="vol">228 × 128 × 245<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">30<i> µm</i></td><td class="set">1<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="Apex-Maker">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Apex-Maker</th></tr>
+<tr data-type="ctb"><th scope="row">X1</th><td class="vol">353 × 199 × 400<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">46<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="EPAX">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">EPAX</th></tr>
+<tr data-type="ctb"><th scope="row">DX1 PRO</th><td class="vol">143 × 90 × 155<i> mm</i></td><td class="res">4098 × 2560</td><td class="px">35<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">DX10 Pro 5K</th><td class="vol">221 × 130 × 120<i> mm</i></td><td class="res">4920 × 2880</td><td class="px">45<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">DX10 Pro 8K</th><td class="vol">219 × 123 × 120<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">28<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">E6 Mono</th><td class="vol">128 × 81 × 155<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">E10 4K Mono</th><td class="vol">192 × 120 × 250<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">E10 5K</th><td class="vol">216 × 135 × 250<i> mm</i></td><td class="res">4920 × 2880</td><td class="px">45<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">E10 8K</th><td class="vol">219 × 123 × 250<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">28<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">E10-16K</th><td class="vol">211 × 118 × 240<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">14 × 19<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X1</th><td class="vol">115 × 65 × 155<i> mm</i></td><td class="res">2560 × 1440</td><td class="px">47<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X1-4KS</th><td class="vol">143 × 90 × 155<i> mm</i></td><td class="res">4098 × 2560</td><td class="px">35<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X1K</th><td class="vol">131 × 83 × 155<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">51<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X10 2K Color</th><td class="vol">216 × 135 × 250<i> mm</i></td><td class="res">2560 × 1600</td><td class="px">85<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X10 4K Mono</th><td class="vol">192 × 120 × 250<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X10 5K</th><td class="vol">216 × 135 × 250<i> mm</i></td><td class="res">4920 × 2880</td><td class="px">45<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X10 8K</th><td class="vol">219 × 123 × 250<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">28<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X10-16K</th><td class="vol">211 × 118 × 250<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">14 × 19<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X133 4K Mono</th><td class="vol">293 × 165 × 400<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">76<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X133 6K</th><td class="vol">288 × 162 × 400<i> mm</i></td><td class="res">5760 × 3240</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X133 7K</th><td class="vol">298 × 166 × 400<i> mm</i></td><td class="res">6480 × 3600</td><td class="px">46<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X156 4K Color</th><td class="vol">345 × 194 × 400<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">90<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">X160 8K</th><td class="vol">353 × 199 × 400<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">46<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="HeyGears">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">HeyGears</th></tr>
+<tr data-type="ctb"><th scope="row">UltraCraft Reflex / RS</th><td class="vol">219 × 123 × 230<i> mm</i></td><td class="res">11520 × 5120</td><td class="px">19 × 24<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code> <a class="unsure" href="#unsure">Check first</a></td></tr>
+</tbody>
+<tbody data-brand="Kelant">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Kelant</th></tr>
+<tr data-type="ctb"><th scope="row">S400</th><td class="vol">192 × 120 × 200<i> mm</i></td><td class="res">2560 × 1600</td><td class="px">75<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">S500 4K Mono</th><td class="vol">192 × 120 × 200<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="Kingroon">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Kingroon</th></tr>
+<tr data-type="ctb"><th scope="row">KP6</th><td class="vol">129 × 82 × 180<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">51<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="Nova3D">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Nova3D</th></tr>
+<tr data-type="ctb"><th scope="row">Whale3 Pro</th><td class="vol">228 × 128 × 260<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">30<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Whale3 SE</th><td class="vol">228 × 128 × 260<i> mm</i></td><td class="res">7680 × 4320</td><td class="px">30<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Whale3 Super 14K</th><td class="vol">223 × 126 × 260<i> mm</i></td><td class="res">13320 × 5120</td><td class="px">17 × 25<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Whale3 Ultra 14K</th><td class="vol">223 × 126 × 250<i> mm</i></td><td class="res">13320 × 5120</td><td class="px">17 × 25<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Whale4 Ultra 16K</th><td class="vol">212 × 118 × 220<i> mm</i></td><td class="res">15120 × 6230</td><td class="px">14 × 19<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="Peopoly">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Peopoly</th></tr>
+<tr data-type="ctb"><th scope="row">Phenom</th><td class="vol">276 × 155 × 400<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">72<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Phenom L</th><td class="vol">346 × 194 × 400<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">90<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Phenom Noir</th><td class="vol">293 × 165 × 400<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">76<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Phenom Prime</th><td class="vol">276 × 155 × 400<i> mm</i></td><td class="res">5448 × 3064</td><td class="px">51<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Phenom XXL</th><td class="vol">527 × 296 × 550<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">137<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Phenom XXL V2 (ChiTuBox)</th><td class="vol">527 × 296 × 550<i> mm</i></td><td class="res">3840 × 2160</td><td class="px">137<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="Prusa">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Prusa</th></tr>
+<tr data-type="sl1s"><th scope="row">SL1</th><td class="vol">120 × 68 × 150<i> mm</i></td><td class="res">2560 × 1440</td><td class="px">47<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.sl1s</code></td></tr>
+<tr data-type="sl1s"><th scope="row">SL1S SPEED</th><td class="vol">127 × 80 × 150<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.sl1s</code></td></tr>
+</tbody>
+<tbody data-brand="QIDI Tech">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">QIDI Tech</th></tr>
+<tr data-type="ctb"><th scope="row">i-box mono</th><td class="vol">192 × 120 × 200<i> mm</i></td><td class="res">3840 × 2400</td><td class="px">50<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">s-box</th><td class="vol">215 × 130 × 200<i> mm</i></td><td class="res">2560 × 1600</td><td class="px">85<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+<tr data-type="ctb"><th scope="row">Shadow 5.5 S</th><td class="vol">115 × 65 × 150<i> mm</i></td><td class="res">2560 × 1440</td><td class="px">47<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+<tbody data-brand="Wanhao">
+<tr class="brand-row"><th colspan="6" scope="rowgroup">Wanhao</th></tr>
+<tr data-type="ctb"><th scope="row">CGR Mini Mono</th><td class="vol">130 × 82 × 200<i> mm</i></td><td class="res">2560 × 1620</td><td class="px">51<i> µm</i></td><td class="set">–<i> resin settings</i></td><td class="type"><code>.ctb</code></td></tr>
+</tbody>
+  </table>
+  <div class="prn-none" id="prnNone" hidden>
+    <h2>No built-in printer matches</h2>
+    <p>Yours may still work: see <a href="#custom">adding a printer that isn't listed</a>.</p>
+    <button class="btn" id="prnClear" type="button">Show all printers</button>
+  </div>
+  <p class="fineprint">Specifications are approximate, so compare them with your printer's manual. "Resin settings" counts the settings published by resin makers that you can add in the app.</p>
+</div>
+
+<section id="first-print">
+  <div class="wrap">
+    <div class="strip two">
+      <div><h3>Start with a small test print</h3><p>File types were checked with UVtools, a separate program, but not on every printer. The Anycubic and Creality types haven't been tried on a printer yet.</p></div>
+      <div id="unsure"><h3>Printers marked "Check first"</h3><p>We have conflicting information about which file type these read. Copy a small file to the printer and see whether it opens before you rely on it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div class="wrap center">
+    <h2>Print file types</h2>
+    <p class="sub">UVox Studio writes and opens all of these, and can convert one to another.</p>
+    <table class="ftypes">
+      <tr><th scope="row"><code>.ctb</code></th><td>Elegoo, Phrozen, UniFormation, EPAX and most printers with a ChiTu board</td></tr>
+      <tr><th scope="row"><code>.goo</code></th><td>Newer Elegoo printers, such as the Mars 5 and Saturn 4</td></tr>
+      <tr><th scope="row"><code>.pwmo .pwma .pwmx .pm3n .px6s .pm4n .pm5s .m5sp .pm4u .pm7 .pwsz .pm7m</code></th><td>Anycubic: each printer has its own type, and UVox Studio picks the right one</td></tr>
+      <tr><th scope="row"><code>.cxdlp</code> <code>.cxdlpv4</code></th><td>Creality HALOT, and the HALOT-MAGE series</td></tr>
+      <tr><th scope="row"><code>.sl1s</code></th><td>Prusa SL1 and SL1S. Also opens <code>.sl1</code></td></tr>
+      <tr><th scope="row"><code>.cbddlp</code></th><td>Older ChiTu boards</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap center"><h2>My printer isn't listed</h2></div>
+  <div class="wrap faq">
+    <details open><summary>Can I add it myself?</summary><p>Yes, if it reads one of the file types above. In UVox Studio, open Printers, choose Add Printer, then Custom Printer. Enter the build volume, screen resolution and screen size from the manual, and pick the file type.</p></details>
+    <details><summary>Which printers won't work?</summary><p>Printers that only read a type UVox Studio can't write. That includes Formlabs printers, the Creality HALOT-X1 and Phrozen models that only read <span class="mono">.prz</span>.</p></details>
+    <details><summary>Can I ask for a printer to be added?</summary><p>Soon. Printer requests will open on the <a href="../contact/">Contact page</a> once it is ready.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="download center">
+    <h2>Found your printer?</h2>
+    <p class="sub">UVox Studio is free for Windows and Linux.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="../download/">Download UVox Studio</a></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> UVox Studio</span>
+    <span class="foot-links"><a href="../features/">Features</a><a href="../printers/">Printers</a><a href="../compare/">Compare</a><a href="../guides/">Guides</a><a href="../download/">Download</a><a href="../download/#new">What's new</a><a href="../contact/">Contact</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot" tabindex="-1"><img alt="" /></div>
+<script src="../assets/site.js?v=ec669d90"></script>
+</body>
+</html>

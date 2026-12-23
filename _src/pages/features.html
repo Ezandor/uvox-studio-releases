@@ -1,0 +1,268 @@
+<header class="page-head">
+  <div class="wrap">
+    <h1>Everything between the download and the print</h1>
+    <p class="lead">Take the whole route, or just use the parts you need.</p>
+    <div class="jump"><a href="#library">Model Library</a><a href="#editor">Model Editor</a><a href="#supports">Supports</a><a href="#check">Checks &amp; slicing</a><a href="#queue">Printers &amp; queue</a><a href="#more">More tools</a></div>
+  </div>
+</header>
+
+<section id="library">
+  <div class="wrap">
+    <div class="feature wide reveal">
+      <div class="text">
+        <div class="eyebrow">Model Library</div>
+        <h2>Every model you own, finally in one place</h2>
+        <p>Point UVox Studio at your downloads, Patreon folders or zip files. It copies them into one tidy Library, groups kits and variants, and shows each model's size, resin, cost and print time before you open it.</p>
+        <ul class="ticks">
+          <li>Import files, folders and .zip, .7z and .rar archives, with watched folders</li>
+          <li>Kits and variants grouped for you, or make and group your own kits</li>
+          <li>Folders and subfolders, tags, collections, smart views and fast search</li>
+          <li>Creator, source and licence on every model, with a warning before you print a non-commercial model to sell</li>
+          <li>Space Savers: compressed 3MF and a duplicate finder</li>
+          <li>Safe with cloud folders: it never downloads files just to look at them</li>
+        </ul>
+      </div>
+      <div class="media"><div class="frame" data-full="{{root}}assets/img/library.webp"><div class="bar"><i></i><i></i><i></i><span>Library</span></div><img src="{{root}}assets/img/library.webp" width="1600" height="1000" alt="The Model Library with model cards, folders, tags and licence filters" loading="lazy" /></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="editor">
+  <div class="wrap center">
+    <div class="eyebrow reveal">Model Editor</div>
+    <h2 class="reveal">A workshop for your models, built into the slicer</h2>
+    <p class="sub reveal">Fix a broken download, cut a big model to fit, add magnets and joints, texture a surface or bend a pose. Every change is staged first, so you can undo it, then applied to the part on your plate.</p>
+  </div>
+  <div class="wrap">
+    <div class="explorer reveal" data-explorer>
+      <div class="ex-view">
+        <img src="{{root}}assets/img/tools/cut.webp" width="1120" height="700" alt="A cut octopus with two alignment pegs on the cut face" loading="lazy" />
+        <div class="ex-text" aria-live="polite"><h3>Cut</h3><p>Slices a model in two with a flat plane you turn and move by its handles, or splits a big one into a grid that fits your printer. It can add pegs and matching holes so the halves line up when you glue them.</p></div>
+      </div>
+      <div class="ex-tools">
+        <div class="ex-group" role="group" aria-label="Cut tools">
+          <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><h3>Cut</h3></div>
+          <div class="ex-btns">
+            <button type="button" aria-pressed="true" data-src="{{root}}assets/img/tools/cut.webp" data-alt="A cut octopus with two alignment pegs on the cut face" data-text="Slices a model in two with a flat plane you turn and move by its handles, or splits a big one into a grid that fits your printer. It can add pegs and matching holes so the halves line up when you glue them.">Cut</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/section.webp" data-alt="A box-shaped piece removed from the side of an octopus" data-text="Takes a box, cylinder or ball shaped bite out of a model, to remove a base or a damaged area. It can also pick out separate loose pieces so you can keep or delete them.">Section</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/flatten.webp" data-alt="The cut face from before, now flat with the pegs gone" data-text="Turns a cut face with pegs, holes or magnet sockets back into a plain flat one. Click the face, check what it found, and flatten it.">Flatten</button>
+          </div>
+        </div>
+        <div class="ex-group" role="group" aria-label="Check tools">
+          <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/></svg></span><h3>Check</h3></div>
+          <div class="ex-btns">
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/measure.webp" data-alt="A caliper line across the head reading 23.21 mm" data-text="Works like a pair of calipers: click two points and read the distance. Type the size it should be and the whole model scales to match.">Measure</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/inspect.webp" data-alt="An octopus coloured green where walls are thick, amber and red where they are thin" data-text="Colours the model by how thick each wall is, so thin spots show up before they fail. It can thicken them for you, and pins other risky spots such as long unsupported spans.">Inspect</button>
+          </div>
+        </div>
+        <div class="ex-group" role="group" aria-label="Build tools">
+          <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></span><h3>Build</h3></div>
+          <div class="ex-btns">
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/fuse.webp" data-alt="An octopus wearing a top hat, joined into one model" data-text="Joins two models into one solid, like this hat and octopus. It can also subtract one shape from another, or press it in to leave a matching recess.">Fuse</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/pair.webp" data-alt="A see-through head lined up over the cut face of the body" data-text="Lines up two cut halves face to face and adds a matching connector to both at once. Choose magnets, pegs, pins or dimples.">Pair</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/magnet.webp" data-alt="A recessed screw hole cut into a bracket" data-text="Cuts neat pockets for magnets, screws, nuts, threaded inserts and keyhole hangers. Pick a standard size, click a face and cut.">Hardware</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/text.webp" data-alt="The word OCTO raised on the octopus’s forehead" data-text="Stamps raised or sunken lettering onto a face, in fonts from your own computer. It can wrap around curves like this forehead.">Text</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/base.webp" data-alt="An octopus standing on a round display base" data-text="Adds a round, oval or square gaming base in the usual sizes. It can be hollow, with a magnet socket underneath.">Base</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/decimate.webp" data-alt="An octopus with visibly larger, simpler triangles" data-text="Cuts the number of triangles in a very heavy model so everything runs faster. Pick a percentage or a target, and undo it if you lose detail you wanted.">Reduce</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/solidify.webp" data-alt="A paper-thin octopus shell turned into a pot with real walls" data-text="Wraps paper-thin or messy models in one printable solid. Here an open shell with no thickness became a plant pot.">Solid</button>
+          </div>
+        </div>
+        <div class="ex-group" role="group" aria-label="Print Prep tools">
+          <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 21v-4"/></svg></span><h3>Print Prep</h3></div>
+          <div class="ex-btns">
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/hollow.webp" data-alt="An octopus cut across the head to show the lattice inside" data-text="Empties the inside and leaves an even wall, which saves resin and makes a lighter print. Add a lattice inside for strength, or mark areas to keep solid.">Hollow</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/drain.webp" data-alt="Two drain holes on the underside of an octopus" data-text="Cuts holes so trapped resin can run out of a hollow print. Click where you want them, or let it suggest spots.">Drain</button>
+          </div>
+        </div>
+        <div class="ex-group" role="group" aria-label="Surface tools">
+          <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><path d="M4 20c4 0 4-4 8-4s4 4 8 4"/><path d="M4 14c4 0 4-4 8-4s4 4 8 4"/><path d="M4 8c4 0 4-4 8-4s4 4 8 4"/></svg></span><h3>Surface</h3></div>
+          <div class="ex-btns">
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/sculpt.webp" data-alt="A bumpy forehead, smoothed on the right-hand side" data-text="Brushes that smooth, flatten or pinch the surface. Handy for support scars, rough scans and soft edges.">Sculpt</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/erase.webp" data-alt="A forehead where a lump has been removed and filled in" data-text="Paint over something you don’t want and it is removed and patched to follow the shape around it. A lump used to sit on this forehead.">Erase</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/texture.webp" data-alt="Scales pressed into the head of an octopus" data-text="Presses a pattern into the area you paint: grip, stone, leather, wood, scales, hammered metal or your own picture. It is real geometry, so it prints.">Texture</button>
+          </div>
+        </div>
+        <div class="ex-group" role="group" aria-label="Reshape tools">
+          <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><path d="M9 15c1-4 5-4 6-6"/></svg></span><h3>Reshape</h3></div>
+          <div class="ex-btns">
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/edges.webp" data-alt="A bracket with one rounded top edge" data-text="Rounds or bevels sharp edges, one at a time or all the way round. One button bevels the bottom rim, which helps against first layers that bulge.">Edges</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/seam.webp" data-alt="A face plate cut away along a line drawn on the head" data-text="Splits a model along a line you draw on its surface, not only a flat cut. The join can follow a belt, a cape or a face plate.">Seam</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/bend.webp" data-alt="An octopus with its head tilted to one side" data-text="Bends part of a model by an angle you choose, to tilt a head or curve a tail. The parts outside the bend keep their shape.">Bend</button>
+            <button type="button" aria-pressed="false" data-src="{{root}}assets/img/tools/cage.webp" data-alt="An octopus inside a cage of yellow handles" data-text="Puts a cage of handles around the model. Pull a handle and the shape follows, like soft clay.">Cage</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="media-grid three">
+      <figure class="ba-fig reveal">
+        <div class="ba" data-ba style="--v: 50%">
+          <img src="{{root}}assets/img/compare/hollow-after.webp" width="1120" height="700" alt="The same octopus hollowed, with an even wall" loading="lazy" />
+          <img class="ba-before" src="{{root}}assets/img/compare/hollow-before.webp" width="1120" height="700" alt="A solid octopus cut across the head" loading="lazy" />
+          <span class="ba-tag">Solid</span><span class="ba-tag right">Hollow</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare solid and hollow" />
+        </div>
+        <figcaption><strong>Hollow.</strong> The same cut through the head, before and after hollowing with a 2 mm wall.</figcaption>
+      </figure>
+      <figure class="ba-fig reveal">
+        <div class="ba" data-ba style="--v: 50%">
+          <img src="{{root}}assets/img/compare/texture-after.webp" width="1120" height="700" alt="The same octopus with scales on its head" loading="lazy" />
+          <img class="ba-before" src="{{root}}assets/img/compare/texture-before.webp" width="1120" height="700" alt="A smooth octopus" loading="lazy" />
+          <span class="ba-tag">Plain</span><span class="ba-tag right">Textured</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare plain and textured" />
+        </div>
+        <figcaption><strong>Texture.</strong> Scales pressed into the painted part of the head.</figcaption>
+      </figure>
+      <figure class="ba-fig reveal">
+        <div class="clip"><video src="{{root}}assets/video/cage.mp4" poster="{{root}}assets/video/cage.webp" width="960" height="600" muted loop playsinline controls preload="none" aria-label="Handles of the Cage tool being dragged to stretch an octopus"></video></div>
+        <figcaption><strong>Cage.</strong> Drag a handle and the model stretches with it.</figcaption>
+      </figure>
+    </div>
+    <p class="fineprint reveal">Plus Auto Fix: removes floating shards and hidden inner shells, closes holes and fixes flipped faces, then tells you in plain words what it changed.</p>
+  </div>
+</section>
+
+<section id="supports">
+  <div class="wrap">
+    <div class="feature flip violet reveal">
+      <div class="text">
+        <div class="eyebrow">Orientation &amp; supports</div>
+        <h2>Supports that find their own way</h2>
+        <p>UVox Studio tries many angles and scores each for peel area, suction cups and islands. It then finds every overhang and routes each support around the model to the plate, never through it.</p>
+        <ul class="ticks">
+          <li>Light, medium and heavy tips, set per resin profile</li>
+          <li>Tree branches, braces and a raft that holds it all together</li>
+          <li>Support brush, manual supports, movable columns and fan cones</li>
+          <li>Auto-place many parts, stack small ones and split across plates</li>
+          <li>Splits the old supports off many pre-supported models</li>
+          <li>Breakaway tips that snap off cleanly</li>
+        </ul>
+      </div>
+      <div class="media"><figure class="ba-fig reveal">
+        <div class="ba" data-ba style="--v: 50%">
+          <img src="{{root}}assets/img/compare/supports-after.webp" width="798" height="720" alt="The same octopus tilted, with a raft and green supports under it" loading="lazy" />
+          <img class="ba-before" src="{{root}}assets/img/compare/supports-before.webp" width="798" height="720" alt="An octopus sitting flat on the build plate" loading="lazy" />
+          <span class="ba-tag">Your model</span><span class="ba-tag right">Turned and supported</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the bare model and the supported one" />
+        </div>
+        <figcaption>One press of <strong>Generate Supports</strong> in the Automate window turned the octopus and added 64 supports. Drag to compare.</figcaption>
+      </figure></div>
+    </div>
+    <div class="feature reveal">
+      <div class="text">
+        <div class="eyebrow">Support Brush</div>
+        <h2>Paint where supports may go</h2>
+        <p>Some parts of a model should stay clean, like a face. Paint them and the supports look for somewhere else.</p>
+        <ul class="ticks">
+          <li>Keep-Out, red: supports stay off, unless a piece would otherwise start in mid-air</li>
+          <li>Force, green: always gets supports</li>
+          <li>Projection, cyan: a row of straight pillars under your line</li>
+        </ul>
+      </div>
+      <div class="media"><figure class="ba-fig reveal">
+        <div class="clip"><video src="{{root}}assets/video/brush.mp4" poster="{{root}}assets/video/brush.webp" width="960" height="600" muted loop playsinline controls preload="none" aria-label="Painting a red keep-out area across the face of an octopus"></video></div>
+        <figcaption>Painting a Keep-Out area over the face.</figcaption>
+      </figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <div class="feature reveal">
+      <div class="text">
+        <div class="eyebrow">Diagnostics</div>
+        <h2>Find problems before you press Print</h2>
+        <p>Every supported part gets a report: floating islands, support collisions, enclosed suction cups and the peel area of every layer, with the print time and resin cost.</p>
+        <ul class="ticks">
+          <li>Pass or fail check that every support reaches the model</li>
+          <li>Peel-area curve to spot the heaviest layers</li>
+          <li>Ranked orientations you can preview in 3D</li>
+          <li>Printability check for thin walls and unsupported edges</li>
+        </ul>
+      </div>
+      <div class="media"><div class="frame" data-full="{{root}}assets/img/diagnostics.webp"><div class="bar"><i></i><i></i><i></i><span>Diagnostics</span></div><img src="{{root}}assets/img/diagnostics.webp" width="1600" height="1000" alt="Diagnostics: support audit, peel-area profile and orientation candidates" loading="lazy" /></div></div>
+    </div>
+
+    <div class="feature flip violet reveal">
+      <div class="text">
+        <div class="eyebrow">Slice Inspector</div>
+        <h2>Look through every layer of the print file</h2>
+        <p>Slice the plate and step through it in 3D or as the 2D screen image. The inspector finds pixel islands, sealed voids and tiny vents, and fixes the common ones in one click.</p>
+        <ul class="ticks">
+          <li>Open print files made by other slicers</li>
+          <li>Pixel auto-repair for specks and resin traps</li>
+          <li>XY shrinkage and light-bleed compensation, and variable layer heights</li>
+          <li>Convert between print file formats</li>
+        </ul>
+      </div>
+      <div class="media"><div class="frame" data-full="{{root}}assets/img/slice-inspector.webp"><div class="bar"><i></i><i></i><i></i><span>Slice Inspector</span></div><img src="{{root}}assets/img/slice-inspector.webp" width="1600" height="1000" alt="Slice Inspector cutting through the sliced plate at layer 977, with telemetry and suggested fixes" loading="lazy" /></div></div>
+    </div>
+    <div class="media-grid">
+      <figure class="ba-fig reveal">
+        <div class="clip"><video src="{{root}}assets/video/slice.mp4" poster="{{root}}assets/video/slice.webp" width="800" height="800" muted loop playsinline controls preload="none" aria-label="Moving through the layers of a supported octopus in the Slice Inspector"></video></div>
+        <figcaption><strong>Slice Inspector.</strong> Moving through the print from the raft to the top of the head.</figcaption>
+      </figure>
+      <figure class="ba-fig reveal">
+        <div class="ba" data-ba style="--v: 50%">
+          <img src="{{root}}assets/img/compare/repair-after.webp" width="800" height="800" alt="The same layer with the specks gone" loading="lazy" />
+          <img class="ba-before" src="{{root}}assets/img/compare/repair-before.webp" width="800" height="800" alt="One layer with 16 stray specks ringed in red" loading="lazy" />
+          <span class="ba-tag">Before repair</span><span class="ba-tag right">After repair</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the layer before and after repair" />
+        </div>
+        <figcaption><strong>Pixel auto-repair.</strong> We scattered 16 tiny crumbs around this model. One click removes them, so they never end up loose in your resin.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="queue">
+  <div class="wrap">
+    <div class="feature reveal">
+      <div class="text">
+        <div class="eyebrow">Printers, queue &amp; projects</div>
+        <h2>Every printer, every job, one place</h2>
+        <p>Add the printers you own. Each one gets its own resin profiles and a queue folder, and print files go straight into that queue. Move jobs from Waiting to Printing to Removed, and the archive keeps the rest.</p>
+        <ul class="ticks">
+          <li>Resin profiles per printer, with 144 published settings from the resin makers to start from</li>
+          <li>Print times and "free at" times for each printer</li>
+          <li>Multi-plate jobs shared between printers of the same type</li>
+          <li>Projects with tasks, a shopping list, files and part groups</li>
+        </ul>
+      </div>
+      <div class="media stack">
+        <div class="frame" data-full="{{root}}assets/img/print-queue.webp"><img src="{{root}}assets/img/print-queue.webp" width="1100" height="867" alt="Print Queue with a printer's waiting job and the archive" loading="lazy" /></div>
+        <div class="frame" data-full="{{root}}assets/img/print-file.webp"><img src="{{root}}assets/img/print-file.webp" width="1000" height="1004" alt="Generate Print File window sending a .ctb file to a printer queue" loading="lazy" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap center">
+        <h2 class="reveal">Built for people who print a lot</h2>
+    <p class="sub reveal">Calibration, speed and the small things that save time.</p>
+    <div class="cards">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Exposure calibration</h3><p>Print the same tile at several exposure times, with a method to suit your printer. Enter what you see, and set your resin profile's exposure from it.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20V10M12 20V6M17 20v-7"/></svg></div><h3>Support calibration</h3><p>Test plates for tip size, count, height, bracing, angle and penetration. Score the results to get support settings for your resin.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>Fast, even without a GPU</h3><p>12K and 16K slicing up to 50× faster than before, using far less memory. Slice results are reused when you only change exposure times.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>GPU acceleration</h3><p>NVIDIA (CUDA) and AMD (DirectML / ROCm) cards speed up the heavy maths. The GPU package installs itself, and the CPU always works.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/><path d="M8 13h8"/></svg></div><h3>Light project files</h3><p>.uvox projects point to models in your Library instead of copying them, or pack everything into one file to share.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h3>Troubleshooting built in</h3><p>Every error has a code that links to Help. A self-test and a one-click support bundle make problems quick to sort out.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div><h3>Updates itself</h3><p>Checks once a day, shows what's new, checks the download's checksum and installs in a click. Your settings and files stay put.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>A proper desktop app</h3><p>For Windows and Linux, in its own window. Double-click a model, print file or project to open it, and see it as a picture in your file manager. On Windows, the taskbar shows progress and flashes when a long job finishes. Interface size from 70% to 150%, and shortcut keys you can change.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Private &amp; offline</h3><p>Everything runs on your computer. No account, no cloud upload, and your models never leave your PC.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="download reveal center">
+    <h2>Try it on your next print</h2>
+    <p class="sub">Free for Windows and Linux, with no account.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="{{root}}download/">Download UVox Studio</a></div>
+  </div>
+</div>

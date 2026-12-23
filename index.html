@@ -1,744 +1,242 @@
 <!DOCTYPE html>
+<!-- Built by site/_src/build_site.py: edit the files in site/_src/, not this one. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>UVox Studio: resin print preparation for Windows and Linux</title>
-<meta name="description" content="UVox Studio keeps your model library, fixes and reshapes models, then orients, supports, hollows, checks and slices them for Elegoo, Anycubic, Phrozen, Creality and more. Free download for Windows and Linux." />
+<meta name="description" content="Keep your model library, fix and reshape models, then orient, support, check and slice them for Elegoo, Anycubic, Phrozen, Creality and more. Free for Windows and Linux." />
+<link rel="canonical" href="https://ezandor.github.io/uvox-studio-releases/" />
 <!-- The public repository that holds the releases (also the app's update source). -->
 <meta name="uvox-releases-repo" content="Ezandor/uvox-studio-releases" />
-<meta property="og:title" content="UVox Studio: resin print preparation" />
-<meta property="og:description" content="Your model library, a full model editor, automatic supports and a layer-by-layer check, all in one app for Windows and Linux." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="UVox Studio" />
+<meta property="og:title" content="UVox Studio: resin print preparation for Windows and Linux" />
+<meta property="og:description" content="Keep your model library, fix and reshape models, then orient, support, check and slice them for Elegoo, Anycubic, Phrozen, Creality and more. Free for Windows and Linux." />
+<meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/" />
 <meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0a0f1c" />
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="assets/favicon.ico" sizes="any" />
-<style>
-:root {
-  --bg: #070b16;
-  --bg2: #0b1222;
-  --card: rgba(17, 25, 44, .72);
-  --line: rgba(148, 163, 184, .14);
-  --text: #e6ebf5;
-  --muted: #94a0b8;
-  --em: #10b981;
-  --em-hi: #6ee7b7;
-  --em-deep: #047857;
-  --violet: #a78bfa;
-  --radius: 18px;
-  --shadow: 0 30px 80px rgba(0, 0, 0, .55);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-img { max-width: 100%; height: auto; display: block; }
-a { color: var(--em-hi); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { width: min(1180px, 92vw); margin: 0 auto; }
-.mono { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; }
-
-/* background glow */
-.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(900px 600px at 78% -8%, rgba(167, 139, 250, .16), transparent 60%),
-    radial-gradient(800px 700px at 8% 12%, rgba(16, 185, 129, .13), transparent 60%),
-    radial-gradient(1000px 800px at 50% 110%, rgba(16, 185, 129, .08), transparent 60%),
-    var(--bg); }
-.grid-bg { position: absolute; inset: 0; z-index: -1; opacity: .35;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%); }
-
-/* nav */
-nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(7, 11, 22, .6); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); letter-spacing: .2px; }
-.brand:hover { text-decoration: none; }
-.brand svg { width: 30px; height: 30px; filter: drop-shadow(0 0 10px rgba(16, 185, 129, .45)); }
-.nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; }
-.nav-links a { color: var(--muted); }
-.nav-links a:hover { color: var(--text); text-decoration: none; }
-@media (max-width: 1080px) { .nav-links { display: none; } nav .btn { margin-left: auto; } }
-
-/* buttons */
-.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; padding: 12px 20px; font-weight: 600; font-size: 15px;
-  border: 1px solid var(--line); color: var(--text); background: rgba(148, 163, 184, .08); cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s; }
-.btn:hover { text-decoration: none; transform: translateY(-1px); background: rgba(148, 163, 184, .14); }
-.btn-primary { border: 0; color: #03140d; background: linear-gradient(135deg, #34d399, #10b981 55%, #059669);
-  box-shadow: 0 10px 30px rgba(16, 185, 129, .35), inset 0 1px 0 rgba(255, 255, 255, .35); }
-.btn-primary:hover { background: linear-gradient(135deg, #6ee7b7, #10b981 55%, #059669); box-shadow: 0 14px 40px rgba(16, 185, 129, .5); }
-.btn-lg { padding: 16px 26px; font-size: 17px; border-radius: 14px; }
-.btn svg { width: 20px; height: 20px; }
-.btn-sm { padding: 8px 14px; font-size: 14px; }
-
-/* hero */
-header.hero { position: relative; padding: 88px 0 40px; text-align: center; }
-.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--em-hi);
-  background: rgba(16, 185, 129, .1); border: 1px solid rgba(16, 185, 129, .3); }
-.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--em-hi); box-shadow: 0 0 10px var(--em-hi); }
-h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.04; letter-spacing: -1.8px; margin: 22px auto 18px; max-width: 14ch; font-weight: 800; }
-h1 .grad { background: linear-gradient(100deg, #6ee7b7 10%, #34d399 40%, #a78bfa 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 auto; }
-.cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
-.dl-meta { margin-top: 14px; font-size: 13.5px; color: var(--muted); min-height: 22px; }
-.dl-meta b { color: var(--text); font-weight: 600; }
-
-.shot-hero { position: relative; margin: 64px auto 0; width: min(1180px, 94vw); perspective: 1800px; }
-.frame { border-radius: 16px; overflow: hidden; border: 1px solid rgba(148, 163, 184, .2); background: #0b1222; box-shadow: var(--shadow), 0 0 0 1px rgba(16, 185, 129, .08);
-  cursor: zoom-in; }
-.frame .bar { display: flex; gap: 7px; align-items: center; padding: 10px 14px; background: rgba(15, 23, 42, .9); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-.frame .bar i { width: 11px; height: 11px; border-radius: 50%; background: #334155; display: inline-block; }
-.frame .bar span { margin-left: 8px; }
-.shot-hero .frame { transform: rotateX(8deg); transform-origin: 50% 0; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
-.shot-hero.in .frame { transform: rotateX(0); }
-.shot-hero::before { content: ""; position: absolute; inset: 8% 6% -6%; z-index: -1; filter: blur(70px); opacity: .55;
-  background: radial-gradient(closest-side, rgba(16, 185, 129, .55), transparent), radial-gradient(closest-side at 80% 20%, rgba(167, 139, 250, .5), transparent); }
-
-/* stats strip */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 72px auto 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); }
-.stat { background: var(--bg2); padding: 24px 20px; text-align: center; }
-.stat b { display: block; font-size: 30px; letter-spacing: -.5px; background: linear-gradient(120deg, #fff, #a7f3d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stat span { color: var(--muted); font-size: 14px; }
-@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-/* sections */
-section { padding: 110px 0 0; }
-.eyebrow { text-transform: uppercase; letter-spacing: 2.4px; font-size: 12.5px; font-weight: 700; color: var(--em); }
-h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -1px; line-height: 1.1; margin: 10px 0 14px; font-weight: 800; }
-.sub { color: var(--muted); font-size: 18px; max-width: 640px; }
-.center { text-align: center; }
-.center .sub { margin: 0 auto; }
-
-/* workflow */
-.flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 48px; counter-reset: step; }
-.flow > a { position: relative; display: block; color: var(--text); transition: border-color .25s, transform .25s; padding: 22px 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); text-align: left; }
-.flow > a::before { counter-increment: step; content: "0" counter(step); font: 700 12px/1 "Cascadia Code", Consolas, monospace; color: var(--em); letter-spacing: 1px; }
-.flow > a:hover { text-decoration: none; border-color: rgba(16, 185, 129, .35); transform: translateY(-2px); }
-.flow h4 { margin: 10px 0 4px; font-size: 16px; }
-.flow p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
-@media (max-width: 980px) { .flow { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 560px) { .flow { grid-template-columns: repeat(2, 1fr); } }
-
-/* feature rows */
-.feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; margin-top: 110px; }
-.feature.flip { grid-template-columns: 1.25fr 1fr; }
-.feature.flip .text { order: 2; }
-.feature.wide { grid-template-columns: .85fr 1.5fr; gap: 52px; }
-.feature .text h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.6px; line-height: 1.15; margin: 10px 0 14px; }
-.feature .text p { color: var(--muted); margin: 0 0 18px; font-size: 16.5px; }
-.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.ticks li { position: relative; padding-left: 30px; font-size: 15.5px; }
-.ticks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 6px;
-  background: rgba(16, 185, 129, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236ee7b7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat; }
-.feature .media { position: relative; }
-.feature .media::before { content: ""; position: absolute; inset: 10%; z-index: -1; filter: blur(60px); opacity: .45; background: radial-gradient(closest-side, rgba(16, 185, 129, .6), transparent); }
-.feature.violet .media::before { background: radial-gradient(closest-side, rgba(167, 139, 250, .6), transparent); }
-.stack { display: grid; gap: 18px; }
-.stack .frame:nth-child(2) { width: 78%; margin: -70px 0 0 auto; position: relative; }
-@media (max-width: 900px) {
-  .feature, .feature.flip, .feature.wide { grid-template-columns: 1fr; gap: 30px; margin-top: 80px; }
-  .feature.flip .text { order: 0; }
-}
-
-/* card grid */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; text-align: left; }
-.card { padding: 26px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); transition: border-color .25s, transform .25s, background .25s; }
-.card:hover { border-color: rgba(16, 185, 129, .35); transform: translateY(-3px); background: rgba(20, 30, 52, .85); }
-.card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, .22), rgba(167, 139, 250, .14)); border: 1px solid rgba(16, 185, 129, .25); }
-.card .ic svg { width: 22px; height: 22px; stroke: var(--em-hi); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.card h4 { margin: 0 0 8px; font-size: 17.5px; }
-.card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
-@media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
-
-/* printers */
-.formats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
-.chip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(148, 163, 184, .06); font-size: 14px; }
-.chip b { color: var(--em-hi); font-weight: 600; margin-right: 6px; }
-
-/* download */
-.download { margin-top: 110px; position: relative; border-radius: 28px; padding: 64px clamp(24px, 6vw, 72px); overflow: hidden;
-  background: linear-gradient(135deg, rgba(16, 185, 129, .16), rgba(167, 139, 250, .12)), var(--bg2); border: 1px solid rgba(16, 185, 129, .25); }
-.download::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(16, 185, 129, .35), transparent); filter: blur(20px); }
-.dl-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; position: relative; z-index: 1; }
-.dl-grid h2 { margin-top: 0; }
-.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 56px; border-radius: 14px; background: rgba(7, 11, 22, .55); border: 1px solid var(--line); font-size: 15px; }
-.steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-  font-weight: 700; font-size: 13px; color: #03140d; background: var(--em-hi); }
-.steps .note { display: block; color: var(--muted); font-size: 13.5px; margin-top: 4px; }
-.req { margin-top: 22px; color: var(--muted); font-size: 14px; }
-.alt-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-size: 14.5px; }
-@media (max-width: 900px) { .dl-grid { grid-template-columns: 1fr; } }
-
-/* faq */
-.faq { max-width: 820px; margin: 40px auto 0; display: grid; gap: 12px; }
-details { border-radius: 14px; background: var(--card); border: 1px solid var(--line); padding: 4px 20px; }
-details[open] { border-color: rgba(16, 185, 129, .3); }
-summary { cursor: pointer; list-style: none; padding: 14px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--em-hi); font-size: 22px; line-height: 1; transition: transform .2s; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
-
-footer { margin-top: 120px; padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
-
-/* reveal on scroll */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .shot-hero .frame { transform: none; transition: none; }
-  html { scroll-behavior: auto; }
-}
-
-/* lightbox */
-.lightbox { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 3vw; background: rgba(3, 6, 14, .88); backdrop-filter: blur(6px); cursor: zoom-out; }
-.lightbox.open { display: grid; }
-.lightbox img { max-height: 92vh; width: auto; border-radius: 12px; box-shadow: var(--shadow); }
-
-/* "new" tag beside an eyebrow */
-.tag-new { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; letter-spacing: 1px; vertical-align: 1px;
-  color: #1e1240; background: linear-gradient(120deg, #c4b5fd, #a78bfa); }
-
-/* Model Editor showcase */
-.showcase { margin: 44px auto 0; max-width: 1100px; position: relative; }
-.showcase::before { content: ""; position: absolute; inset: 12% 8% -4%; z-index: -1; filter: blur(70px); opacity: .5;
-  background: radial-gradient(closest-side, rgba(167, 139, 250, .55), transparent), radial-gradient(closest-side at 20% 80%, rgba(16, 185, 129, .45), transparent); }
-.tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
-.tab { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; color: var(--muted);
-  background: rgba(148, 163, 184, .06); border: 1px solid var(--line); transition: color .2s, background .2s, border-color .2s; }
-.tab:hover { color: var(--text); }
-.tab.on { color: #03140d; background: var(--em-hi); border-color: transparent; }
-
-.tool-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
-.tg { padding: 22px 22px 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); transition: border-color .25s, transform .25s; }
-.tg:hover { border-color: rgba(167, 139, 250, .4); transform: translateY(-3px); }
-.tg-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-.tg-head h4 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--em-hi); }
-.tg-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none;
-  background: linear-gradient(135deg, rgba(167, 139, 250, .22), rgba(16, 185, 129, .14)); border: 1px solid rgba(167, 139, 250, .3); }
-.tg-ic svg { width: 19px; height: 19px; stroke: #c4b5fd; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tg p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips span { font: 600 12px/1 "Cascadia Code", Consolas, ui-monospace, monospace; padding: 6px 9px; border-radius: 8px; color: var(--text);
-  background: rgba(7, 11, 22, .6); border: 1px solid var(--line); }
-.fineprint { color: var(--muted); font-size: 14.5px; text-align: center; margin: 26px auto 0; max-width: 720px; }
-@media (max-width: 980px) { .tool-groups { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 620px) { .tool-groups { grid-template-columns: 1fr; } }
-
-/* what's new */
-.timeline { max-width: 860px; margin: 40px auto 0; display: grid; gap: 0; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 47px; top: 18px; bottom: 18px; width: 2px; background: linear-gradient(var(--em), rgba(167, 139, 250, .2)); }
-.tl { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: start; padding: 14px 0; text-align: left; }
-.tl-ver { position: relative; z-index: 1; justify-self: center; font: 700 13px/1 "Cascadia Code", Consolas, monospace; padding: 8px 10px; border-radius: 10px;
-  color: #03140d; background: var(--em-hi); box-shadow: 0 0 0 6px var(--bg); white-space: nowrap; }
-.tl:not(:first-child) .tl-ver { color: var(--em-hi); background: var(--bg2); border: 1px solid rgba(16, 185, 129, .35); }
-.tl h4 { margin: 2px 0 4px; font-size: 17px; }
-.tl p { margin: 0; color: var(--muted); font-size: 15px; }
-@media (max-width: 560px) { .tl { grid-template-columns: 76px 1fr; gap: 14px; } .timeline::before { left: 37px; } }
-</style>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="./assets/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="./assets/site.css?v=d9c27075" />
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "UVox Studio", "applicationCategory": "DesignApplication", "operatingSystem": "Windows 10, Windows 11, Linux", "description": "Keep your model library, fix and reshape models, then orient, support, check and slice them for Elegoo, Anycubic, Phrozen, Creality and more. Free for Windows and Linux.", "url": "https://ezandor.github.io/uvox-studio-releases/", "downloadUrl": "https://ezandor.github.io/uvox-studio-releases/download/", "image": "https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="glow"></div>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="UVox Studio home">
+    <a class="brand" href="./" aria-label="UVox Studio home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".95"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs><path d="M11 1.5h10l-3 9h-4z" fill="url(#beam)"/><path d="M16 9.5 27 15.5 16 21.5 5 15.5z" fill="#6ee7b7"/><path d="M5 15.5 16 21.5V31L5 25z" fill="#10b981"/><path d="M27 15.5 16 21.5V31L27 25z" fill="#047857"/></svg>
       UVox Studio
     </a>
-    <div class="nav-links">
-      <a href="#library">Library</a>
-      <a href="#editor">Model Editor</a>
-      <a href="#supports">Supports</a>
-      <a href="#check">Check &amp; Slice</a>
-      <a href="#printers">Printers</a>
-      <a href="#new">What's new</a>
-      <a href="#faq">FAQ</a>
+    <div class="nav-links" id="navLinks">
+      <a href="./features/">Features</a>
+      <a href="./printers/">Printers</a>
+      <a href="./compare/">Compare</a>
+      <a href="./guides/">Guides</a>
+      <a href="./download/#new">What&#x27;s new</a>
+      <a href="./contact/">Contact</a>
     </div>
-    <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    <a class="btn btn-primary btn-sm" href="./download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 7h16M4 12h16M4 17h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="grid-bg"></div>
   <div class="wrap">
-    <span class="pill reveal"><span class="dot"></span><span id="heroVersion">Free for Windows and Linux</span></span>
+    <span class="pill reveal"><span class="dot"></span><span class="js-version">Free for Windows and Linux</span></span>
     <h1 class="reveal">From model folder to <span class="grad">perfect print</span>.</h1>
-    <p class="lead reveal">UVox Studio keeps your model collection tidy, fixes and reshapes models, then orients, supports, hollows and slices them for your printer. It checks every layer before you print. Everything stays on your PC.</p>
+    <p class="lead reveal">Keep your models in one library, fix and reshape them, then support, check and slice them for your resin printer. All in one free app.</p>
     <div class="cta reveal">
-      <a class="btn btn-primary btn-lg js-download" href="#download">
+      <a class="btn btn-primary btn-lg" data-file="auto" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
-        <span class="js-download-label">Download for Windows</span>
+        <span class="js-auto-label">Download for Windows</span>
       </a>
-      <a class="btn btn-lg" href="#tour">Take the tour</a>
+      <a class="btn btn-lg" href="./features/">See all features</a>
     </div>
-    <div class="dl-meta reveal js-dl-meta">&nbsp;</div>
+    <div class="dl-meta reveal"><span class="js-dl-meta">Windows and Linux, 64-bit</span> · <a href="./download/">All downloads</a></div>
   </div>
   <div class="shot-hero reveal" id="heroShot">
-    <div class="frame" data-full="assets/img/build-plate.webp">
+    <div class="frame" data-full="./assets/img/build-plate.webp">
       <div class="bar"><i></i><i></i><i></i><span>UVox Studio: Build Plate</span></div>
-      <img src="assets/img/build-plate.webp" width="1600" height="1000" alt="UVox Studio's Build Plate with a trefoil knot on generated tree supports and a raft" fetchpriority="high" />
+      <img src="./assets/img/build-plate.webp" width="1600" height="1000" alt="UVox Studio's Build Plate with a trefoil knot on generated tree supports and a raft" fetchpriority="high" />
     </div>
   </div>
   <div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><b>40+</b><span>printers built in</span></div>
+      <div class="stat"><b>100+</b><span>printers built in</span></div>
       <div class="stat"><b>22</b><span>Model Editor tools</span></div>
-      <div class="stat"><b>8</b><span>print file formats</span></div>
+      <div class="stat"><b>18</b><span>print file types</span></div>
       <div class="stat"><b>100%</b><span>on your PC, no account</span></div>
     </div>
   </div>
 </header>
 
-<main>
-<section id="tour">
+<section id="why">
   <div class="wrap center">
-    <div class="eyebrow reveal">How it works</div>
-    <h2 class="reveal">One app, from the download folder to the print queue</h2>
-    <p class="sub reveal">Each step works on its own. Or press Automate and let it orient, place and support the whole plate for you.</p>
-    <div class="flow reveal">
-      <a href="#library"><h4>Collect</h4><p>Import files, folders and archives into your Library.</p></a>
-      <a href="#editor"><h4>Edit</h4><p>Repair, cut, join, hollow, sculpt and reshape.</p></a>
-      <a href="#supports"><h4>Orient</h4><p>Finds the angle with the least peel force and suction.</p></a>
-      <a href="#supports"><h4>Support</h4><p>Routes tree supports and a raft to every overhang.</p></a>
-      <a href="#check"><h4>Check</h4><p>Islands, collisions, suction cups and every layer.</p></a>
-      <a href="#printers"><h4>Print</h4><p>Slices straight into your printer's queue.</p></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LIBRARY ============ -->
-<section id="library">
-  <div class="wrap">
-    <div class="feature wide reveal">
-      <div class="text">
-        <div class="eyebrow">Model Library <span class="tag-new">New</span></div>
-        <h3>Every model you own, finally in one place</h3>
-        <p>Point UVox Studio at your downloads, Patreon folders or zip files. It copies them into one tidy Library, groups kits and variants, and shows each model's size, resin, cost and print time before you open it.</p>
-        <ul class="ticks">
-          <li>Import files, folders and .zip, .7z and .rar archives, with watched folders</li>
-          <li>Kits and variants grouped for you, or make and group your own kits</li>
-          <li>Folders and subfolders, tags, collections, smart views and fast search</li>
-          <li>Creator, source and licence on every model, with a warning before you print a non-commercial model to sell</li>
-          <li>Space Savers: compressed 3MF and a duplicate finder</li>
-          <li>Safe with cloud folders: it never downloads files just to look at them</li>
-        </ul>
-      </div>
-      <div class="media"><div class="frame" data-full="assets/img/library.webp"><div class="bar"><i></i><i></i><i></i><span>Library</span></div><img src="assets/img/library.webp" width="1600" height="1000" alt="The Model Library with model cards, folders, tags and licence filters" loading="lazy" /></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MODEL EDITOR ============ -->
-<section id="editor">
-  <div class="wrap center">
-    <div class="eyebrow reveal">Model Editor <span class="tag-new">Expanded</span></div>
-    <h2 class="reveal">A workshop for your models, built into the slicer</h2>
-    <p class="sub reveal">Fix a broken download, cut a big model to fit, add magnets and joints, texture a surface or bend a pose. Every change is staged first, so you can undo it, then applied to the part on your plate.</p>
-  </div>
-  <div class="wrap">
-    <div class="showcase reveal">
-      <div class="tabs" role="tablist" aria-label="Model Editor screenshots">
-        <button class="tab on" type="button" role="tab" aria-selected="true" data-shot="cage">Cage deform</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-shot="texture">Surface texture</button>
-      </div>
-      <div class="frame" data-full="assets/img/editor-cage.webp" id="editorFrame">
-        <div class="bar"><i></i><i></i><i></i><span id="editorBar">Model Editor: Cage</span></div>
-        <img id="editorImg" src="assets/img/editor-cage.webp" width="1600" height="1000" alt="Model Editor: a vase reshaped with the Cage tool, with the two-column tool dock" loading="lazy" />
-      </div>
-    </div>
-
-    <div class="tool-groups">
-      <div class="tg reveal">
-        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><h4>Cut</h4></div>
-        <p>Plane, symmetry, grid and freeform cuts with alignment keys, cross-sections, and Flatten to remove old joints.</p>
-        <div class="chips"><span>Cut</span><span>Section</span><span>Flatten</span></div>
-      </div>
-      <div class="tg reveal">
-        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/></svg></span><h4>Check</h4></div>
-        <p>Calipers, a wall-thickness heatmap, Thicken Thin Areas and printability pins.</p>
-        <div class="chips"><span>Measure</span><span>Inspect</span></div>
-      </div>
-      <div class="tg reveal">
-        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></span><h4>Build</h4></div>
-        <p>Combine parts, add screw holes and nut traps, pair cut halves with magnets, pegs or pins, add text and bases, solidify messy meshes and reduce triangles.</p>
-        <div class="chips"><span>Fuse</span><span>Pair</span><span>Hardware</span><span>Text</span><span>Base</span><span>Reduce</span><span>Solid</span></div>
-      </div>
-      <div class="tg reveal">
-        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 21v-4"/></svg></span><h4>Print Prep</h4></div>
-        <p>Hollow with an even wall and optional lattice infill, keep areas solid, and cut drain holes where you click or where it suggests.</p>
-        <div class="chips"><span>Hollow</span><span>Drain</span></div>
-      </div>
-      <div class="tg reveal">
-        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><path d="M4 20c4 0 4-4 8-4s4 4 8 4"/><path d="M4 14c4 0 4-4 8-4s4 4 8 4"/><path d="M4 8c4 0 4-4 8-4s4 4 8 4"/></svg></span><h4>Surface</h4></div>
-        <p>Smooth, flatten and pinch brushes, Erase &amp; Fill to remove a detail and patch the hole, and six textures (or your own image) pressed into the surface.</p>
-        <div class="chips"><span>Sculpt</span><span>Erase</span><span>Texture</span></div>
-      </div>
-      <div class="tg reveal">
-        <div class="tg-head"><span class="tg-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><path d="M9 15c1-4 5-4 6-6"/></svg></span><h4>Reshape</h4></div>
-        <p>Chamfer and fillet edges, split a part along a line drawn on its surface, bend a zone, or drag a cage of handles to reshape the whole model.</p>
-        <div class="chips"><span>Edges</span><span>Seam</span><span>Bend</span><span>Cage</span></div>
-      </div>
-    </div>
-    <p class="fineprint reveal">Plus Auto Fix: removes floating shards and hidden inner shells, closes holes and fixes flipped faces, then tells you in plain words what it changed.</p>
-  </div>
-</section>
-
-<!-- ============ SUPPORTS ============ -->
-<section id="supports">
-  <div class="wrap">
-    <div class="feature flip violet reveal">
-      <div class="text">
-        <div class="eyebrow">Orientation &amp; supports</div>
-        <h3>Supports that find their own way</h3>
-        <p>UVox Studio tries many angles and scores each for peel area, suction cups and islands. It then finds every overhang and routes each support around the model to the plate, never through it.</p>
-        <ul class="ticks">
-          <li>Light, medium and heavy tips, set per resin profile</li>
-          <li>Tree branches, braces and a raft that holds it all together</li>
-          <li>Support brush, manual supports, movable columns and fan cones</li>
-          <li>Auto-place many parts, stack small ones and split across plates</li>
-          <li>Breakaway tips that snap off cleanly</li>
-        </ul>
-      </div>
-      <div class="media"><div class="frame" data-full="assets/img/automate.webp"><img src="assets/img/automate.webp" width="879" height="432" alt="The Automate window: printer, resin and support profiles with Generate Supports" loading="lazy" /></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CHECK & SLICE ============ -->
-<section id="check">
-  <div class="wrap">
-    <div class="feature reveal">
-      <div class="text">
-        <div class="eyebrow">Diagnostics</div>
-        <h3>Know it'll print before you press Print</h3>
-        <p>Every supported part gets a report: floating islands, support collisions, enclosed suction cups and the peel area of every layer, with the print time and resin cost.</p>
-        <ul class="ticks">
-          <li>Pass or fail check that every support reaches the model</li>
-          <li>Peel-area curve to spot the heaviest layers</li>
-          <li>Ranked orientations you can preview in 3D</li>
-          <li>Printability check for thin walls and unsupported edges</li>
-        </ul>
-      </div>
-      <div class="media"><div class="frame" data-full="assets/img/diagnostics.webp"><div class="bar"><i></i><i></i><i></i><span>Diagnostics</span></div><img src="assets/img/diagnostics.webp" width="1600" height="1000" alt="Diagnostics: support audit, peel-area profile and orientation candidates" loading="lazy" /></div></div>
-    </div>
-
-    <div class="feature flip violet reveal">
-      <div class="text">
-        <div class="eyebrow">Slice Inspector</div>
-        <h3>Look through every layer of the print file</h3>
-        <p>Slice the plate and step through it in 3D or as the 2D screen image. The inspector finds pixel islands, sealed voids and tiny vents, and fixes the common ones in one click.</p>
-        <ul class="ticks">
-          <li>Open any print file, even one made by another slicer</li>
-          <li>Pixel auto-repair for specks and resin traps</li>
-          <li>XY shrinkage and light-bleed compensation, and variable layer heights</li>
-          <li>Convert between print file formats</li>
-        </ul>
-      </div>
-      <div class="media"><div class="frame" data-full="assets/img/slice-inspector.webp"><div class="bar"><i></i><i></i><i></i><span>Slice Inspector</span></div><img src="assets/img/slice-inspector.webp" width="1600" height="1000" alt="Slice Inspector cutting through the sliced plate at layer 977, with telemetry and suggested fixes" loading="lazy" /></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PRINTERS & QUEUE ============ -->
-<section id="queue">
-  <div class="wrap">
-    <div class="feature reveal">
-      <div class="text">
-        <div class="eyebrow">Printers, queue &amp; projects</div>
-        <h3>Every printer, every job, one place</h3>
-        <p>Add the printers you own. Each one gets its own resin profiles and a queue folder, and print files go straight into that queue. Move jobs from Waiting to Printing to Removed, and the archive keeps the rest.</p>
-        <ul class="ticks">
-          <li>Resin profiles per printer, copied between machines in a click</li>
-          <li>Print times and "free at" times for each printer</li>
-          <li>Multi-plate jobs shared between printers of the same type</li>
-          <li>Projects with tasks, a shopping list, files and part groups</li>
-        </ul>
-      </div>
-      <div class="media stack">
-        <div class="frame" data-full="assets/img/print-queue.webp"><img src="assets/img/print-queue.webp" width="1100" height="867" alt="Print Queue with a printer's waiting job and the archive" loading="lazy" /></div>
-        <div class="frame" data-full="assets/img/print-file.webp"><img src="assets/img/print-file.webp" width="1000" height="1004" alt="Generate Print File window sending a .ctb file to a printer queue" loading="lazy" /></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MORE ============ -->
-<section id="more">
-  <div class="wrap center">
-    <div class="eyebrow reveal">And a lot more</div>
-    <h2 class="reveal">Built for people who print a lot</h2>
-    <p class="sub reveal">Tools that usually take three apps, a spreadsheet and some guesswork.</p>
+    <h2 class="reveal">Three jobs, one app</h2>
+    <p class="sub reveal">Most resin prints pass through a pile of folders, a mesh editor and a slicer. UVox Studio covers all three.</p>
     <div class="cards">
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h4>Exposure calibration</h4><p>One test plate with many exposure zones. Enter what you see, and set your resin profile's exposure from it.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20V10M12 20V6M17 20v-7"/></svg></div><h4>Support calibration</h4><p>Test plates for tip size, count, height, bracing, angle and penetration. Score the results to get support settings for your resin.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h4>Fast, even without a GPU</h4><p>12K and 16K slicing up to 50× faster than before, using far less memory. Slice results are reused when you only change exposure times.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h4>GPU acceleration</h4><p>NVIDIA (CUDA) and AMD (DirectML / ROCm) cards speed up the heavy maths. The GPU package installs itself, and the CPU always works.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/><path d="M8 13h8"/></svg></div><h4>Light project files</h4><p>.uvox projects point to models in your Library instead of copying them, or pack everything into one file to share.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h4>Troubleshooting built in</h4><p>Every error has a code that links to Help. A self-test and a one-click support bundle make problems quick to sort out.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div><h4>Updates itself</h4><p>Checks once a day, shows what's new, checks the download's checksum and installs in a click. Your settings and files stay put.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h4>A proper desktop app</h4><p>For Windows and Linux, in its own window. Double-click a model, print file or project to open it, and see it as a picture in your file manager. On Windows, the taskbar shows progress and flashes when a long job finishes. Interface size from 70% to 150%, and shortcut keys you can change.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>Private &amp; offline</h4><p>Everything runs on your computer. No account, no cloud upload, and your models never leave your PC.</p></div>
+      <a class="card reveal" href="./features/#library"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16.5 5 3.5-1 3 15-3.5 1z"/></svg></div><h3>A library for every model</h3><p>Import folders and archives. Kits are grouped for you, and each model shows its size, resin, cost and print time.</p><span class="more">Model Library</span></a>
+      <a class="card reveal" href="./features/#editor"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><path d="M9 15c1-4 5-4 6-6"/></svg></div><h3>An editor that fixes and reshapes</h3><p>Repair, cut, join, hollow, sculpt, texture and bend, with undo at every step.</p><span class="more">Model Editor</span></a>
+      <a class="card reveal" href="./features/#supports"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M12 21V11M12 15l-5-5M12 14l5-5M7 10V6M17 9V5M12 11V6"/></svg></div><h3>Supports that avoid the model</h3><p>It finds a good angle, supports every overhang and checks the result before you slice.</p><span class="more">Orientation &amp; supports</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ PRINTERS ============ -->
+<section id="tour">
+  <div class="wrap" data-shots>
+    <div class="center">
+      <h2 class="reveal">From the download folder to the print queue</h2>
+      <p class="sub reveal">Use any step on its own, or press Automate to orient, place and support the whole plate.</p>
+    </div>
+    <div class="flow reveal">
+      <button type="button" aria-pressed="true" data-src="./assets/img/library.webp" data-bar="Library" data-alt="The Model Library with model cards, folders, tags and licence filters"><b>Collect</b><span>Import files, folders and archives into your Library.</span></button>
+      <button type="button" aria-pressed="false" data-src="./assets/img/editor-cage.webp" data-bar="Model Editor: Cage" data-alt="Model Editor: a vase reshaped with the Cage tool"><b>Edit</b><span>Repair, cut, join, hollow, sculpt and reshape.</span></button>
+      <button type="button" aria-pressed="false" data-src="./assets/img/diagnostics.webp" data-bar="Diagnostics: ranked orientations" data-alt="Diagnostics: support audit, peel-area profile and orientation candidates"><b>Orient</b><span>Finds an angle with low peel force and suction.</span></button>
+      <button type="button" aria-pressed="false" data-src="./assets/img/build-plate.webp" data-bar="Build Plate" data-alt="The Build Plate with a trefoil knot on generated tree supports and a raft"><b>Support</b><span>Routes tree supports and a raft to every overhang.</span></button>
+      <button type="button" aria-pressed="false" data-src="./assets/img/slice-inspector.webp" data-bar="Slice Inspector" data-alt="Slice Inspector cutting through the sliced plate, with suggested fixes"><b>Check</b><span>Islands, suction cups and every layer.</span></button>
+      <button type="button" aria-pressed="false" data-src="./assets/img/print-queue.webp" data-bar="Print Queue" data-alt="Print Queue with a printer's waiting job and the archive"><b>Print</b><span>Slices straight into your printer's queue.</span></button>
+    </div>
+    <div class="frame shot-panel reveal" data-full="./assets/img/library.webp">
+      <div class="bar"><i></i><i></i><i></i><span>Library</span></div>
+      <img src="./assets/img/library.webp" width="1600" height="1000" alt="The Model Library with model cards, folders, tags and licence filters" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section id="switch">
+  <div class="wrap">
+    <div class="strip reveal">
+      <div><h3>No account</h3><p>Install it and start. There is nothing to sign up for.</p></div>
+      <div><h3>Works offline</h3><p>Your models never leave your PC.</p></div>
+      <div><h3>No adverts or paid tiers</h3><p>Every tool is in the free download.</p></div>
+      <div><h3>Bring your settings</h3><p>Import your resin profiles and support settings from CHITUBOX or Lychee.</p></div>
+    </div>
+    <p class="fineprint">Using another slicer now? <a href="./compare/">See how UVox Studio compares</a>.</p>
+  </div>
+</section>
+
 <section id="printers">
   <div class="wrap center">
-    <div class="eyebrow reveal">Printers</div>
     <h2 class="reveal">Works with the printer you already own</h2>
-    <p class="sub reveal">40+ printers are built in with their build volume, screen and file format: Elegoo, Anycubic, Phrozen, Creality, Uniformation and more. Anything else can be added as a custom printer.</p>
+    <p class="sub reveal">107 printers from 15 brands are built in with their build volume, screen and file type. Anything else can be added as a custom printer.</p>
     <div class="formats reveal">
-      <span class="chip"><b>.ctb</b>ChiTuBox</span>
-      <span class="chip"><b>.goo</b>Elegoo</span>
-      <span class="chip"><b>.pwmo and others</b>Anycubic Photon Mono</span>
-      <span class="chip"><b>.pm5s</b>Anycubic M5s</span>
-      <span class="chip"><b>.pm7 / .pwsz / .pm7m</b>Anycubic M7</span>
-      <span class="chip"><b>.cxdlp</b>Creality HALOT</span>
-      <span class="chip"><b>.cxdlpv4</b>Creality HALOT-MAGE</span>
-      <span class="chip"><b>.sl1 / .sl1s</b>Prusa SL1</span>
-      <span class="chip"><b>.cbddlp</b>Legacy ChiTu</span>
+      <span class="chip"><b>.ctb</b>Elegoo, Phrozen, EPAX and more</span>
+      <span class="chip"><b>.goo</b>Newer Elegoo</span>
+      <span class="chip"><b>12 types, .pwmo to .pm7m</b>Anycubic</span>
+      <span class="chip"><b>.cxdlp / .cxdlpv4</b>Creality HALOT</span>
+      <span class="chip"><b>.sl1 / .sl1s</b>Prusa</span>
+      <span class="chip"><b>.cbddlp</b>Older ChiTu boards</span>
     </div>
-    <p class="fineprint reveal" style="margin-top:22px">Models in: STL, OBJ and 3MF, from single files, folders or .zip, .7z and .rar archives.</p>
+    <div class="cta reveal"><a class="btn" href="./printers/">Find your printer</a></div>
+    <p class="fineprint reveal">New to UVox Studio? Make a small test print first. The Anycubic and Creality file types were checked with UVtools, but not yet on a printer.</p>
   </div>
 </section>
 
-<!-- ============ DOWNLOAD ============ -->
-<div class="wrap">
-  <div class="download reveal" id="download">
-    <div class="dl-grid">
-      <div>
-        <div class="eyebrow">Download</div>
-        <h2>Get UVox Studio</h2>
-        <p class="sub" style="font-size:17px">One file with everything inside. No Python, no setup, and no administrator rights needed.</p>
-        <div class="cta" style="justify-content:flex-start">
-          <a class="btn btn-primary btn-lg js-download" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
-            Download for Windows
-          </a>
-          <a class="btn btn-lg js-download-linux" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
-            Download for Linux
-          </a>
-        </div>
-        <div class="dl-meta js-dl-meta" style="text-align:left">&nbsp;</div>
-        <div class="alt-links">
-          <a class="js-portable" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Windows portable zip (no install)</a>
-          <a class="js-tarball" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Linux .tar.gz</a>
-          <a class="js-releases" href="https://github.com/Ezandor/uvox-studio-releases/releases">All versions &amp; release notes</a>
-        </div>
-        <p class="req"><b>Windows</b> 10 (1809 or later) or 11, 64-bit, about 450 MB of disk space. <b>Linux</b> x86_64 with glibc 2.28 or later (Ubuntu 20.04, Mint 20, Debian 11, Fedora 34 or newer), about 180 MB. NVIDIA or AMD graphics card optional.</p>
-      </div>
-      <ol class="steps">
-        <li><b>Windows:</b> run the downloaded installer.
-          <span class="note">If Windows shows <i>"Windows protected your PC"</i>, click <b>More info → Run anyway</b>. That appears for new apps that aren't code-signed yet.</span></li>
-        <li><b>Linux:</b> allow the AppImage to run (Properties → Permissions, or <span class="mono">chmod +x</span>) and double-click it.
-          <span class="note">Chrome, Chromium, Edge or Brave gives it a window of its own; otherwise it opens in your default browser.</span></li>
-        <li>Start <b>UVox Studio</b> (on Windows, from the Start menu).</li>
-        <li>Add your printer on the Printers page, then import your models into the Library or drop one on the plate.</li>
-        <li>Updates arrive by themselves: the app checks once a day and installs new versions in a click.</li>
-      </ol>
-    </div>
-  </div>
-</div>
-
-<!-- ============ WHAT'S NEW ============ -->
-<section id="new">
-  <div class="wrap center">
-    <div class="eyebrow reveal">What's new</div>
-    <h2 class="reveal">Recent releases</h2>
-    <p class="sub reveal">New versions arrive through the app's own updater. Full notes are on the <a class="js-releases" href="https://github.com/Ezandor/uvox-studio-releases/releases">releases page</a>.</p>
-  </div>
-  <div class="wrap timeline">
-    <div class="tl reveal"><span class="tl-ver">0.52</span><div><h4>A smoother Model Editor</h4><p>Paint a seam straight onto the model, move both parts when fusing and see where they overlap, and see in red what a cut removes. Measuring has a proper ruler and snaps to edges.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.51</span><div><h4>Library folders, kits and groups</h4><p>Folders inside folders, kits you make and group yourself, a new import window, and search across all of it. Print files now carry a clear, solid picture of the plate.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.50</span><div><h4>Pictures in File Explorer</h4><p>On Windows, models, print files and projects show as pictures in File Explorer, with a small UVox badge.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.49</span><div><h4>Open files with UVox Studio</h4><p>Double-click a model, print file or project to open it. On Linux, GNOME Files, Nemo and Caja also show them as pictures with a small UVox badge.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.48</span><div><h4>UVox Studio for Linux</h4><p>One AppImage file with nothing to install, or a portable .tar.gz. It has the same features, its own window and app menu entry, and it updates itself.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.47</span><div><h4>Edges, seams, bend and cage</h4><p>Chamfer or fillet edges, split a part along a line drawn on it, bend a zone and reshape with cage handles. Hollow and Drain are now Model Editor tools, in a two-column dock with group headings.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.46</span><div><h4>Library, editor and plate tweaks</h4><p>A full-window Library with folders and a 3D preview, an Assembly card for kitbashing, help pictures on every editor tool, and a Support Brush that paints right on the surface.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.45</span><div><h4>Sculpt, Erase &amp; Fill and Texture</h4><p>Smooth, flatten and pinch brushes, a mask, patching that follows the surrounding curve, and six built-in textures or your own image. The installer was also restyled.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.44</span><div><h4>Booleans, hardware and joints</h4><p>Fuse and imprint parts, screw holes, nut traps and inserts, pins, pegs and ball joints, and pairing of cut halves with magnets.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.43</span><div><h4>Cleanup and Solidify</h4><p>Auto Fix clears hidden shells and floating shards. Solidify turns thin, open or messy models into one watertight solid.</p></div></div>
-    <div class="tl reveal"><span class="tl-ver">0.40–0.42</span><div><h4>The Model Library</h4><p>One Library for all your models, with kits, tags, licences, commercial-print warnings, compressed 3MF and a duplicate finder.</p></div></div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
 <section id="faq">
   <div class="wrap center">
-    <div class="eyebrow reveal">FAQ</div>
     <h2 class="reveal">Questions</h2>
   </div>
   <div class="wrap faq">
     <details class="reveal"><summary>Do I need an account or an internet connection?</summary><p>No. UVox Studio runs entirely on your PC. It only goes online to check for updates (you can turn that off) and, the first time, to download the GPU package if you have an NVIDIA or AMD card.</p></details>
     <details class="reveal"><summary>Can it take in the models I already have?</summary><p>Yes. Import single files, whole folders or .zip, .7z and .rar archives. Copy or move them into the Library, and set up watched folders so it asks about new downloads. Kits and variants are grouped for you.</p></details>
     <details class="reveal"><summary>Does the Model Editor change my original files?</summary><p>No. Edits are staged, then applied to the part on your Build Plate. Your Library files stay as they are, unless you choose Save Copy to Library or Download STL.</p></details>
-    <details class="reveal"><summary>Why does Windows warn me when I install it?</summary><p>Windows SmartScreen warns about new apps that aren't signed with a paid code-signing certificate. Click <b>More info → Run anyway</b>. Each release lists the SHA-256 checksum of every file, and the app checks updates against it before installing.</p></details>
-    <details class="reveal"><summary>The Linux AppImage doesn't start. What now?</summary><p>If it says <span class="mono">fusermount3</span> is missing or it cannot mount, install the <span class="mono">fuse3</span> package (<span class="mono">libfuse2</span> is not needed), or start it with <span class="mono">--appimage-extract-and-run</span>. The <span class="mono">.tar.gz</span> never needs FUSE: unpack it and run <span class="mono">uvox-studio</span>. Keep the AppImage in a folder of your own so it can update itself.</p></details>
-    <details class="reveal"><summary>Where are my files kept?</summary><p>Your Library, printer queues, projects, the archive and logs are in the <span class="mono">UVox Studio</span> folder in Documents, which you can move to any drive in General Settings. Settings, caches and job files are in <span class="mono">%LOCALAPPDATA%\UVox Studio</span> (on Linux, <span class="mono">~/.local/share/uvox-studio</span>). Updating keeps all of them. Uninstalling on Windows always keeps the <span class="mono">UVox Studio</span> folder, and asks before removing the settings and caches (the default is to keep them).</p></details>
-    <details class="reveal"><summary>Does it work with my printer?</summary><p>If your printer uses one of the file formats above, yes. Over 40 popular models are built in. For anything else, choose Custom Printer and enter the build volume and screen resolution.</p></details>
+    <details class="reveal"><summary>Does it work with my printer?</summary><p>If your printer uses one of the file types above, it should. Look it up on the <a href="./printers/">Printers page</a>. If it isn't there, choose Custom Printer and enter the build volume and screen resolution. Start with a small test print.</p></details>
+    <details class="reveal"><summary>Can it send prints over Wi-Fi?</summary><p>Not yet. Print files go into a queue folder for each printer, ready to copy to a USB stick.</p></details>
     <details class="reveal"><summary>Do I need a graphics card?</summary><p>No. Every step runs on the CPU using all its cores. An NVIDIA or AMD card with 1 GB or more makes orienting, supports and slicing faster.</p></details>
-    <details class="reveal"><summary>How do updates work?</summary><p>Once a day the app looks for a new version and lets you know. Download &amp; Install checks the file, closes the app, installs the update and starts it again, keeping your settings.</p></details>
   </div>
+  <p class="fineprint">Installing or updating? See the <a href="./download/#help">install help</a>.</p>
 </section>
+
+<div class="wrap">
+  <div class="download reveal center" id="download">
+    <h2>Get UVox Studio</h2>
+    <p class="sub">One file with everything inside. No Python and no administrator rights needed.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" data-file="setup" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download for Windows</a>
+      <a class="btn btn-lg" data-file="appimage" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download for Linux</a>
+    </div>
+    <div class="dl-meta"><a href="./download/">Portable versions, requirements and checksums</a></div>
+  </div>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> UVox Studio</span>
-    <span><a class="js-releases" href="https://github.com/Ezandor/uvox-studio-releases/releases">Releases</a> · <a href="#download">Download</a> · <a href="#top">Back to top</a></span>
+    <span class="foot-links"><a href="./features/">Features</a><a href="./printers/">Printers</a><a href="./compare/">Compare</a><a href="./guides/">Guides</a><a href="./download/">Download</a><a href="./download/#new">What's new</a><a href="./contact/">Contact</a></span>
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot"><img alt="" /></div>
-
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot" tabindex="-1"><img alt="" /></div>
 <script>
 (() => {
+  // Points the download buttons at the newest release. Until it is known (or if GitHub can't be
+  // reached) they go to the releases page, as written in the HTML.
   const repo = document.querySelector('meta[name="uvox-releases-repo"]').content;
-  const releasesPage = `https://github.com/${repo}/releases/latest`;
-  document.getElementById("year").textContent = new Date().getFullYear();
-  document.querySelectorAll(".js-releases").forEach((a) => { a.href = `https://github.com/${repo}/releases`; });
-  document.querySelectorAll(".js-portable").forEach((a) => { a.href = releasesPage; });
-  // Until the release is known, the main buttons go to the download section / release page.
-  const mainBtns = document.querySelectorAll(".js-download");
-  mainBtns[1] && (mainBtns[1].href = releasesPage);
-  const linuxBtn = document.querySelector(".js-download-linux");
-  const tarball = document.querySelector(".js-tarball");
-  linuxBtn.href = tarball.href = releasesPage;
-  // On a Linux computer the button at the top is the Linux download.
+  const all = (sel) => document.querySelectorAll(sel);
   const onLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
-  if (onLinux) document.querySelector(".js-download-label").textContent = "Download for Linux";
+  if (onLinux) all(".js-auto-label").forEach((el) => { el.textContent = "Download for Linux"; });
 
   const mb = (n) => `${Math.round(n / 1048576)} MB`;
   const isGitHubUrl = (u) => typeof u === "string" && u.startsWith("https://github.com/");
-  const setMeta = (el, ver, sizes, date) => {
-    el.textContent = "";
-    if (!ver) {
-      el.textContent = "Windows and Linux (64-bit)";
-      return;
-    }
-    el.appendChild(document.createTextNode("Version "));
-    const b = document.createElement("b");
-    b.textContent = ver;
-    el.appendChild(b);
-    let tail = "";
-    if (date) tail += ` · ${date}`;
-    tail += sizes ? ` · ${sizes}` : " · Windows and Linux (64-bit)";
-    el.appendChild(document.createTextNode(tail));
-  };
   const applyRelease = (rel) => {
     const ver = String(rel.tag_name || "").replace(/^v/i, "");
+    if (!ver) return;
     const assets = Array.isArray(rel.assets) ? rel.assets : [];
-    const setup = assets.find((a) => a && /-win64-setup\.exe$/i.test(a.name) && isGitHubUrl(a.browser_download_url));
-    const zip = assets.find((a) => a && /-win64-portable\.zip$/i.test(a.name) && isGitHubUrl(a.browser_download_url));
-    const image = assets.find((a) => a && /-linux-x86_64\.AppImage$/i.test(a.name) && isGitHubUrl(a.browser_download_url));
-    const tgz = assets.find((a) => a && /-linux-x86_64\.tar\.gz$/i.test(a.name) && isGitHubUrl(a.browser_download_url));
-    const link = (a, file) => { if (a && file) { a.href = file.browser_download_url; a.setAttribute("download", ""); } };
-    link(mainBtns[0], onLinux ? image : setup);
-    link(mainBtns[1], setup);
-    link(linuxBtn, image);
-    link(tarball, tgz);
-    if (tgz) tarball.textContent = `Linux .tar.gz (${mb(tgz.size)})`;
-    if (zip) document.querySelectorAll(".js-portable").forEach((a) => { a.href = zip.browser_download_url; a.textContent = `Windows portable zip (${mb(zip.size)})`; });
+    const find = (re) => assets.find((a) => a && re.test(a.name) && isGitHubUrl(a.browser_download_url));
+    const files = {
+      setup: find(/-win64-setup\.exe$/i),
+      zip: find(/-win64-portable\.zip$/i),
+      appimage: find(/-linux-x86_64\.AppImage$/i),
+      targz: find(/-linux-x86_64\.tar\.gz$/i),
+    };
+    files.auto = onLinux ? files.appimage : files.setup;
+    all("[data-file]").forEach((a) => {
+      const f = files[a.dataset.file];
+      if (f) a.href = f.browser_download_url;
+    });
+    all("[data-size]").forEach((el) => {
+      const f = files[el.dataset.size];
+      if (f) el.textContent = mb(f.size);
+    });
+    all("[data-sum]").forEach((el) => {
+      const f = files[el.dataset.sum];
+      const m = /^sha256:([0-9a-f]{64})$/i.exec((f && f.digest) || "");
+      if (!m) return;
+      el.querySelector("code").textContent = m[1];
+      el.hidden = false;
+    });
     const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
-    document.querySelectorAll(".js-dl-meta").forEach((el) => setMeta(el, ver, [setup && `Windows ${mb(setup.size)}`, image && `Linux ${mb(image.size)}`].filter(Boolean).join(" · "), date));
-    document.getElementById("heroVersion").textContent = `Version ${ver} is out`;
+    all(".js-dl-meta").forEach((el) => { el.textContent = `Version ${ver}${date ? ` · ${date}` : ""} · 64-bit`; });
+    all(".js-version").forEach((el) => { el.textContent = `Version ${ver} is out`; });
   };
 
   const cacheKey = `uvox_rel_${repo}`;
   let cached = null;
   try {
-    const raw = sessionStorage.getItem(cacheKey);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.ts && (Date.now() - parsed.ts) < 600000 && parsed.data) cached = parsed.data;
-    }
+    const parsed = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+    if (parsed && parsed.ts && (Date.now() - parsed.ts) < 600000 && parsed.data) cached = parsed.data;
   } catch (_e) {}
-
-  (cached
-    ? Promise.resolve(cached)
-    : fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then((rel) => {
-          try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: rel })); } catch (_e) {}
-          return rel;
-        })
-  )
-    .then(applyRelease)
-    .catch(() => {
-      mainBtns.forEach((a, i) => { if (i === 1) a.href = releasesPage; });
-      document.querySelectorAll(".js-dl-meta").forEach((el) => setMeta(el, "", "", ""));
-    });
-
-  // Reveal on scroll
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }) : null;
-  document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
-
-  // Lightbox
-  const lb = document.getElementById("lightbox");
-  const lbImg = lb.querySelector("img");
-  let lbPrevFocus = null;
-  const openLb = (f) => {
-    lbPrevFocus = document.activeElement;
-    lbImg.src = f.dataset.full;
-    lbImg.alt = (f.querySelector("img") || {}).alt || "";
-    lb.classList.add("open");
-    lb.focus();
-  };
-  const closeLb = () => {
-    if (!lb.classList.contains("open")) return;
-    lb.classList.remove("open");
-    if (lbPrevFocus && typeof lbPrevFocus.focus === "function") lbPrevFocus.focus();
-  };
-  lb.setAttribute("tabindex", "-1");
-  document.querySelectorAll(".frame[data-full]").forEach((f) => {
-    f.setAttribute("role", "button");
-    f.setAttribute("tabindex", "0");
-    if (!f.getAttribute("aria-label")) {
-      const alt = (f.querySelector("img") || {}).alt;
-      f.setAttribute("aria-label", alt ? `Enlarge screenshot: ${alt}` : "Enlarge screenshot");
-    }
-    f.addEventListener("click", () => openLb(f));
-    f.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(f); }
-    });
-  });
-  lb.addEventListener("click", closeLb);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+  if (cached) { applyRelease(cached); return; }
+  fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((rel) => {
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: rel })); } catch (_e) {}
+      applyRelease(rel);
+    })
+    .catch(() => {});
 })();
 </script>
-<script>
-(() => {
-  // Model Editor screenshot tabs
-  const shots = {
-    cage: { src: "assets/img/editor-cage.webp", bar: "Model Editor: Cage", alt: "Model Editor: a vase reshaped with the Cage tool, with the two-column tool dock" },
-    texture: { src: "assets/img/editor-texture.webp", bar: "Model Editor: Texture", alt: "Model Editor: a sphere with the Scales texture pressed into its surface" },
-  };
-  const frame = document.getElementById("editorFrame");
-  const img = document.getElementById("editorImg");
-  const bar = document.getElementById("editorBar");
-  document.querySelectorAll(".showcase .tab").forEach((t) => {
-    t.addEventListener("click", () => {
-      const s = shots[t.dataset.shot];
-      if (!s) return;
-      document.querySelectorAll(".showcase .tab").forEach((o) => { o.classList.toggle("on", o === t); o.setAttribute("aria-selected", o === t ? "true" : "false"); });
-      img.src = s.src; img.alt = s.alt; bar.textContent = s.bar; frame.dataset.full = s.src;
-      frame.setAttribute("aria-label", `Enlarge screenshot: ${s.alt}`);
-    });
-  });
-})();
-</script>
+<script src="./assets/site.js?v=ec669d90"></script>
 </body>
 </html>

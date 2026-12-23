@@ -1,0 +1,70 @@
+<header class="page-head">
+  <div class="wrap">
+    <h1>Download UVox Studio</h1>
+    <p class="lead">Free for Windows and Linux. One file with everything inside: no Python and no administrator rights needed.</p>
+    <div class="dl-meta js-dl-meta">Windows and Linux, 64-bit</div>
+  </div>
+</header>
+
+<div class="wrap os-grid">
+  <div class="os">
+    <h2>Windows</h2>
+    <p>Windows 10 (1809 or later) or 11, 64-bit. About 450 MB of disk space.</p>
+    <a class="btn btn-primary btn-lg" data-file="setup" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download installer <small data-size="setup"></small></a>
+    <a class="btn" data-file="zip" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Portable .zip <small data-size="zip"></small></a>
+    <ol class="steps">
+      <li>Run the installer.<span class="note">If you see <i>"Windows protected your PC"</i>, click <b>More info → Run anyway</b>. That appears for apps that aren't code-signed yet.</span></li>
+      <li>Start <b>UVox Studio</b> from the Start menu.</li>
+      <li>Add your printer on the Printers page, then drop a model on the plate.</li>
+    </ol>
+  </div>
+  <div class="os">
+    <h2>Linux</h2>
+    <p>x86_64 with glibc 2.28 or later: Ubuntu 20.04, Mint 20, Debian 11, Fedora 34 or newer. About 180 MB.</p>
+    <a class="btn btn-primary btn-lg" data-file="appimage" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download AppImage <small data-size="appimage"></small></a>
+    <a class="btn" data-file="targz" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">.tar.gz <small data-size="targz"></small></a>
+    <ol class="steps">
+      <li>Allow the AppImage to run: Properties → Permissions, or <span class="mono">chmod +x</span>.</li>
+      <li>Double-click it.<span class="note">Chrome, Chromium, Edge or Brave gives it a window of its own. Otherwise it opens in your default browser.</span></li>
+      <li>Add your printer on the Printers page, then drop a model on the plate.</li>
+    </ol>
+  </div>
+</div>
+<p class="fineprint">New to this? <a href="{{root}}guides/first-print/">Make your first print, step by step</a>.</p>
+<p class="fineprint">A graphics card is optional. NVIDIA and AMD cards with 1 GB or more make heavy work faster. <a href="https://github.com/Ezandor/uvox-studio-releases/releases">All versions and release notes</a></p>
+
+<section id="help">
+  <div class="wrap center"><h2>Install help</h2></div>
+  <div class="wrap faq">
+    <details><summary>Why does Windows warn me when I install it?</summary><p>Windows SmartScreen warns about new apps that aren't signed with a paid code-signing certificate. Click <b>More info → Run anyway</b>. You can compare the file with its checksum below first.</p></details>
+    <details><summary>The Linux AppImage doesn't start. What now?</summary><p>If it says <span class="mono">fusermount3</span> is missing or it cannot mount, install the <span class="mono">fuse3</span> package (<span class="mono">libfuse2</span> is not needed), or start it with <span class="mono">--appimage-extract-and-run</span>. The <span class="mono">.tar.gz</span> never needs FUSE: unpack it and run <span class="mono">uvox-studio</span>. Keep the AppImage in a folder of your own so it can update itself.</p></details>
+    <details><summary>How do updates work?</summary><p>Once a day the app looks for a new version and lets you know. Download &amp; Install checks the file, closes the app, installs the update and starts it again, keeping your settings.</p></details>
+    <details><summary>Where are my files kept?</summary><p>Your Library, printer queues, projects, the archive and logs are in the <span class="mono">UVox Studio</span> folder in Documents, which you can move to any drive in General Settings. Settings, caches and job files are in <span class="mono">%LOCALAPPDATA%\UVox Studio</span> (on Linux, <span class="mono">~/.local/share/uvox-studio</span>). Updating keeps all of them. Uninstalling on Windows always keeps the <span class="mono">UVox Studio</span> folder, and asks before removing the settings and caches.</p></details>
+    <details id="checksums"><summary>How do I check my download? (SHA-256)</summary>
+      <p>Run <span class="mono">Get-FileHash &lt;file&gt;</span> in PowerShell, or <span class="mono">sha256sum &lt;file&gt;</span> on Linux, and compare the result. The checksums are also in <span class="mono">SHA256SUMS.txt</span> on the <a href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">release page</a>.</p>
+      <p class="sum" data-sum="setup" hidden>Windows installer<code></code></p>
+      <p class="sum" data-sum="zip" hidden>Windows portable .zip<code></code></p>
+      <p class="sum" data-sum="appimage" hidden>Linux AppImage<code></code></p>
+      <p class="sum" data-sum="targz" hidden>Linux .tar.gz<code></code></p>
+    </details>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap center">
+    <h2>What's new</h2>
+    <p class="sub">The highlights of each version. The <a href="https://github.com/Ezandor/uvox-studio-releases/releases">releases page</a> has the full notes.</p>
+    <input class="search" id="relSearch" type="search" placeholder="Search, e.g. supports" aria-label="Search the releases" autocomplete="off" />
+    <p class="fineprint" id="relNone" role="status" hidden>No release matches that.</p>
+  </div>
+  <div class="wrap">
+    <div class="timeline">
+{{releases}}
+    </div>
+    <details class="older" id="relOlder"><summary>Earlier versions</summary>
+    <div class="timeline">
+{{releases_older}}
+    </div>
+    </details>
+  </div>
+</section>

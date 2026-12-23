@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Built by site/_src/build_site.py: edit the files in site/_src/, not this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resin support calibration: find supports that hold | UVox Studio</title>
+<meta name="description" content="Print a plate of test blocks to find the smallest support tips that hold with your resin and printer, then save them as a support profile." />
+<link rel="canonical" href="https://ezandor.github.io/uvox-studio-releases/guides/support-test/" />
+<!-- The public repository that holds the releases (also the app's update source). -->
+<meta name="uvox-releases-repo" content="Ezandor/uvox-studio-releases" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="UVox Studio" />
+<meta property="og:title" content="Resin support calibration: find supports that hold | UVox Studio" />
+<meta property="og:description" content="Print a plate of test blocks to find the smallest support tips that hold with your resin and printer, then save them as a support profile." />
+<meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/guides/support-test/" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0a0f1c" />
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../../assets/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="../../assets/site.css?v=d9c27075" />
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="UVox Studio home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".95"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs><path d="M11 1.5h10l-3 9h-4z" fill="url(#beam)"/><path d="M16 9.5 27 15.5 16 21.5 5 15.5z" fill="#6ee7b7"/><path d="M5 15.5 16 21.5V31L5 25z" fill="#10b981"/><path d="M27 15.5 16 21.5V31L27 25z" fill="#047857"/></svg>
+      UVox Studio
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../../features/">Features</a>
+      <a href="../../printers/">Printers</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../guides/" aria-current="true">Guides</a>
+      <a href="../../download/#new">What&#x27;s new</a>
+      <a href="../../contact/">Contact</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="../../download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 7h16M4 12h16M4 17h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../../guides/">Guides</a></p>
+    <h1>Find supports that hold</h1>
+    <p class="lead">Print a plate of small test blocks, see which ones stay on, and save support settings that suit your resin.</p>
+  </div>
+</header>
+
+<article class="wrap guide">
+  <p>Every layer has to be pulled off the film at the bottom of the vat, and the supports take that pull. Tips that are too thin let go. Tips that are thicker than they need to be leave bigger marks to clean up. This test finds the smallest size that works with your printer and resin.</p>
+  <p class="note"><b>Do the exposure test first.</b> Exposure changes how strong the supports are, so a support test done at the wrong time won't tell you much. <a href="../../guides/exposure/">Find your exact exposure</a> shows you how.</p>
+
+  <h2 id="how">How the test works</h2>
+  <p>You get up to eight blocks on one plate. They're all the same, apart from one thing about their supports. Each block has its zone number and its setting on top. <b>T0.50</b>, for example, means 0.50 mm tips.</p>
+  <figure class="frame" data-full="../../assets/img/support-cal-block.webp"><img src="../../assets/img/support-cal-block.webp" width="1300" height="870" alt="One test block held above its own small raft by a grid of supports, with its zone number and T0.50 raised on top" loading="lazy" /></figure>
+
+  <h2 id="print">Print the test</h2>
+  <ol class="walk">
+    <li id="open">
+      <h3>Open the support test</h3>
+      <p>The test uses the printer and resin you have selected. Press <b>Create Print File</b> to see which they are, change them if you need to, and close the window. Then open the <b>☰</b> menu and choose <b>Calibration</b>, then <b>Support Calibration…</b></p>
+    </li>
+    <li id="choose">
+      <h3>Start with tip size</h3>
+      <p>Leave <b>Test Plate</b> on <b>Tip size</b> and keep the values it gives you. That prints tips of 0.20, 0.30, 0.40 and 0.50 mm.</p>
+      <p>Leave <b>Each setting twice (mirrored)</b> ticked. Each size then prints in two different places, so one bad spot on the plate can't fool you.</p>
+      <figure class="frame" data-full="../../assets/img/support-cal-setup.webp"><img src="../../assets/img/support-cal-setup.webp" width="1400" height="1083" alt="The Support Calibration window set to Tip size, with eight zones from 0.20 to 0.50 mm" loading="lazy" /></figure>
+    </li>
+    <li id="make">
+      <h3>Make the file and print it</h3>
+      <p>Press <b>Generate Test Plate</b>. It goes to your printer's folder, ready to copy to a USB stick from the <b>Print Queue</b> page.</p>
+    </li>
+  </ol>
+  <p class="note warn">Some blocks are meant to fail, and a block that comes off can stick to the film. Before your next print, check the vat and take out any loose or cured pieces.</p>
+
+  <h2 id="enter">Enter the results</h2>
+  <ol class="walk">
+    <li id="look">
+      <h3>Look before you remove anything</h3>
+      <p>Check the blocks while they're still on the plate. Once you take them off, you can't tell which supports broke during the print.</p>
+    </li>
+    <li id="rate">
+      <h3>Record each block</h3>
+      <p>Open <b>Support Calibration…</b> again and choose <b>2 · Enter results</b>. Pick your test print, then choose one result for each block:</p>
+      <ul>
+        <li><b>Held:</b> the block is still on all its supports.</li>
+        <li><b>Some broke:</b> it stayed on, but some supports snapped or pulled off. Type in how many.</li>
+        <li><b>Detached:</b> it fell off, or stuck to the film.</li>
+        <li><b>Not printed:</b> something else went wrong, so leave this block out.</li>
+      </ul>
+      <p>Your answers save as you go, so you can close the window and come back.</p>
+      <figure class="frame" data-full="../../assets/img/support-cal-results.webp"><img src="../../assets/img/support-cal-results.webp" width="1400" height="1587" alt="The Enter results tab: 0.20 mm blocks detached, 0.30 mm blocks lost some supports, 0.40 and 0.50 mm held, with two suggested tip sizes below" loading="lazy" /></figure>
+    </li>
+    <li id="apply">
+      <h3>Apply the suggestions</h3>
+      <p><b>Reliable minimum</b> is the smallest tip that held every time, with every larger one holding too. If your support settings are weaker than that, UVox Studio suggests new ones.</p>
+      <p>Tick the ones you want and press <b>Apply Selected</b>. They're saved as a support profile for that resin, with a ★ by its name, and it's chosen for you whenever you pick that resin.</p>
+    </li>
+    <li id="regenerate">
+      <h3>Generate your supports again</h3>
+      <p>Models you've already supported keep their old supports. Generate them again to use the new settings.</p>
+    </li>
+  </ol>
+
+  <h2 id="more">Which test to print next</h2>
+  <p>Tip size is enough for most people. If you want to go further, do <b>Support count</b> next.</p>
+  <table class="map">
+    <thead><tr><th scope="col">Test plate</th><th scope="col">What it tells you</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Support count</th><td>How far apart supports can be. It can suggest a new spacing for you.</td></tr>
+      <tr><th scope="row">Tip penetration</th><td>How far tips need to reach into the model. It can suggest a new depth.</td></tr>
+      <tr><th scope="row">Height × bracing</th><td>How tall supports can be before the model starts to drift, with and without braces.</td></tr>
+      <tr><th scope="row">Height × shaft thickness</th><td>How thick tall supports need to be.</td></tr>
+      <tr><th scope="row">Angled tips (chamfer)</th><td>Whether slanted tips hold a sloping face better than upright ones.</td></tr>
+      <tr><th scope="row">Cone vs ball</th><td>Whether pointed or ball-shaped tips hold better at the same size.</td></tr>
+      <tr><th scope="row">Equal contact area</th><td>Whether a few large tips hold as well as many small ones.</td></tr>
+    </tbody>
+  </table>
+  <p class="after">Only Tip size, Support count and Tip penetration suggest new settings. The others show you what happened, and you decide what to change.</p>
+
+  <h2 id="problems">If the results don't help</h2>
+  <div class="faq">
+    <details><summary>Every block held</summary><p>Your resin can use smaller tips than you tested. Print again with a lower <b>First value</b> to find where they start to fail, or stay with what you have.</p></details>
+    <details><summary>Every block failed</summary><p>Check your exposure first. If that's right, print again with a higher <b>First value</b>.</p></details>
+    <details><summary>The same setting held in one place and failed in another</summary><p>The plate may not be level, or the film may be worn on one side. Fix that and print the test again before you change any settings.</p></details>
+    <details><summary>The rafts came off the plate</summary><p>That's about the first layers, not the supports. Level the plate, then raise <b>Bottom exposure</b> a little. Mark those blocks <b>Not printed</b>.</p></details>
+  </div>
+
+  <h2 id="again">When to test again</h2>
+  <p>Repeat it when you change resin or make a big change to your exposure or layer height. Each resin keeps its own support profile, so testing a new one doesn't change the others.</p>
+</article>
+
+<div class="wrap">
+  <div class="download center">
+    <h2>Ready to test your supports?</h2>
+    <p class="sub">Support calibration is part of UVox Studio, and it's free.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="../../download/">Download UVox Studio</a></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> UVox Studio</span>
+    <span class="foot-links"><a href="../../features/">Features</a><a href="../../printers/">Printers</a><a href="../../compare/">Compare</a><a href="../../guides/">Guides</a><a href="../../download/">Download</a><a href="../../download/#new">What's new</a><a href="../../contact/">Contact</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot" tabindex="-1"><img alt="" /></div>
+<script src="../../assets/site.js?v=ec669d90"></script>
+</body>
+</html>

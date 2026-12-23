@@ -1,0 +1,57 @@
+(() => {
+  // Points the download buttons at the newest release. Until it is known (or if GitHub can't be
+  // reached) they go to the releases page, as written in the HTML.
+  const repo = document.querySelector('meta[name="uvox-releases-repo"]').content;
+  const all = (sel) => document.querySelectorAll(sel);
+  const onLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
+  if (onLinux) all(".js-auto-label").forEach((el) => { el.textContent = "Download for Linux"; });
+
+  const mb = (n) => `${Math.round(n / 1048576)} MB`;
+  const isGitHubUrl = (u) => typeof u === "string" && u.startsWith("https://github.com/");
+  const applyRelease = (rel) => {
+    const ver = String(rel.tag_name || "").replace(/^v/i, "");
+    if (!ver) return;
+    const assets = Array.isArray(rel.assets) ? rel.assets : [];
+    const find = (re) => assets.find((a) => a && re.test(a.name) && isGitHubUrl(a.browser_download_url));
+    const files = {
+      setup: find(/-win64-setup\.exe$/i),
+      zip: find(/-win64-portable\.zip$/i),
+      appimage: find(/-linux-x86_64\.AppImage$/i),
+      targz: find(/-linux-x86_64\.tar\.gz$/i),
+    };
+    files.auto = onLinux ? files.appimage : files.setup;
+    all("[data-file]").forEach((a) => {
+      const f = files[a.dataset.file];
+      if (f) a.href = f.browser_download_url;
+    });
+    all("[data-size]").forEach((el) => {
+      const f = files[el.dataset.size];
+      if (f) el.textContent = mb(f.size);
+    });
+    all("[data-sum]").forEach((el) => {
+      const f = files[el.dataset.sum];
+      const m = /^sha256:([0-9a-f]{64})$/i.exec((f && f.digest) || "");
+      if (!m) return;
+      el.querySelector("code").textContent = m[1];
+      el.hidden = false;
+    });
+    const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+    all(".js-dl-meta").forEach((el) => { el.textContent = `Version ${ver}${date ? ` · ${date}` : ""} · 64-bit`; });
+    all(".js-version").forEach((el) => { el.textContent = `Version ${ver} is out`; });
+  };
+
+  const cacheKey = `uvox_rel_${repo}`;
+  let cached = null;
+  try {
+    const parsed = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+    if (parsed && parsed.ts && (Date.now() - parsed.ts) < 600000 && parsed.data) cached = parsed.data;
+  } catch (_e) {}
+  if (cached) { applyRelease(cached); return; }
+  fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((rel) => {
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: rel })); } catch (_e) {}
+      applyRelease(rel);
+    })
+    .catch(() => {});
+})();

@@ -1,0 +1,162 @@
+[
+  {
+    "version": "0.56",
+    "title": "An exposure test for every printer",
+    "text": "Exposure Calibration picks a method to suit your printer, and starts around your resin's own time. Creality and other printers get a set of small prints, and the Prusa SL1 and newer Anycubic printers use the test built into them."
+  },
+  {
+    "version": "0.55",
+    "title": "Resin settings from other slicers",
+    "text": "Import resin profiles from CHITUBOX (.cfgx), Lychee (.lyr) and Anycubic Photon Workshop (.pwsr). You see what's in the file first, with a warning if it was made for another printer."
+  },
+  {
+    "version": "0.54",
+    "title": "Cancel a running job, and a deep check",
+    "text": "A Cancel button stops hollowing, supports, slicing and other long jobs. The plate and project stay as they were, and half-made files are deleted. The updates that followed fixed problems found in a full check of the app: hollowed models print hollow, holes come out the right size, and you're warned before anything prints in mid-air."
+  },
+  {
+    "version": "0.53",
+    "title": "Resin settings from the makers",
+    "text": "Search 144 published resin settings from Elegoo, Anycubic, Siraya Tech, Phrozen and SUNLU, and add them as profiles. Print files for Anycubic, Elegoo and Creality printers were corrected, and damaged files are recovered from a backup."
+  },
+  {
+    "version": "0.52",
+    "title": "A smoother Model Editor",
+    "text": "Paint a seam straight onto the model, move both parts when fusing and see where they overlap, and see in red what a cut removes. Measuring has a proper ruler and snaps to edges."
+  },
+  {
+    "version": "0.51",
+    "title": "Library folders, kits and groups",
+    "text": "Folders inside folders, kits you make and group yourself, a new import window, and search across all of it. Print files now carry a clear, solid picture of the plate."
+  },
+  {
+    "version": "0.50",
+    "title": "Pictures in File Explorer",
+    "text": "On Windows, models, print files and projects show as pictures in File Explorer, with a small UVox badge."
+  },
+  {
+    "version": "0.49",
+    "title": "Open files with UVox Studio",
+    "text": "Double-click a model, print file or project to open it. On Linux, GNOME Files, Nemo and Caja also show them as pictures with a small UVox badge."
+  },
+  {
+    "version": "0.48",
+    "title": "UVox Studio for Linux",
+    "text": "One AppImage file with nothing to install, or a portable .tar.gz. It has the same features, its own window and app menu entry, and it updates itself.",
+    "older": true
+  },
+  {
+    "version": "0.47",
+    "title": "Edges, seams, bend and cage",
+    "text": "Chamfer or fillet edges, split a part along a line drawn on it, bend a zone and reshape with cage handles. Hollow and Drain are now Model Editor tools, in a two-column dock with group headings.",
+    "older": true
+  },
+  {
+    "version": "0.46",
+    "title": "Library, editor and plate tweaks",
+    "text": "A full-window Library with folders and a 3D preview, an Assembly card for kitbashing, help pictures on every editor tool, and a Support Brush that paints right on the surface.",
+    "older": true
+  },
+  {
+    "version": "0.45",
+    "title": "Sculpt, Erase & Fill and Texture",
+    "text": "Smooth, flatten and pinch brushes, a mask, patching that follows the surrounding curve, and six built-in textures or your own image. The installer was also restyled.",
+    "older": true
+  },
+  {
+    "version": "0.44",
+    "title": "Booleans, hardware and joints",
+    "text": "Fuse and imprint parts, screw holes, nut traps and inserts, pins, pegs and ball joints, and pairing of cut halves with magnets.",
+    "older": true
+  },
+  {
+    "version": "0.43",
+    "title": "Cleanup and Solidify",
+    "text": "Auto Fix clears hidden shells and floating shards. Solidify turns thin, open or messy models into one watertight solid.",
+    "older": true
+  },
+  {
+    "version": "0.40–0.42",
+    "title": "The Model Library",
+    "text": "One Library for all your models, with kits, tags, licences, commercial-print warnings, compressed 3MF and a duplicate finder.",
+    "older": true
+  },
+  {
+    "version": "0.39",
+    "title": "Faster slicing without a graphics card",
+    "text": "12K and 16K slicing uses far less memory, auto-orientation is about three times faster, and slices are reused when you only change exposure settings.",
+    "older": true
+  },
+  {
+    "version": "0.37",
+    "title": "A proper start-up on Windows",
+    "text": "A splash window with progress, a tidier title bar and job progress on the taskbar button.",
+    "older": true
+  },
+  {
+    "version": "0.35–0.36",
+    "title": "The Windows app",
+    "text": "An installer and a portable version with everything inside, and updates from inside the app.",
+    "older": true
+  },
+  {
+    "version": "0.33–0.34",
+    "title": "Troubleshooting built in",
+    "text": "Every error has a code with help, and there is a self-test and a one-click support bundle.",
+    "older": true
+  },
+  {
+    "version": "0.32",
+    "title": "Support review and small parts",
+    "text": "Ball nodes and fan cones on supports, faster support editing, and splitting the old supports off a pre-supported model.",
+    "older": true
+  },
+  {
+    "version": "0.31",
+    "title": "A new look",
+    "text": "A new logo, page buttons with icons, and clear progress in the middle of the screen.",
+    "older": true
+  },
+  {
+    "version": "0.29–0.30",
+    "title": "Printers and print queues",
+    "text": "A page for the printers you own, a queue for each one, plates shared between printers, and project folders.",
+    "older": true
+  },
+  {
+    "version": "0.28",
+    "title": "Support calibration",
+    "text": "Test plates that find the right tip size, count, height and bracing for your resin.",
+    "older": true
+  },
+  {
+    "version": "0.27",
+    "title": "More work on the graphics card",
+    "text": "Height zones, wall offsets and the thickness heatmap run on NVIDIA and AMD cards, and Help & Reference was added.",
+    "older": true
+  },
+  {
+    "version": "0.26",
+    "title": "Precision slicing",
+    "text": "Shrinkage and light-bleed compensation, layer heights that change by zone, and exposure calibration.",
+    "older": true
+  },
+  {
+    "version": "0.25",
+    "title": "Model Editor Pro",
+    "text": "Calipers, wall thickness, kitbashing, text, bases and triangle reduction on a new tool shelf.",
+    "older": true
+  },
+  {
+    "version": "0.24",
+    "title": "Support Brush",
+    "text": "Paint where supports must go, where they must not, or draw a line of them.",
+    "older": true
+  },
+  {
+    "version": "0.23",
+    "title": "Projects with many plates",
+    "text": "Up to 100 plates in one project, an overview of all of them, and part groups.",
+    "older": true
+  }
+]

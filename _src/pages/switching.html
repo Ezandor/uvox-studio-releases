@@ -1,0 +1,77 @@
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="{{root}}guides/">Guides</a></p>
+    <h1>Switching from CHITUBOX or Lychee</h1>
+    <p class="lead">Your models come straight across. Some settings do too, and the rest take a few minutes to enter.</p>
+  </div>
+</header>
+
+<article class="wrap guide">
+  <aside class="note"><b>Before you switch</b><p>UVox Studio can't send files over Wi-Fi, has no Mac version and is in English only. The <a href="{{root}}compare/">Compare page</a> shows the rest. You can keep your old slicer installed and use both.</p></aside>
+
+  <h2 id="bring">What you can bring</h2>
+  <table class="map">
+    <thead><tr><th scope="col">You have</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">STL, OBJ or 3MF models</th><td>Open them as they are, or import whole folders and .zip, .7z and .rar files into the Library.</td></tr>
+      <tr><th scope="row">CHITUBOX projects <code>.chitubox</code></th><td>These don't open. In CHITUBOX, export the models as STL first.</td></tr>
+      <tr><th scope="row">Lychee scenes <code>.lys</code></th><td>These don't open. In Lychee, export the model as STL first. You can include its supports.</td></tr>
+      <tr><th scope="row">CHITUBOX resin settings <code>.cfgx</code> <code>.cfg</code></th><td>These import. See step 2.</td></tr>
+      <tr><th scope="row">Lychee resin profiles <code>.lyr</code></th><td>These import, even when one file holds many resins. See step 2.</td></tr>
+      <tr><th scope="row">CHITUBOX support settings <code>.cfg</code></th><td>These import. See step 3.</td></tr>
+      <tr><th scope="row">Lychee support settings <code>.lyx</code></th><td>These import. See step 3.</td></tr>
+      <tr><th scope="row">Lychee printer profiles <code>.lyp</code></th><td>These don't import. Choose your printer from the list in UVox Studio.</td></tr>
+      <tr><th scope="row">Finished print files, such as <code>.ctb</code> and <code>.goo</code></th><td>Open them in the Slice Inspector to check, repair or convert. They hold layers, not a model, so you can't move the supports. Encrypted .ctb files, which some printers need, don't open.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="move">Move across in five steps</h2>
+  <ol class="walk">
+    <li>
+      <h3>Add your printer</h3>
+      <p>Open <b>Printers</b>, press <b>Add Printer</b> and pick the same model you use now.</p>
+    </li>
+    <li>
+      <h3>Bring your resin settings</h3>
+      <p>Export your resin from CHITUBOX as .cfgx or .cfg, or from Lychee as .lyr. In UVox Studio, open your printer, press <b>Import Resin Profile</b> and pick the file. If it holds several resins, tick the ones you want.</p>
+      <p>UVox Studio warns you if the settings were made for a different printer. With .cfgx and .lyr files, it also lists anything it can't bring across. Check the numbers against your old slicer before you print.</p>
+    </li>
+    <li>
+      <h3>Bring your support settings, if you changed them</h3>
+      <p>Open ☰, then <b>Settings Windows</b> and <b>Support Settings</b>, and press <b>Import .CFG/.LYX</b>. If you never changed them, start with the built-in profile.</p>
+    </li>
+    <li>
+      <h3>Load a model you've already printed</h3>
+      <p>A model you know well shows you the differences. If it has supports in the file, you can choose <b>Keep as is</b>, or split them off and make new ones. Splitting only works when the supports are separate pieces.</p>
+    </li>
+    <li>
+      <h3>Print it and compare</h3>
+      <p>Follow <a href="{{root}}guides/first-print/#supports">Your first print from step 5</a>. The same exposure time can give a slightly different result in another slicer, so start small, or <a href="{{root}}guides/exposure/">run an exposure test</a>.</p>
+    </li>
+  </ol>
+
+  <h2 id="where">Where to find what you use now</h2>
+  <table class="map">
+    <thead><tr><th scope="col">In your old slicer</th><th scope="col">In UVox Studio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Magic Button <i>Lychee</i><br>ChituAction <i>CHITUBOX</i></th><td><b>Automate</b>, above the Parts list. It turns and supports the model. Hollowing and slicing are separate steps.</td></tr>
+      <tr><th scope="row">Island Detector <i>Lychee</i><br>Detect Islands <i>CHITUBOX</i></th><td><b>Diagnostics</b> before slicing, and the <b>Slice Inspector</b> after.</td></tr>
+      <tr><th scope="row">Suction Cup Detector <i>Lychee</i></th><td><b>Suction Vents</b> in Diagnostics, which can place the drain holes for you.</td></tr>
+      <tr><th scope="row">Support Painting <i>Lychee</i></th><td>The <b>Support Brush</b>: paint where supports must go, or mustn't.</td></tr>
+      <tr><th scope="row">Edit Support <i>CHITUBOX</i></th><td><b>Edit Supports</b> and <b>Manual Supports</b>, in the tools on the left.</td></tr>
+      <tr><th scope="row">Planar Cut <i>Lychee</i><br>Cut <i>CHITUBOX</i></th><td><b>Cut</b> in the Model Editor, with pegs to line the halves up.</td></tr>
+      <tr><th scope="row">Slicing by Height <i>CHITUBOX</i></th><td><b>Height Zones</b>, when you make the print file.</td></tr>
+      <tr><th scope="row">Multi-Plate <i>Lychee</i><br>Multi-platform <i>CHITUBOX</i></th><td>The plate tabs under the 3D view, up to 100 in a project.</td></tr>
+      <tr><th scope="row">ChituManager <i>CHITUBOX</i></th><td>There's no network sending. <b>Print Queue</b> keeps the files in order, and you copy them across by USB.</td></tr>
+    </tbody>
+  </table>
+  <p class="fineprint">Names and file types were checked on each maker's own pages on {{compare_checked}}. The <a href="{{root}}compare/#sources">sources are on the Compare page</a>.</p>
+</article>
+
+<div class="wrap">
+  <div class="download center">
+    <h2>Try it with one model</h2>
+    <p class="sub">Free for Windows and Linux, with no account.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="{{root}}download/">Download UVox Studio</a></div>
+  </div>
+</div>

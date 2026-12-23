@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- Built by site/_src/build_site.py: edit the files in site/_src/, not this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Download UVox Studio for Windows and Linux</title>
+<meta name="description" content="Get the UVox Studio installer or portable zip for Windows, or the AppImage or .tar.gz for Linux. System requirements, checksums, install help and what&#x27;s new." />
+<link rel="canonical" href="https://ezandor.github.io/uvox-studio-releases/download/" />
+<!-- The public repository that holds the releases (also the app's update source). -->
+<meta name="uvox-releases-repo" content="Ezandor/uvox-studio-releases" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="UVox Studio" />
+<meta property="og:title" content="Download UVox Studio for Windows and Linux" />
+<meta property="og:description" content="Get the UVox Studio installer or portable zip for Windows, or the AppImage or .tar.gz for Linux. System requirements, checksums, install help and what&#x27;s new." />
+<meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/download/" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0a0f1c" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="../assets/site.css?v=d9c27075" />
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="UVox Studio home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".95"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs><path d="M11 1.5h10l-3 9h-4z" fill="url(#beam)"/><path d="M16 9.5 27 15.5 16 21.5 5 15.5z" fill="#6ee7b7"/><path d="M5 15.5 16 21.5V31L5 25z" fill="#10b981"/><path d="M27 15.5 16 21.5V31L27 25z" fill="#047857"/></svg>
+      UVox Studio
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../features/">Features</a>
+      <a href="../printers/">Printers</a>
+      <a href="../compare/">Compare</a>
+      <a href="../guides/">Guides</a>
+      <a href="../download/#new">What&#x27;s new</a>
+      <a href="../contact/">Contact</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="../download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 7h16M4 12h16M4 17h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <h1>Download UVox Studio</h1>
+    <p class="lead">Free for Windows and Linux. One file with everything inside: no Python and no administrator rights needed.</p>
+    <div class="dl-meta js-dl-meta">Windows and Linux, 64-bit</div>
+  </div>
+</header>
+
+<div class="wrap os-grid">
+  <div class="os">
+    <h2>Windows</h2>
+    <p>Windows 10 (1809 or later) or 11, 64-bit. About 450 MB of disk space.</p>
+    <a class="btn btn-primary btn-lg" data-file="setup" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download installer <small data-size="setup"></small></a>
+    <a class="btn" data-file="zip" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Portable .zip <small data-size="zip"></small></a>
+    <ol class="steps">
+      <li>Run the installer.<span class="note">If you see <i>"Windows protected your PC"</i>, click <b>More info → Run anyway</b>. That appears for apps that aren't code-signed yet.</span></li>
+      <li>Start <b>UVox Studio</b> from the Start menu.</li>
+      <li>Add your printer on the Printers page, then drop a model on the plate.</li>
+    </ol>
+  </div>
+  <div class="os">
+    <h2>Linux</h2>
+    <p>x86_64 with glibc 2.28 or later: Ubuntu 20.04, Mint 20, Debian 11, Fedora 34 or newer. About 180 MB.</p>
+    <a class="btn btn-primary btn-lg" data-file="appimage" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download AppImage <small data-size="appimage"></small></a>
+    <a class="btn" data-file="targz" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">.tar.gz <small data-size="targz"></small></a>
+    <ol class="steps">
+      <li>Allow the AppImage to run: Properties → Permissions, or <span class="mono">chmod +x</span>.</li>
+      <li>Double-click it.<span class="note">Chrome, Chromium, Edge or Brave gives it a window of its own. Otherwise it opens in your default browser.</span></li>
+      <li>Add your printer on the Printers page, then drop a model on the plate.</li>
+    </ol>
+  </div>
+</div>
+<p class="fineprint">New to this? <a href="../guides/first-print/">Make your first print, step by step</a>.</p>
+<p class="fineprint">A graphics card is optional. NVIDIA and AMD cards with 1 GB or more make heavy work faster. <a href="https://github.com/Ezandor/uvox-studio-releases/releases">All versions and release notes</a></p>
+
+<section id="help">
+  <div class="wrap center"><h2>Install help</h2></div>
+  <div class="wrap faq">
+    <details><summary>Why does Windows warn me when I install it?</summary><p>Windows SmartScreen warns about new apps that aren't signed with a paid code-signing certificate. Click <b>More info → Run anyway</b>. You can compare the file with its checksum below first.</p></details>
+    <details><summary>The Linux AppImage doesn't start. What now?</summary><p>If it says <span class="mono">fusermount3</span> is missing or it cannot mount, install the <span class="mono">fuse3</span> package (<span class="mono">libfuse2</span> is not needed), or start it with <span class="mono">--appimage-extract-and-run</span>. The <span class="mono">.tar.gz</span> never needs FUSE: unpack it and run <span class="mono">uvox-studio</span>. Keep the AppImage in a folder of your own so it can update itself.</p></details>
+    <details><summary>How do updates work?</summary><p>Once a day the app looks for a new version and lets you know. Download &amp; Install checks the file, closes the app, installs the update and starts it again, keeping your settings.</p></details>
+    <details><summary>Where are my files kept?</summary><p>Your Library, printer queues, projects, the archive and logs are in the <span class="mono">UVox Studio</span> folder in Documents, which you can move to any drive in General Settings. Settings, caches and job files are in <span class="mono">%LOCALAPPDATA%\UVox Studio</span> (on Linux, <span class="mono">~/.local/share/uvox-studio</span>). Updating keeps all of them. Uninstalling on Windows always keeps the <span class="mono">UVox Studio</span> folder, and asks before removing the settings and caches.</p></details>
+    <details id="checksums"><summary>How do I check my download? (SHA-256)</summary>
+      <p>Run <span class="mono">Get-FileHash &lt;file&gt;</span> in PowerShell, or <span class="mono">sha256sum &lt;file&gt;</span> on Linux, and compare the result. The checksums are also in <span class="mono">SHA256SUMS.txt</span> on the <a href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">release page</a>.</p>
+      <p class="sum" data-sum="setup" hidden>Windows installer<code></code></p>
+      <p class="sum" data-sum="zip" hidden>Windows portable .zip<code></code></p>
+      <p class="sum" data-sum="appimage" hidden>Linux AppImage<code></code></p>
+      <p class="sum" data-sum="targz" hidden>Linux .tar.gz<code></code></p>
+    </details>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap center">
+    <h2>What's new</h2>
+    <p class="sub">The highlights of each version. The <a href="https://github.com/Ezandor/uvox-studio-releases/releases">releases page</a> has the full notes.</p>
+    <input class="search" id="relSearch" type="search" placeholder="Search, e.g. supports" aria-label="Search the releases" autocomplete="off" />
+    <p class="fineprint" id="relNone" role="status" hidden>No release matches that.</p>
+  </div>
+  <div class="wrap">
+    <div class="timeline">
+      <div class="tl"><span class="tl-ver">0.56</span><div><h3>An exposure test for every printer</h3><p>Exposure Calibration picks a method to suit your printer, and starts around your resin&#x27;s own time. Creality and other printers get a set of small prints, and the Prusa SL1 and newer Anycubic printers use the test built into them.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.55</span><div><h3>Resin settings from other slicers</h3><p>Import resin profiles from CHITUBOX (.cfgx), Lychee (.lyr) and Anycubic Photon Workshop (.pwsr). You see what&#x27;s in the file first, with a warning if it was made for another printer.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.54</span><div><h3>Cancel a running job, and a deep check</h3><p>A Cancel button stops hollowing, supports, slicing and other long jobs. The plate and project stay as they were, and half-made files are deleted. The updates that followed fixed problems found in a full check of the app: hollowed models print hollow, holes come out the right size, and you&#x27;re warned before anything prints in mid-air.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.53</span><div><h3>Resin settings from the makers</h3><p>Search 144 published resin settings from Elegoo, Anycubic, Siraya Tech, Phrozen and SUNLU, and add them as profiles. Print files for Anycubic, Elegoo and Creality printers were corrected, and damaged files are recovered from a backup.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.52</span><div><h3>A smoother Model Editor</h3><p>Paint a seam straight onto the model, move both parts when fusing and see where they overlap, and see in red what a cut removes. Measuring has a proper ruler and snaps to edges.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.51</span><div><h3>Library folders, kits and groups</h3><p>Folders inside folders, kits you make and group yourself, a new import window, and search across all of it. Print files now carry a clear, solid picture of the plate.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.50</span><div><h3>Pictures in File Explorer</h3><p>On Windows, models, print files and projects show as pictures in File Explorer, with a small UVox badge.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.49</span><div><h3>Open files with UVox Studio</h3><p>Double-click a model, print file or project to open it. On Linux, GNOME Files, Nemo and Caja also show them as pictures with a small UVox badge.</p></div></div>
+    </div>
+    <details class="older" id="relOlder"><summary>Earlier versions</summary>
+    <div class="timeline">
+      <div class="tl"><span class="tl-ver">0.48</span><div><h3>UVox Studio for Linux</h3><p>One AppImage file with nothing to install, or a portable .tar.gz. It has the same features, its own window and app menu entry, and it updates itself.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.47</span><div><h3>Edges, seams, bend and cage</h3><p>Chamfer or fillet edges, split a part along a line drawn on it, bend a zone and reshape with cage handles. Hollow and Drain are now Model Editor tools, in a two-column dock with group headings.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.46</span><div><h3>Library, editor and plate tweaks</h3><p>A full-window Library with folders and a 3D preview, an Assembly card for kitbashing, help pictures on every editor tool, and a Support Brush that paints right on the surface.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.45</span><div><h3>Sculpt, Erase &amp; Fill and Texture</h3><p>Smooth, flatten and pinch brushes, a mask, patching that follows the surrounding curve, and six built-in textures or your own image. The installer was also restyled.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.44</span><div><h3>Booleans, hardware and joints</h3><p>Fuse and imprint parts, screw holes, nut traps and inserts, pins, pegs and ball joints, and pairing of cut halves with magnets.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.43</span><div><h3>Cleanup and Solidify</h3><p>Auto Fix clears hidden shells and floating shards. Solidify turns thin, open or messy models into one watertight solid.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.40–0.42</span><div><h3>The Model Library</h3><p>One Library for all your models, with kits, tags, licences, commercial-print warnings, compressed 3MF and a duplicate finder.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.39</span><div><h3>Faster slicing without a graphics card</h3><p>12K and 16K slicing uses far less memory, auto-orientation is about three times faster, and slices are reused when you only change exposure settings.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.37</span><div><h3>A proper start-up on Windows</h3><p>A splash window with progress, a tidier title bar and job progress on the taskbar button.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.35–0.36</span><div><h3>The Windows app</h3><p>An installer and a portable version with everything inside, and updates from inside the app.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.33–0.34</span><div><h3>Troubleshooting built in</h3><p>Every error has a code with help, and there is a self-test and a one-click support bundle.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.32</span><div><h3>Support review and small parts</h3><p>Ball nodes and fan cones on supports, faster support editing, and splitting the old supports off a pre-supported model.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.31</span><div><h3>A new look</h3><p>A new logo, page buttons with icons, and clear progress in the middle of the screen.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.29–0.30</span><div><h3>Printers and print queues</h3><p>A page for the printers you own, a queue for each one, plates shared between printers, and project folders.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.28</span><div><h3>Support calibration</h3><p>Test plates that find the right tip size, count, height and bracing for your resin.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.27</span><div><h3>More work on the graphics card</h3><p>Height zones, wall offsets and the thickness heatmap run on NVIDIA and AMD cards, and Help &amp; Reference was added.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.26</span><div><h3>Precision slicing</h3><p>Shrinkage and light-bleed compensation, layer heights that change by zone, and exposure calibration.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.25</span><div><h3>Model Editor Pro</h3><p>Calipers, wall thickness, kitbashing, text, bases and triangle reduction on a new tool shelf.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.24</span><div><h3>Support Brush</h3><p>Paint where supports must go, where they must not, or draw a line of them.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.23</span><div><h3>Projects with many plates</h3><p>Up to 100 plates in one project, an overview of all of them, and part groups.</p></div></div>
+    </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> UVox Studio</span>
+    <span class="foot-links"><a href="../features/">Features</a><a href="../printers/">Printers</a><a href="../compare/">Compare</a><a href="../guides/">Guides</a><a href="../download/">Download</a><a href="../download/#new">What's new</a><a href="../contact/">Contact</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot" tabindex="-1"><img alt="" /></div>
+<script>
+(() => {
+  // Points the download buttons at the newest release. Until it is known (or if GitHub can't be
+  // reached) they go to the releases page, as written in the HTML.
+  const repo = document.querySelector('meta[name="uvox-releases-repo"]').content;
+  const all = (sel) => document.querySelectorAll(sel);
+  const onLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
+  if (onLinux) all(".js-auto-label").forEach((el) => { el.textContent = "Download for Linux"; });
+
+  const mb = (n) => `${Math.round(n / 1048576)} MB`;
+  const isGitHubUrl = (u) => typeof u === "string" && u.startsWith("https://github.com/");
+  const applyRelease = (rel) => {
+    const ver = String(rel.tag_name || "").replace(/^v/i, "");
+    if (!ver) return;
+    const assets = Array.isArray(rel.assets) ? rel.assets : [];
+    const find = (re) => assets.find((a) => a && re.test(a.name) && isGitHubUrl(a.browser_download_url));
+    const files = {
+      setup: find(/-win64-setup\.exe$/i),
+      zip: find(/-win64-portable\.zip$/i),
+      appimage: find(/-linux-x86_64\.AppImage$/i),
+      targz: find(/-linux-x86_64\.tar\.gz$/i),
+    };
+    files.auto = onLinux ? files.appimage : files.setup;
+    all("[data-file]").forEach((a) => {
+      const f = files[a.dataset.file];
+      if (f) a.href = f.browser_download_url;
+    });
+    all("[data-size]").forEach((el) => {
+      const f = files[el.dataset.size];
+      if (f) el.textContent = mb(f.size);
+    });
+    all("[data-sum]").forEach((el) => {
+      const f = files[el.dataset.sum];
+      const m = /^sha256:([0-9a-f]{64})$/i.exec((f && f.digest) || "");
+      if (!m) return;
+      el.querySelector("code").textContent = m[1];
+      el.hidden = false;
+    });
+    const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+    all(".js-dl-meta").forEach((el) => { el.textContent = `Version ${ver}${date ? ` · ${date}` : ""} · 64-bit`; });
+    all(".js-version").forEach((el) => { el.textContent = `Version ${ver} is out`; });
+  };
+
+  const cacheKey = `uvox_rel_${repo}`;
+  let cached = null;
+  try {
+    const parsed = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+    if (parsed && parsed.ts && (Date.now() - parsed.ts) < 600000 && parsed.data) cached = parsed.data;
+  } catch (_e) {}
+  if (cached) { applyRelease(cached); return; }
+  fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((rel) => {
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: rel })); } catch (_e) {}
+      applyRelease(rel);
+    })
+    .catch(() => {});
+})();
+</script>
+<script src="../assets/site.js?v=ec669d90"></script>
+</body>
+</html>

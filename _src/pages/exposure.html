@@ -1,0 +1,109 @@
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="{{root}}guides/">Guides</a></p>
+    <h1>Find your exact exposure</h1>
+    <p class="lead">Print the same small tile at several exposure times, compare them and use the best one.</p>
+  </div>
+</header>
+
+<article class="wrap guide">
+  <p>Exposure is how long the light shines on each layer. Too short, and small details come out weak or missing. Too long, and they swell, and holes close up. The right time depends on your printer, your resin and your layer height, so published times are only a starting point.</p>
+
+  <h2 id="which">Which test does your printer use?</h2>
+  <p>UVox Studio picks the right one for your printer, so you only need to know what to expect.</p>
+  <table class="map">
+    <thead><tr><th scope="col">Your printer</th><th scope="col">The test you get</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Uses <code>.ctb</code> or <code>.goo</code></th><td><b>Stepped sub-layers:</b> one print with eight tiles, each with its own time.</td></tr>
+      <tr><th scope="row">Anycubic</th><td><b>Anycubic R_E_R_F:</b> one print with eight numbered tiles. The printer adds the extra time to each one itself.</td></tr>
+      <tr><th scope="row">Prusa SL1 or SL1S</th><td><b>Prusa SL1 calibration:</b> one print. The printer copies the tile and prints each time beside it. The SL1S needs firmware 1.7 or newer.</td></tr>
+      <tr><th scope="row">Creality, and any other printer</th><td><b>A set of small prints:</b> four separate prints, each with its own time. It takes longer, but works on any printer.</td></tr>
+    </tbody>
+  </table>
+  <p class="note warn after">The Prusa test, and R_E_R_F on the Anycubic M7 printers and the Mono 4 Ultra, follow the makers' manuals but haven't been tried on a real printer yet. If you use one of these, stay and watch the first layers.</p>
+
+  <h2 id="steps">Print the test</h2>
+  <ol class="walk">
+    <li id="open">
+      <h3>Open the calibration from your resin</h3>
+      <p>Go to <b>Printers</b>, click your printer, then click the resin in the list on the left. Check that <b>Layer height</b> is the one you normally use, then press <b>Print Exposure Calibration</b>.</p>
+    </li>
+    <li id="range">
+      <h3>Check the range of times</h3>
+      <p>UVox Studio fills these in from the <b>Normal exposure</b> your resin has now. With eight tiles, the times run from about 70% to 140% of it, so there's room on both sides. In the picture, the resin is set to 3.2 seconds, and the test runs from 2.24 to 4.48.</p>
+      <ul>
+        <li><b>Most printers:</b> leave the numbers as they are.</li>
+        <li><b>Anycubic:</b> check that <b>Printer's Step</b> matches your printer's manual. The printer uses its own step whatever you type, so a wrong number here gives you the wrong times later.</li>
+      </ul>
+      <figure class="frame narrow" data-full="{{root}}assets/img/calibration-setup.webp"><img src="{{root}}assets/img/calibration-setup.webp" width="1120" height="1372" alt="The Exposure Calibration window for a resin set to 3.2 seconds, showing eight numbered zones from 2.24 to 4.48 seconds" loading="lazy" /></figure>
+    </li>
+    <li id="make">
+      <h3>Make the file and print it</h3>
+      <p>Press <b>Generate Calibration File</b>. It goes to your printer's folder, ready to copy to a USB stick from the <b>Print Queue</b> page.</p>
+      <ul>
+        <li><b>Anycubic:</b> don't rename the file. The printer knows the test by the name R_E_R_F.</li>
+        <li><b>A set of small prints:</b> print them one after another with the same resin. Take each tile off, and check the vat for loose pieces, before you start the next.</li>
+      </ul>
+      <p>With stepped sub-layers, some printers lift the plate between every flash of light. That makes the test slower, but each tile still gets the right time.</p>
+      <p>The tiles print flat on the plate from the first layer, so they need no supports. Lift them off with a scraper, as you would a raft.</p>
+    </li>
+    <li id="clean">
+      <h3>Wash and dry the tiles</h3>
+      <p>Treat them exactly as you would a normal print. Leftover resin fills small holes and makes a good tile look over-cured, so let them dry before you judge them.</p>
+    </li>
+  </ol>
+
+  <h2 id="read">Read the tiles</h2>
+  <p>Most tiles have their exposure time on them, so it doesn't matter if they get mixed up. Anycubic's have a number instead, and Prusa's have the time on a label beside them, so keep those together. Compare them side by side under a good light.</p>
+  <figure class="frame" data-full="{{root}}assets/img/calibration-tile.webp"><img src="{{root}}assets/img/calibration-tile.webp" width="1420" height="920" alt="The test tile: a row of thin pins, a block with five holes, four bridges, a square peg, a square socket and the exposure time" loading="lazy" /></figure>
+  <table class="map signs">
+    <thead><tr><th scope="col">Look at</th><th scope="col">Under-cured</th><th scope="col">Over-cured</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pins, 0.3 to 1 mm</th><td data-l="Under-cured">Thin ones bent or missing</td><td data-l="Over-cured">Thicker than they should be</td></tr>
+      <tr><th scope="row">Holes, 0.4 to 1.5 mm</th><td data-l="Under-cured">Open, with soft edges</td><td data-l="Over-cured">Small ones closed up</td></tr>
+      <tr><th scope="row">Bridges, 2 to 6 mm</th><td data-l="Under-cured">Sagging or broken</td><td data-l="Over-cured">Thick underneath</td></tr>
+      <tr><th scope="row">Square socket, 4 mm</th><td data-l="Under-cured">Loose, with rounded corners</td><td data-l="Over-cured">Smaller than 4 mm</td></tr>
+    </tbody>
+  </table>
+  <p class="after">You want the tile with the most pins standing <em>and</em> the most holes open. The very smallest pin and hole may not come out at any setting, and that's normal.</p>
+
+  <h2 id="enter">Enter the results</h2>
+  <ol class="walk">
+    <li>
+      <h3>Rate each tile</h3>
+      <p>Go back to the resin's page and press <b>Enter Exposure Calibration</b>. Mark each tile <b>Under-cured</b>, <b>Good</b> or <b>Over-cured</b>, and pick the <b>Best</b> one if you can.</p>
+      <p>With Anycubic R_E_R_F, the times are worked out from the step you entered. If your printer used different ones, type over them.</p>
+      <figure class="frame narrow" data-full="{{root}}assets/img/calibration-results.webp"><img src="{{root}}assets/img/calibration-results.webp" width="1120" height="1144" alt="The Enter Exposure Calibration window: one zone under-cured, three good and four over-cured, with 2.88 seconds suggested" loading="lazy" /></figure>
+    </li>
+    <li>
+      <h3>Use the suggestion</h3>
+      <p>UVox Studio suggests a time as you go. Press <b>Use Suggested Exposure</b>, then <b>Save Changes</b>. The new time isn't kept until you save.</p>
+    </li>
+    <li>
+      <h3>Check it on a real model</h3>
+      <p>Print something small with fine detail that you know well. If you want to be more exact, run the test again around the new time with a step half the size.</p>
+    </li>
+  </ol>
+
+  <h2 id="problems">If the results don't make sense</h2>
+  <div class="faq">
+    <details><summary>Every tile is under-cured</summary><p>Print the test again, with a Base Exposure above the longest time you tried.</p></details>
+    <details><summary>Every tile is over-cured</summary><p>Print the test again, with a longest time below the shortest one you tried.</p></details>
+    <details><summary>A longer time looks weaker than a shorter one</summary><p>Something other than exposure is affecting the print. Check that the plate is level and the film at the bottom of the vat is tight and clean.</p></details>
+    <details><summary>The tiles fell off the plate</summary><p>That's about the first layers, which this test doesn't change. Level the plate, then raise <b>Bottom exposure</b> a little.</p></details>
+  </div>
+
+  <h2 id="next">What to do next</h2>
+  <p>With the right exposure saved, you can test how strong your supports need to be. <a href="{{root}}guides/support-test/">Find supports that hold</a> takes you through it.</p>
+
+  <h2 id="again">When to test again</h2>
+  <p>Repeat it when you change resin or layer height, or fit a new screen. Resin also cures more slowly in a cold room, so if prints start to fail in winter, warm the resin before you change your settings.</p>
+</article>
+
+<div class="wrap">
+  <div class="download center">
+    <h2>Ready to test your resin?</h2>
+    <p class="sub">Exposure calibration is part of UVox Studio, and it's free.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="{{root}}download/">Download UVox Studio</a></div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<header class="page-head">
+  <div class="wrap">
+    <h1>Does it work with your printer?</h1>
+    <p class="lead">UVox Studio has {{printer_count}} printers from {{brand_count}} brands built in. Type yours to check.</p>
+    <div class="finder">
+      <label>Printer<input id="prnSearch" type="search" placeholder="e.g. Saturn 4 Ultra" autocomplete="off" spellcheck="false" /></label>
+      <label>Brand<select id="prnBrand"><option value="">All brands</option>{{brand_options}}</select></label>
+      <label>File type<select id="prnType"><option value="">All types</option>{{type_options}}</select></label>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="prn-count" id="prnCount" role="status">{{printer_count}} printers</p>
+  <table class="prn-table" id="prnTable">
+    <thead><tr><th scope="col">Printer</th><th scope="col">Build volume (mm)</th><th scope="col">Screen (pixels)</th><th scope="col">Pixel size (µm)</th><th scope="col">Resin settings</th><th scope="col">File type</th></tr></thead>
+{{printer_rows}}
+  </table>
+  <div class="prn-none" id="prnNone" hidden>
+    <h2>No built-in printer matches</h2>
+    <p>Yours may still work: see <a href="#custom">adding a printer that isn't listed</a>.</p>
+    <button class="btn" id="prnClear" type="button">Show all printers</button>
+  </div>
+  <p class="fineprint">Specifications are approximate, so compare them with your printer's manual. "Resin settings" counts the settings published by resin makers that you can add in the app.</p>
+</div>
+
+<section id="first-print">
+  <div class="wrap">
+    <div class="strip two">
+      <div><h3>Start with a small test print</h3><p>File types were checked with UVtools, a separate program, but not on every printer. The Anycubic and Creality types haven't been tried on a printer yet.</p></div>
+      <div id="unsure"><h3>Printers marked "Check first"</h3><p>We have conflicting information about which file type these read. Copy a small file to the printer and see whether it opens before you rely on it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div class="wrap center">
+    <h2>Print file types</h2>
+    <p class="sub">UVox Studio writes and opens all of these, and can convert one to another.</p>
+    <table class="ftypes">
+      <tr><th scope="row"><code>.ctb</code></th><td>Elegoo, Phrozen, UniFormation, EPAX and most printers with a ChiTu board</td></tr>
+      <tr><th scope="row"><code>.goo</code></th><td>Newer Elegoo printers, such as the Mars 5 and Saturn 4</td></tr>
+      <tr><th scope="row"><code>.pwmo .pwma .pwmx .pm3n .px6s .pm4n .pm5s .m5sp .pm4u .pm7 .pwsz .pm7m</code></th><td>Anycubic: each printer has its own type, and UVox Studio picks the right one</td></tr>
+      <tr><th scope="row"><code>.cxdlp</code> <code>.cxdlpv4</code></th><td>Creality HALOT, and the HALOT-MAGE series</td></tr>
+      <tr><th scope="row"><code>.sl1s</code></th><td>Prusa SL1 and SL1S. Also opens <code>.sl1</code></td></tr>
+      <tr><th scope="row"><code>.cbddlp</code></th><td>Older ChiTu boards</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap center"><h2>My printer isn't listed</h2></div>
+  <div class="wrap faq">
+    <details open><summary>Can I add it myself?</summary><p>Yes, if it reads one of the file types above. In UVox Studio, open Printers, choose Add Printer, then Custom Printer. Enter the build volume, screen resolution and screen size from the manual, and pick the file type.</p></details>
+    <details><summary>Which printers won't work?</summary><p>Printers that only read a type UVox Studio can't write. That includes Formlabs printers, the Creality HALOT-X1 and Phrozen models that only read <span class="mono">.prz</span>.</p></details>
+    <details><summary>Can I ask for a printer to be added?</summary><p>Soon. Printer requests will open on the <a href="{{root}}contact/">Contact page</a> once it is ready.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="download center">
+    <h2>Found your printer?</h2>
+    <p class="sub">UVox Studio is free for Windows and Linux.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="{{root}}download/">Download UVox Studio</a></div>
+  </div>
+</div>
