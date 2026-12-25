@@ -1,5 +1,10 @@
 [
   {
+    "version": "0.64",
+    "title": "Take off supports you didn’t choose",
+    "text": "Downloaded a model that only comes with supports, or with poor ones? The Model Editor now finds them, shows you what will go, and leaves you a clean model to support your own way."
+  },
+  {
     "version": "0.63",
     "title": "UVox in your language",
     "text": "Use UVox Studio in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese or Japanese, as well as English. The translations are new, so tell us if something reads oddly."
