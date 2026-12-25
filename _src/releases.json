@@ -1,5 +1,10 @@
 [
   {
+    "version": "0.63",
+    "title": "UVox in your language",
+    "text": "Use UVox Studio in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese or Japanese, as well as English. The translations are new, so tell us if something reads oddly."
+  },
+  {
     "version": "0.56.24",
     "title": "A big round of fixes",
     "text": "We went through the whole app and fixed more than 200 problems, large and small. Supports stay clear of your model, hollowing works better on miniatures, and your projects and Library files are safer."
