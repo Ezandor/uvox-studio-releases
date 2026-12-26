@@ -14,12 +14,15 @@
 <meta property="og:title" content="Download UVox Studio for Windows and Linux" />
 <meta property="og:description" content="Get the UVox Studio installer or portable zip for Windows, or the AppImage or .tar.gz for Linux. System requirements, checksums, install help and what&#x27;s new." />
 <meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/download/" />
-<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="UVox Studio: an octopus model on the supports it made" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0a0f1c" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="../assets/favicon.ico" sizes="any" />
-<link rel="stylesheet" href="../assets/site.css?v=d9c27075" />
+<link rel="stylesheet" href="../assets/site.css?v=d1be06bf" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -38,7 +41,6 @@
       <a href="../compare/">Compare</a>
       <a href="../guides/">Guides</a>
       <a href="../download/#new">What&#x27;s new</a>
-      <a href="../contact/">Contact</a>
     </div>
     <a class="btn btn-primary btn-sm" href="../download/">Download</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
@@ -53,13 +55,14 @@
     <h1>Download UVox Studio</h1>
     <p class="lead">Free for Windows and Linux. One file with everything inside: no Python and no administrator rights needed.</p>
     <div class="dl-meta js-dl-meta">Windows and Linux, 64-bit</div>
+    <p class="dl-note" data-device-note hidden></p>
   </div>
 </header>
 
 <div class="wrap os-grid">
   <div class="os">
     <h2>Windows</h2>
-    <p>Windows 10 (1809 or later) or 11, 64-bit. About 450 MB of disk space.</p>
+    <p>Windows 10 (1809 or later) or 11, 64-bit. About 460 MB of disk space.</p>
     <a class="btn btn-primary btn-lg" data-file="setup" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download installer <small data-size="setup"></small></a>
     <a class="btn" data-file="zip" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Portable .zip <small data-size="zip"></small></a>
     <ol class="steps">
@@ -70,7 +73,7 @@
   </div>
   <div class="os">
     <h2>Linux</h2>
-    <p>x86_64 with glibc 2.28 or later: Ubuntu 20.04, Mint 20, Debian 11, Fedora 34 or newer. About 180 MB.</p>
+    <p>x86_64 with glibc 2.28 or later: Ubuntu 20.04, Mint 20, Debian 11, Fedora 34 or newer. About 180 MB, or 600 MB for the .tar.gz once it is unpacked.</p>
     <a class="btn btn-primary btn-lg" data-file="appimage" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">Download AppImage <small data-size="appimage"></small></a>
     <a class="btn" data-file="targz" href="https://github.com/Ezandor/uvox-studio-releases/releases/latest">.tar.gz <small data-size="targz"></small></a>
     <ol class="steps">
@@ -109,8 +112,10 @@
   </div>
   <div class="wrap">
     <div class="timeline">
+      <div class="tl"><span class="tl-ver">0.70</span><div><h3>Let your stronger computer do the work</h3><p>Working on a small laptop? UVox can now show you the studio of a stronger computer at home, and bring you back to your own whenever you like. Tablets get finger controls, and big models open faster over Wi-Fi.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.67</span><div><h3>Use UVox from your tablet or laptop</h3><p>Switch on Remote Access, scan the code with your tablet, and carry on with the build plate that&#x27;s on your PC. It works in the browser, on your home network, behind a password you choose.</p></div></div>
       <div class="tl"><span class="tl-ver">0.64</span><div><h3>Take off supports you didn’t choose</h3><p>Downloaded a model that only comes with supports, or with poor ones? The Model Editor now finds them, shows you what will go, and leaves you a clean model to support your own way.</p></div></div>
-      <div class="tl"><span class="tl-ver">0.63</span><div><h3>UVox in your language</h3><p>Use UVox Studio in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese or Japanese, as well as English. The translations are new, so tell us if something reads oddly.</p></div></div>
+      <div class="tl"><span class="tl-ver">0.63</span><div><h3>UVox in your language</h3><p>Use UVox Studio in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese or Japanese, as well as English. The translations are new and haven’t been checked by native speakers yet.</p></div></div>
       <div class="tl"><span class="tl-ver">0.56.24</span><div><h3>A big round of fixes</h3><p>We went through the whole app and fixed more than 200 problems, large and small. Supports stay clear of your model, hollowing works better on miniatures, and your projects and Library files are safer.</p></div></div>
       <div class="tl"><span class="tl-ver">0.56</span><div><h3>An exposure test for every printer</h3><p>Not sure how long to expose your resin? UVox picks a test that suits your printer, and helps you turn the result into the right setting.</p></div></div>
       <div class="tl"><span class="tl-ver">0.55</span><div><h3>Bring your resin settings with you</h3><p>Coming from CHITUBOX, Lychee or Photon Workshop? Import your resin settings instead of typing them in again.</p></div></div>
@@ -152,7 +157,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> UVox Studio</span>
-    <span class="foot-links"><a href="../features/">Features</a><a href="../printers/">Printers</a><a href="../compare/">Compare</a><a href="../guides/">Guides</a><a href="../download/">Download</a><a href="../download/#new">What's new</a><a href="../contact/">Contact</a></span>
+    <span class="foot-links"><a href="../features/">Features</a><a href="../printers/">Printers</a><a href="../compare/">Compare</a><a href="../guides/">Guides</a><a href="../download/">Download</a><a href="../download/#new">What's new</a><a href="../contact/">Help</a></span>
   </div>
 </footer>
 
@@ -165,6 +170,35 @@
   const all = (sel) => document.querySelectorAll(sel);
   const onLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
   if (onLinux) all(".js-auto-label").forEach((el) => { el.textContent = "Download for Linux"; });
+
+  // It installs on a PC, so a phone or tablet offers to send the link there, and a Mac says so at once
+  const onMac = /Macintosh/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+  const onPhone = /Android|iPhone|iPad/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && !onMac);
+  if (onMac || onPhone) {
+    all("[data-device-note]").forEach((el) => {
+      el.textContent = onMac ? "There is no Mac version. UVox Studio runs on Windows and Linux."
+        : "UVox Studio installs on a Windows or Linux PC. A tablet can then use it from there, in its browser.";
+      el.hidden = false;
+    });
+  }
+  if (onPhone) {
+    all('[data-file="auto"]').forEach((a) => {
+      const label = a.querySelector(".js-auto-label");
+      a.removeAttribute("data-file");
+      a.href = "download/";
+      label.textContent = "Send the link to my PC";
+      a.addEventListener("click", (e) => {
+        const url = new URL("download/", document.baseURI).href;
+        if (navigator.share) {
+          e.preventDefault();
+          navigator.share({ title: "UVox Studio", url }).catch(() => {});
+        } else if (navigator.clipboard) {
+          e.preventDefault();
+          navigator.clipboard.writeText(url).then(() => { label.textContent = "Link copied"; }, () => { location.href = url; });
+        }
+      });
+    });
+  }
 
   const mb = (n) => `${Math.round(n / 1048576)} MB`;
   const isGitHubUrl = (u) => typeof u === "string" && u.startsWith("https://github.com/");
@@ -216,6 +250,6 @@
     .catch(() => {});
 })();
 </script>
-<script src="../assets/site.js?v=ec669d90"></script>
+<script src="../assets/site.js?v=f3ed4b01"></script>
 </body>
 </html>

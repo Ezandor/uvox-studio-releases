@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.70",
+    "title": "Let your stronger computer do the work",
+    "text": "Working on a small laptop? UVox can now show you the studio of a stronger computer at home, and bring you back to your own whenever you like. Tablets get finger controls, and big models open faster over Wi-Fi."
+  },
+  {
+    "version": "0.67",
+    "title": "Use UVox from your tablet or laptop",
+    "text": "Switch on Remote Access, scan the code with your tablet, and carry on with the build plate that's on your PC. It works in the browser, on your home network, behind a password you choose."
+  },
+  {
     "version": "0.64",
     "title": "Take off supports you didn’t choose",
     "text": "Downloaded a model that only comes with supports, or with poor ones? The Model Editor now finds them, shows you what will go, and leaves you a clean model to support your own way."
@@ -7,7 +17,7 @@
   {
     "version": "0.63",
     "title": "UVox in your language",
-    "text": "Use UVox Studio in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese or Japanese, as well as English. The translations are new, so tell us if something reads oddly."
+    "text": "Use UVox Studio in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese or Japanese, as well as English. The translations are new and haven’t been checked by native speakers yet."
   },
   {
     "version": "0.56.24",

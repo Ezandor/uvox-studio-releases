@@ -14,12 +14,15 @@
 <meta property="og:title" content="Switching from CHITUBOX or Lychee to UVox Studio" />
 <meta property="og:description" content="Move from CHITUBOX or Lychee Slicer to UVox Studio: which models, resin settings and support settings come across, and where to find the tools you know." />
 <meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/guides/switching/" />
-<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="UVox Studio: an octopus model on the supports it made" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0a0f1c" />
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
-<link rel="stylesheet" href="../../assets/site.css?v=d9c27075" />
+<link rel="stylesheet" href="../../assets/site.css?v=d1be06bf" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -38,7 +41,6 @@
       <a href="../../compare/">Compare</a>
       <a href="../../guides/" aria-current="true">Guides</a>
       <a href="../../download/#new">What&#x27;s new</a>
-      <a href="../../contact/">Contact</a>
     </div>
     <a class="btn btn-primary btn-sm" href="../../download/">Download</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
@@ -92,7 +94,7 @@
     </li>
     <li>
       <h3>Load a model you've already printed</h3>
-      <p>A model you know well shows you the differences. If it has supports in the file, you can choose <b>Keep as is</b>, or split them off and make new ones. Splitting only works when the supports are separate pieces.</p>
+      <p>A model you know well shows you the differences. If it has supports in the file, you can choose <b>Keep as is</b>, or split them off and make new ones. If they are melted into the model, <b>Remove Supports</b> in the Model Editor takes them off.</p>
     </li>
     <li>
       <h3>Print it and compare</h3>
@@ -105,6 +107,7 @@
     <thead><tr><th scope="col">In your old slicer</th><th scope="col">In UVox Studio</th></tr></thead>
     <tbody>
       <tr><th scope="row">Magic Button <i>Lychee</i><br>ChituAction <i>CHITUBOX</i></th><td><b>Automate</b>, above the Parts list. It turns and supports the model. Hollowing and slicing are separate steps.</td></tr>
+      <tr><th scope="row">Batch <i>Lychee</i></th><td><b>Batch Queue Runner</b> in the ☰ menu. It works through a list of models by itself, and shows a result for each.</td></tr>
       <tr><th scope="row">Island Detector <i>Lychee</i><br>Detect Islands <i>CHITUBOX</i></th><td><b>Diagnostics</b> before slicing, and the <b>Slice Inspector</b> after.</td></tr>
       <tr><th scope="row">Suction Cup Detector <i>Lychee</i></th><td><b>Suction Vents</b> in Diagnostics, which can place the drain holes for you.</td></tr>
       <tr><th scope="row">Support Painting <i>Lychee</i></th><td>The <b>Support Brush</b>: paint where supports must go, or mustn't.</td></tr>
@@ -115,7 +118,7 @@
       <tr><th scope="row">ChituManager <i>CHITUBOX</i></th><td>There's no network sending. <b>Print Queue</b> keeps the files in order, and you copy them across by USB.</td></tr>
     </tbody>
   </table>
-  <p class="fineprint">Names and file types were checked on each maker's own pages on 23 December 2026. The <a href="../../compare/#sources">sources are on the Compare page</a>.</p>
+  <p class="fineprint">Names and file types were checked on each maker's own pages on 23 to 26 December 2026. The <a href="../../compare/#sources">sources are on the Compare page</a>.</p>
 </article>
 
 <div class="wrap">
@@ -130,11 +133,11 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> UVox Studio</span>
-    <span class="foot-links"><a href="../../features/">Features</a><a href="../../printers/">Printers</a><a href="../../compare/">Compare</a><a href="../../guides/">Guides</a><a href="../../download/">Download</a><a href="../../download/#new">What's new</a><a href="../../contact/">Contact</a></span>
+    <span class="foot-links"><a href="../../features/">Features</a><a href="../../printers/">Printers</a><a href="../../compare/">Compare</a><a href="../../guides/">Guides</a><a href="../../download/">Download</a><a href="../../download/#new">What's new</a><a href="../../contact/">Help</a></span>
   </div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot" tabindex="-1"><img alt="" /></div>
-<script src="../../assets/site.js?v=ec669d90"></script>
+<script src="../../assets/site.js?v=f3ed4b01"></script>
 </body>
 </html>

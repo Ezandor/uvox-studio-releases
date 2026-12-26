@@ -132,6 +132,17 @@
     }, { threshold: 0.35 }).observe(v);
   });
 
+  // The 3D demo is only fetched when somebody comes near it
+  const demo = document.querySelector("[data-demo]");
+  if (demo && io) {
+    const soon = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      soon.disconnect();
+      document.body.append(Object.assign(document.createElement("script"), { src: demo.dataset.script }));
+    }, { rootMargin: "600px" });
+    soon.observe(demo);
+  }
+
   // Search in the What's new list
   const q = $("relSearch");
   if (q) {
@@ -150,6 +161,57 @@
     });
   }
 
+  // How printers are searched: every word has to be in the name, with or without its spaces and dashes
+  const searchText = (name) => { const t = name.toLowerCase(); return `${t} ${t.replace(/[^a-z0-9]/g, "")}`; };
+  const searchWords = (typed) => typed.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+
+  // Home page: type a printer and see at once whether it is built in
+  const check = $("prnCheck");
+  if (check) {
+    const said = $("prnSaid");
+    const all = JSON.parse($("prnData").textContent).map(([brand, name, type, resins, unsure]) => {
+      const full = name.toLowerCase().startsWith(brand.toLowerCase()) ? name : `${brand} ${name}`;
+      return { full, name, type, resins, unsure, text: searchText(full) };
+    });
+    const line = (cls, ...parts) => { const p = document.createElement("p"); p.className = cls; p.append(...parts); return p; };
+    const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });
+    const bold = (text) => Object.assign(document.createElement("b"), { textContent: text });
+    const answer = (p) => {
+      if (p.unsure) return line("maybe", bold(`${p.full} is built in, but check first.`), " We have conflicting information about the file type it reads.");
+      const resins = p.resins ? ` It comes with ${p.resins} ready-made resin setting${p.resins === 1 ? "" : "s"}.` : "";
+      return line("yes", bold(`Yes, ${p.full} is built in.`), ` UVox Studio writes its .${p.type} files.${resins}`);
+    };
+    const show = () => {
+      const words = searchWords(check.value);
+      const typed = words.join("");
+      if (typed.length < 2) { said.replaceChildren(); return; }
+      const hits = all.filter((p) => words.every((w) => p.text.includes(w)));
+      const exact = hits.filter((p) => [p.full, p.name].some((n) => n.toLowerCase().replace(/[^a-z0-9]/g, "") === typed));
+      const first = hits.length === 1 ? hits : exact;
+      const rest = hits.filter((p) => !first.includes(p));
+      const out = first.map(answer);
+      if (!hits.length && /^formlabs|^form[1-4]|halotx1/.test(typed)) {
+        out.push(line("maybe", bold("Sorry, not this one."), " It only reads a file type that UVox Studio can't write."));
+      } else if (!hits.length) {
+        out.push(line("maybe", bold("Not built in, but it may still work."), " If it reads one of the file types below, you can ", link("printers/#custom", "add it yourself"), "."));
+      }
+      if (rest.length) {
+        const names = document.createElement("div");
+        names.className = "check-names";
+        rest.slice(0, 6).forEach((p) => {
+          const b = Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: p.full });
+          b.addEventListener("click", () => { check.value = p.full; show(); check.focus(); });
+          names.append(b);
+        });
+        if (rest.length > 6) names.append(link(`printers/?q=${encodeURIComponent(check.value.trim())}`, `and ${rest.length - 6} more`));
+        out.push(line("", first.length ? "Also built in:" : `${hits.length} printers match. Which one is yours?`), names);
+      }
+      said.replaceChildren(...out);
+    };
+    check.addEventListener("input", show);
+    if (check.value) show();
+  }
+
   // Printer finder. The search can be in the address, e.g. printers/?q=saturn
   const pq = $("prnSearch");
   if (pq) {
@@ -158,20 +220,28 @@
     const groups = [...document.querySelectorAll("#prnTable tbody")].map((body) => ({
       body,
       rows: [...body.querySelectorAll("tr[data-type]")].map((row) => {
-        const text = `${body.dataset.brand} ${row.querySelector("th").textContent}`.toLowerCase();
-        return { row, text: `${text} ${text.replace(/[^a-z0-9]/g, "")}` };
+        const list = row.nextElementSibling;
+        const btn = row.querySelector(".more-resins");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            list.hidden = !list.hidden;
+            btn.setAttribute("aria-expanded", String(!list.hidden));
+          });
+        }
+        return { row, btn, list, text: searchText(`${body.dataset.brand} ${row.querySelector("th").textContent}`) };
       }),
     }));
     const total = groups.reduce((n, g) => n + g.rows.length, 0);
     const update = () => {
-      const words = pq.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      const words = searchWords(pq.value);
       let shown = 0;
       groups.forEach(({ body, rows }) => {
         let here = 0;
-        rows.forEach(({ row, text }) => {
+        rows.forEach(({ row, btn, list, text }) => {
           const ok = (!brand.value || brand.value === body.dataset.brand)
             && (!type.value || type.value === row.dataset.type) && words.every((w) => text.includes(w));
           row.hidden = !ok;
+          if (btn) list.hidden = !ok || btn.getAttribute("aria-expanded") !== "true";
           if (ok) here += 1;
         });
         body.hidden = here === 0;
@@ -193,9 +263,28 @@
   const cmp = $("cmpTable");
   if (cmp) {
     const btns = [...document.querySelectorAll("[data-vs]")];
-    btns.forEach((b) => b.addEventListener("click", () => {
-      cmp.dataset.show = b.dataset.vs;
-      btns.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
-    }));
+    const only = $("cmpOnly");
+    const groups = [...cmp.querySelectorAll("tbody")].map((body) => ({ body, rows: [...body.querySelectorAll("tr:not(.group-row)")] }));
+    const kind = (row, i) => row.querySelector(`.app${i} .mark`).classList[1];
+    const total = groups.reduce((n, g) => n + g.rows.length, 0);
+    const update = (vs) => {
+      cmp.dataset.show = vs;
+      btns.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.vs === vs)));
+      const others = vs === "all" ? [1, 2, 3] : [Number(vs)];
+      let shown = 0;
+      groups.forEach(({ body, rows }) => {
+        rows.forEach((r) => {
+          r.hidden = only.checked && others.every((i) => kind(r, i) === kind(r, 0));
+          if (!r.hidden) shown += 1;
+        });
+        body.hidden = rows.every((r) => r.hidden);
+        document.querySelector(`#cmpJump a[href="#${body.id}"]`).hidden = body.hidden;
+      });
+      $("cmpCount").textContent = only.checked ? `${shown} of ${total} rows` : "";
+    };
+    btns.forEach((b) => b.addEventListener("click", () => update(b.dataset.vs)));
+    only.addEventListener("change", () => update(cmp.dataset.show));
+    // On a phone the programs stand below each other, so it starts with one of them
+    update(window.matchMedia("(max-width: 860px)").matches ? "1" : "all");
   }
 })();

@@ -12,22 +12,73 @@
       <a class="btn btn-lg" href="{{root}}features/">See all features</a>
     </div>
     <div class="dl-meta reveal"><span class="js-dl-meta">Windows and Linux, 64-bit</span> · <a href="{{root}}download/">All downloads</a></div>
+    <p class="dl-note" data-device-note hidden></p>
   </div>
   <div class="shot-hero reveal" id="heroShot">
-    <div class="frame" data-full="{{root}}assets/img/build-plate.webp">
+    <div class="frame" data-full="{{root}}assets/img/compare/language-en.webp">
       <div class="bar"><i></i><i></i><i></i><span>UVox Studio: Build Plate</span></div>
-      <img src="{{root}}assets/img/build-plate.webp" width="1600" height="1000" alt="UVox Studio's Build Plate with a trefoil knot on generated tree supports and a raft" fetchpriority="high" />
+      <img src="{{root}}assets/img/compare/language-en.webp" width="1600" height="1000" alt="UVox Studio's Build Plate with an octopus on the supports it made" fetchpriority="high" />
     </div>
   </div>
   <div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><b>100+</b><span>printers built in</span></div>
+      <div class="stat"><b>{{printer_count}}</b><span>printers built in</span></div>
       <div class="stat"><b>22</b><span>Model Editor tools</span></div>
       <div class="stat"><b>18</b><span>print file types</span></div>
-      <div class="stat"><b>100%</b><span>on your PC, no account</span></div>
+      <div class="stat"><b>Free</b><span>no account, adverts or paid plan</span></div>
     </div>
   </div>
 </header>
+
+<section id="printers">
+  <div class="wrap center">
+    <h2 class="reveal">Does it work with your printer?</h2>
+    <p class="sub reveal">Type its name. {{printer_count}} printers from {{brand_count}} brands are built in with their build volume, screen and file type.</p>
+    <form class="check reveal" action="{{root}}printers/" role="search">
+      <input id="prnCheck" name="q" type="search" placeholder="e.g. Saturn 4 Ultra" aria-label="Your printer" autocomplete="off" spellcheck="false" />
+      <button class="btn btn-primary" type="submit">Look it up</button>
+    </form>
+    <div class="check-said" id="prnSaid" role="status"></div>
+    <div class="formats reveal">
+      <span class="chip"><b>.ctb</b>Elegoo, Phrozen, EPAX and more</span>
+      <span class="chip"><b>.goo</b>Newer Elegoo</span>
+      <span class="chip"><b>12 types, .pwmo to .pm7m</b>Anycubic</span>
+      <span class="chip"><b>.cxdlp / .cxdlpv4</b>Creality HALOT</span>
+      <span class="chip"><b>.sl1 / .sl1s</b>Prusa</span>
+      <span class="chip"><b>.cbddlp</b>Older ChiTu boards</span>
+    </div>
+    <p class="fineprint reveal">Make a small test print first. The Anycubic and Creality file types were checked with UVtools, but not yet on a printer.</p>
+  </div>
+  <script type="application/json" id="prnData">{{printer_json}}</script>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <div class="feature wide reveal" style="margin-top:0">
+      <div class="text">
+        <div class="eyebrow">Try it here</div>
+        <h2>One click did this</h2>
+        <p>We put this octopus on the plate and pressed <b>Generate Supports</b>. Turn it around, take the supports away, or print it layer by layer.</p>
+        <dl class="facts">
+          <div><dt>47</dt><dd>angles tried to find a good one</dd></div>
+          <div><dt>54</dt><dd>supports, routed around the model</dd></div>
+          <div><dt>24%</dt><dd>less to peel in the biggest layer than before it was turned</dd></div>
+          <div><dt>0</dt><dd>spots left that would start in mid-air</dd></div>
+        </dl>
+      </div>
+      <div class="media">
+        <div class="demo" data-demo="{{root}}assets/demo.bin?v={{demo_v}}" data-script="{{root}}assets/demo3d.js?v={{demo_js_v}}">
+          <div class="demo-stage" data-demo-stage><img src="{{root}}assets/img/demo.webp" width="1200" height="900" alt="An octopus model standing on green supports that UVox Studio made" loading="lazy" /></div>
+          <div class="demo-bar">
+            <button type="button" class="tab" data-demo-supports aria-pressed="true">Supports</button>
+            <button type="button" class="tab" data-demo-play>Print it</button>
+            <label><span data-demo-said aria-live="off">Layer 1100 of 1100</span><input type="range" min="1" max="1100" value="1100" data-demo-layer aria-label="Layer" /></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="why">
   <div class="wrap center">
@@ -35,8 +86,21 @@
     <p class="sub reveal">Most resin prints pass through a pile of folders, a mesh editor and a slicer. UVox Studio covers all three.</p>
     <div class="cards">
       <a class="card reveal" href="{{root}}features/#library"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16.5 5 3.5-1 3 15-3.5 1z"/></svg></div><h3>A library for every model</h3><p>Import folders and archives. Kits are grouped for you, and each model shows its size, resin, cost and print time.</p><span class="more">Model Library</span></a>
-      <a class="card reveal" href="{{root}}features/#editor"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><path d="M9 15c1-4 5-4 6-6"/></svg></div><h3>An editor that fixes and reshapes</h3><p>Repair, cut, join, hollow, sculpt, texture and bend, with undo at every step.</p><span class="more">Model Editor</span></a>
+      <a class="card reveal" href="{{root}}features/#editor"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><path d="M9 15c1-4 5-4 6-6"/></svg></div><h3>An editor that fixes and reshapes</h3><p>Repair, cut, join, hollow, sculpt, texture and bend, or take off old supports. Undo works at every step.</p><span class="more">Model Editor</span></a>
       <a class="card reveal" href="{{root}}features/#supports"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M12 21V11M12 15l-5-5M12 14l5-5M7 10V6M17 9V5M12 11V6"/></svg></div><h3>Supports that avoid the model</h3><p>It finds a good angle, supports every overhang and checks the result before you slice.</p><span class="more">Orientation &amp; supports</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="for">
+  <div class="wrap center">
+    <h2 class="reveal">What do you print?</h2>
+    <p class="sub reveal">A few things UVox Studio does for each.</p>
+    <div class="cards two">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M7 21c0-6 1-9 5-9s5 3 5 9zM4 21h16M17 13l3-6"/></svg></div><h3>Miniatures and kits</h3><p>Import a whole kit at once, with its variants grouped. Print pre-supported models as they are, or take the supports off and place your own. Small parts can also be stacked, up to four tiers high.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M9 21v-4h6v4M12 17c-4 0-6-3-6-7s2-7 6-7 6 3 6 7-2 7-6 7zM6 10h12"/></svg></div><h3>Statues, busts and props</h3><p>Cut a big model to fit your printer, with pegs that line the halves up again. Hollow it to save resin, add a lattice inside for strength, and let UVox place the drain holes.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg></div><h3>Parts that have to fit</h3><p>Cut pockets for magnets, screws, nuts and inserts, measure right on the model, and make up for shrinkage. The exposure test shows whether holes and pins come out the right size.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg></div><h3>Prints to sell</h3><p>See the resin cost and print time of every model. Its licence stays with it, and UVox warns you before you print a non-commercial one to sell. Share a big job between printers of the same type.</p></div>
     </div>
   </div>
 </section>
@@ -62,32 +126,43 @@
   </div>
 </section>
 
+<section id="compare">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="reveal">Next to the slicer you use now</h2>
+      <p class="sub reveal">Eight rows from the full comparison, with two where the others are ahead.</p>
+    </div>
+    <table class="cmp short reveal" data-show="all">
+      <thead><tr><th scope="col">Feature</th><th scope="col" class="app0">UVox Studio</th><th scope="col" class="app1">Lychee Slicer</th><th scope="col" class="app2">CHITUBOX</th><th scope="col" class="app3">PrusaSlicer</th></tr></thead>
+{{compare_short}}
+    </table>
+    <div class="cta reveal"><a class="btn" href="{{root}}compare/">See the full comparison</a><a class="btn" href="{{root}}guides/switching/">How to switch</a></div>
+    <p class="fineprint reveal">From each maker's own pages, checked on {{compare_checked}}. "Not listed" means we didn't find it there.</p>
+  </div>
+</section>
+
+<section id="devices">
+  <div class="wrap">
+    <div class="feature wide reveal" style="margin-top:0">
+      <div class="text">
+        <div class="eyebrow">New</div>
+        <h2>On your tablet too</h2>
+        <p>Start on the PC and carry on in the browser of a tablet, or let a small laptop use the UVox Studio of a stronger computer at home.</p>
+        <a class="btn" href="{{root}}guides/devices/">See how it works</a>
+      </div>
+      <div class="media"><div class="frame" data-full="{{root}}assets/img/tablet.webp"><div class="bar"><i></i><i></i><i></i><span>UVox Studio in a tablet's browser</span></div><img src="{{root}}assets/img/tablet.webp" width="1600" height="1112" alt="The Build Plate at tablet size with a supported octopus and large buttons" loading="lazy" /></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="switch">
   <div class="wrap">
     <div class="strip reveal">
       <div><h3>No account</h3><p>Install it and start. There is nothing to sign up for.</p></div>
-      <div><h3>Works offline</h3><p>Your models never leave your PC.</p></div>
+      <div><h3>Works offline</h3><p>Your files stay on your PC, unless you work from another computer or tablet. Nothing goes to the cloud.</p></div>
       <div><h3>No adverts or paid tiers</h3><p>Every tool is in the free download.</p></div>
-      <div><h3>Bring your settings</h3><p>Import your resin profiles and support settings from CHITUBOX or Lychee.</p></div>
+      <div><h3>Bring your settings</h3><p>Import your resin settings from CHITUBOX, Lychee or Photon Workshop, and support settings from the first two.</p></div>
     </div>
-    <p class="fineprint">Using another slicer now? <a href="{{root}}compare/">See how UVox Studio compares</a>.</p>
-  </div>
-</section>
-
-<section id="printers">
-  <div class="wrap center">
-    <h2 class="reveal">Works with the printer you already own</h2>
-    <p class="sub reveal">{{printer_count}} printers from {{brand_count}} brands are built in with their build volume, screen and file type. Anything else can be added as a custom printer.</p>
-    <div class="formats reveal">
-      <span class="chip"><b>.ctb</b>Elegoo, Phrozen, EPAX and more</span>
-      <span class="chip"><b>.goo</b>Newer Elegoo</span>
-      <span class="chip"><b>12 types, .pwmo to .pm7m</b>Anycubic</span>
-      <span class="chip"><b>.cxdlp / .cxdlpv4</b>Creality HALOT</span>
-      <span class="chip"><b>.sl1 / .sl1s</b>Prusa</span>
-      <span class="chip"><b>.cbddlp</b>Older ChiTu boards</span>
-    </div>
-    <div class="cta reveal"><a class="btn" href="{{root}}printers/">Find your printer</a></div>
-    <p class="fineprint reveal">New to UVox Studio? Make a small test print first. The Anycubic and Creality file types were checked with UVtools, but not yet on a printer.</p>
   </div>
 </section>
 
@@ -96,11 +171,15 @@
     <h2 class="reveal">Questions</h2>
   </div>
   <div class="wrap faq">
+    <details class="reveal"><summary>Is it really free?</summary><p>Yes. Every tool is in the free download. There is no paid plan, no trial, no advert and no account.</p></details>
+    <details class="reveal"><summary>Can I keep the slicer I use now?</summary><p>Yes. UVox Studio installs beside it. Prepare the same model in both and see which you prefer. The <a href="{{root}}guides/switching/">switching guide</a> shows what you can bring across.</p></details>
     <details class="reveal"><summary>Do I need an account or an internet connection?</summary><p>No. UVox Studio runs entirely on your PC. It only goes online to check for updates (you can turn that off) and, the first time, to download the GPU package if you have an NVIDIA or AMD card.</p></details>
     <details class="reveal"><summary>Can it take in the models I already have?</summary><p>Yes. Import single files, whole folders or .zip, .7z and .rar archives. Copy or move them into the Library, and set up watched folders so it asks about new downloads. Kits and variants are grouped for you.</p></details>
     <details class="reveal"><summary>Does the Model Editor change my original files?</summary><p>No. Edits are staged, then applied to the part on your Build Plate. Your Library files stay as they are, unless you choose Save Copy to Library or Download STL.</p></details>
-    <details class="reveal"><summary>Does it work with my printer?</summary><p>If your printer uses one of the file types above, it should. Look it up on the <a href="{{root}}printers/">Printers page</a>. If it isn't there, choose Custom Printer and enter the build volume and screen resolution. Start with a small test print.</p></details>
+    <details class="reveal"><summary>Can I use it on a tablet?</summary><p>Yes, in its browser, while UVox Studio runs on a Windows or Linux PC on the same home network. Switch on Remote Access under General Settings, set a password, and scan the code. It is new and hasn't been tried on an iPad yet. The <a href="{{root}}guides/devices/">guide</a> goes through it step by step.</p></details>
     <details class="reveal"><summary>Can it send prints over Wi-Fi?</summary><p>Not yet. Print files go into a queue folder for each printer, ready to copy to a USB stick.</p></details>
+    <details class="reveal"><summary>Is there a Mac version?</summary><p>No. UVox Studio runs on Windows and Linux.</p></details>
+    <details class="reveal"><summary>Why does Windows warn me about the installer?</summary><p>Windows does that for new apps without a paid code-signing certificate. Click <b>More info → Run anyway</b>. You can <a href="{{root}}download/#checksums">compare the file with its checksum</a> first.</p></details>
     <details class="reveal"><summary>Do I need a graphics card?</summary><p>No. Every step runs on the CPU using all its cores. An NVIDIA or AMD card with 1 GB or more makes orienting, supports and slicing faster.</p></details>
   </div>
   <p class="fineprint">Installing or updating? See the <a href="{{root}}download/#help">install help</a>.</p>

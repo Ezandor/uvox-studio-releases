@@ -14,12 +14,15 @@
 <meta property="og:title" content="Features: model library, editor, supports and slicing | UVox Studio" />
 <meta property="og:description" content="Everything in UVox Studio: a model library, 22 Model Editor tools, automatic orientation and tree supports, print checks, a layer-by-layer Slice Inspector and print queues." />
 <meta property="og:url" content="https://ezandor.github.io/uvox-studio-releases/features/" />
-<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/build-plate.webp" />
+<meta property="og:image" content="https://ezandor.github.io/uvox-studio-releases/assets/img/preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="UVox Studio: an octopus model on the supports it made" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0a0f1c" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="../assets/favicon.ico" sizes="any" />
-<link rel="stylesheet" href="../assets/site.css?v=d9c27075" />
+<link rel="stylesheet" href="../assets/site.css?v=d1be06bf" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -38,7 +41,6 @@
       <a href="../compare/">Compare</a>
       <a href="../guides/">Guides</a>
       <a href="../download/#new">What&#x27;s new</a>
-      <a href="../contact/">Contact</a>
     </div>
     <a class="btn btn-primary btn-sm" href="../download/">Download</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
@@ -52,7 +54,7 @@
   <div class="wrap">
     <h1>Everything between the download and the print</h1>
     <p class="lead">Take the whole route, or just use the parts you need.</p>
-    <div class="jump"><a href="#library">Model Library</a><a href="#editor">Model Editor</a><a href="#supports">Supports</a><a href="#check">Checks &amp; slicing</a><a href="#queue">Printers &amp; queue</a><a href="#more">More tools</a></div>
+    <div class="jump"><a href="#library">Model Library</a><a href="#editor">Model Editor</a><a href="#supports">Supports</a><a href="#check">Checks &amp; slicing</a><a href="#queue">Printers &amp; queue</a><a href="#devices">Tablet &amp; laptop</a><a href="#more">More tools</a></div>
   </div>
 </header>
 
@@ -153,7 +155,7 @@
           <span class="ba-line" aria-hidden="true"></span>
           <input type="range" min="0" max="100" value="50" aria-label="Compare solid and hollow" />
         </div>
-        <figcaption><strong>Hollow.</strong> The same cut through the head, before and after hollowing with a 2 mm wall.</figcaption>
+        <figcaption><strong>Hollow.</strong> The same cut through the head, before and after hollowing with a 2 mm wall. A lattice inside can keep it stiff.</figcaption>
       </figure>
       <figure class="ba-fig reveal">
         <div class="ba" data-ba style="--v: 50%">
@@ -185,8 +187,8 @@
           <li>Light, medium and heavy tips, set per resin profile</li>
           <li>Tree branches, braces and a raft that holds it all together</li>
           <li>Support brush, manual supports, movable columns and fan cones</li>
-          <li>Auto-place many parts, stack small ones and split across plates</li>
-          <li>Splits the old supports off many pre-supported models</li>
+          <li>Fills the plate for you, stacks small parts up to four tiers high, and carries on over more plates</li>
+          <li>Takes the old supports off pre-supported models</li>
           <li>Breakaway tips that snap off cleanly</li>
         </ul>
       </div>
@@ -198,7 +200,7 @@
           <span class="ba-line" aria-hidden="true"></span>
           <input type="range" min="0" max="100" value="50" aria-label="Compare the bare model and the supported one" />
         </div>
-        <figcaption>One press of <strong>Generate Supports</strong> in the Automate window turned the octopus and added 64 supports. Drag to compare.</figcaption>
+        <figcaption>One press of <strong>Generate Supports</strong> in the Automate window turned the octopus and gave it supports and a raft. Drag to compare.</figcaption>
       </figure></div>
     </div>
     <div class="feature reveal">
@@ -215,6 +217,29 @@
       <div class="media"><figure class="ba-fig reveal">
         <div class="clip"><video src="../assets/video/brush.mp4" poster="../assets/video/brush.webp" width="960" height="600" muted loop playsinline controls preload="none" aria-label="Painting a red keep-out area across the face of an octopus"></video></div>
         <figcaption>Painting a Keep-Out area over the face.</figcaption>
+      </figure></div>
+    </div>
+    <div class="feature flip violet reveal">
+      <div class="text">
+        <div class="eyebrow">Remove Supports</div>
+        <h2>Take off supports you didn't choose</h2>
+        <p>Some models only come with supports, or with poor ones. The Model Editor finds them, shows what will go in red, and leaves a clean model to support your own way.</p>
+        <ul class="ticks">
+          <li>Works on separate supports, and on ones melted into the model</li>
+          <li>Click or brush to add a support, or to protect a part of the model</li>
+          <li>Closes the marks where the tips touched</li>
+          <li>One undo brings everything back, and your file is never changed</li>
+        </ul>
+      </div>
+      <div class="media"><figure class="ba-fig reveal">
+        <div class="ba" data-ba style="--v: 50%">
+          <img src="../assets/img/compare/unsupport-after.webp" width="1120" height="700" alt="The same octopus on the plate, without supports" loading="lazy" />
+          <img class="ba-before" src="../assets/img/tools/supports.webp" width="1120" height="700" alt="An octopus held by supports and a raft, all marked in red" loading="lazy" />
+          <span class="ba-tag">Found</span><span class="ba-tag right">Removed</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the model with its supports and without them" />
+        </div>
+        <figcaption>All 36 supports and the raft were found by themselves and taken off. Drag to compare.</figcaption>
       </figure></div>
     </div>
   </div>
@@ -245,7 +270,8 @@
         <ul class="ticks">
           <li>Open print files made by other slicers</li>
           <li>Pixel auto-repair for specks and resin traps</li>
-          <li>XY shrinkage and light-bleed compensation, and variable layer heights</li>
+          <li>Makes up for shrinkage and light bleed</li>
+          <li>Thin layers for a face, thicker ones elsewhere, in up to 16 height zones</li>
           <li>Convert between print file formats</li>
         </ul>
       </div>
@@ -279,6 +305,7 @@
         <p>Add the printers you own. Each one gets its own resin profiles and a queue folder, and print files go straight into that queue. Move jobs from Waiting to Printing to Removed, and the archive keeps the rest.</p>
         <ul class="ticks">
           <li>Resin profiles per printer, with 144 published settings from the resin makers to start from</li>
+          <li>Imports your resin settings from CHITUBOX, Lychee and Photon Workshop</li>
           <li>Print times and "free at" times for each printer</li>
           <li>Multi-plate jobs shared between printers of the same type</li>
           <li>Projects with tasks, a shopping list, files and part groups</li>
@@ -292,6 +319,43 @@
   </div>
 </section>
 
+<section id="devices">
+  <div class="wrap">
+    <div class="feature wide reveal">
+      <div class="text">
+        <div class="eyebrow">Tablet &amp; laptop</div>
+        <h2>Start on the PC, carry on from the sofa</h2>
+        <p>Open your studio in the browser of a tablet or laptop at home. It shows the same build plate, Library and printers, and your PC still does the work.</p>
+        <ul class="ticks">
+          <li>One finger works like the mouse, two fingers zoom and move</li>
+          <li>Shift, Ctrl and Alt buttons on the screen, and bigger buttons all round</li>
+          <li>Only one device is in control at a time, and the others look on</li>
+          <li>The plate is kept on your PC if the Wi-Fi drops or the tablet sleeps</li>
+        </ul>
+        <p style="margin:14px 0 0">New, and not tried on an iPad yet. <a href="../guides/devices/">How to set it up</a></p>
+      </div>
+      <div class="media"><div class="frame" data-full="../assets/img/tablet.webp"><div class="bar"><i></i><i></i><i></i><span>UVox Studio in a tablet's browser</span></div><img src="../assets/img/tablet.webp" width="1600" height="1112" alt="The Build Plate at tablet size with a supported octopus, large buttons, and Shift, Ctrl and Alt buttons on the screen" loading="lazy" /></div></div>
+    </div>
+    <div class="feature flip violet reveal">
+      <div class="text">
+        <div class="eyebrow">Work from another computer</div>
+        <h2>Let the stronger computer do the work</h2>
+        <p>UVox Studio on a small laptop can use the UVox Studio of a faster computer at home, with its speed, models and printers. Your own build plate waits until you come back.</p>
+        <ul class="ticks">
+          <li>Finds the computers at home by itself, or type an address</li>
+          <li>One click brings you back to your own studio</li>
+          <li>For Windows and Linux</li>
+          <li>Off until you switch it on, and behind a password you choose</li>
+        </ul>
+      </div>
+      <div class="media media-grid" style="margin-top:0">
+        <figure class="ba-fig"><div class="frame" data-full="../assets/img/remote-access.webp"><img src="../assets/img/remote-access.webp" width="920" height="1036" alt="General Settings, Remote Access: the switch for other devices, a QR code and the address below it" loading="lazy" /></div><figcaption><strong>On your PC,</strong> switch on Remote Access. A tablet scans the code.</figcaption></figure>
+        <figure class="ba-fig"><div class="frame" data-full="../assets/img/other-computer.webp"><img src="../assets/img/other-computer.webp" width="920" height="1036" alt="Work from Another Computer: a list with Workshop-PC and the button Work There" loading="lazy" /></div><figcaption><strong>On the laptop,</strong> pick the PC and press Work There.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="more">
   <div class="wrap center">
         <h2 class="reveal">Built for people who print a lot</h2>
@@ -299,13 +363,33 @@
     <div class="cards">
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Exposure calibration</h3><p>Print the same tile at several exposure times, with a method to suit your printer. Enter what you see, and set your resin profile's exposure from it.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20V10M12 20V6M17 20v-7"/></svg></div><h3>Support calibration</h3><p>Test plates for tip size, count, height, bracing, angle and penetration. Score the results to get support settings for your resin.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>Fast, even without a GPU</h3><p>12K and 16K slicing up to 50× faster than before, using far less memory. Slice results are reused when you only change exposure times.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>GPU acceleration</h3><p>NVIDIA (CUDA) and AMD (DirectML / ROCm) cards speed up the heavy maths. The GPU package installs itself, and the CPU always works.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>Fast, with or without a graphics card</h3><p>Every step uses all the cores of your processor. An NVIDIA or AMD card with 1 GB or more speeds up orienting, supports and slicing, and UVox sets that up by itself.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><path d="M14 9h5l-5 5h5"/></svg></div><h3>Whole batches on their own</h3><p>Tick a list of models and leave it running. UVox turns, supports, checks and slices each one, then shows which passed, with time and cost.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/><path d="M8 13h8"/></svg></div><h3>Light project files</h3><p>.uvox projects point to models in your Library instead of copying them, or pack everything into one file to share.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h3>Troubleshooting built in</h3><p>Every error has a code that links to Help. A self-test and a one-click support bundle make problems quick to sort out.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div><h3>Updates itself</h3><p>Checks once a day, shows what's new, checks the download's checksum and installs in a click. Your settings and files stay put.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>A proper desktop app</h3><p>For Windows and Linux, in its own window. Double-click a model, print file or project to open it, and see it as a picture in your file manager. On Windows, the taskbar shows progress and flashes when a long job finishes. Interface size from 70% to 150%, and shortcut keys you can change.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Private &amp; offline</h3><p>Everything runs on your computer. No account, no cloud upload, and your models never leave your PC.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Private &amp; offline</h3><p>Your files stay on your PC, unless you choose to work from another computer or tablet at home. That is off until you switch it on, and it needs a password. There is no account, and nothing is stored in the cloud or reported to it.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="feature reveal">
+      <div class="text">
+        <div class="eyebrow">Ten languages</div>
+        <h2>UVox in your language</h2>
+        <p>English, German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese and Japanese, with the Help in every one of them.</p>
+        <p>The translations are new and haven't been checked by native speakers yet.</p>
+      </div>
+      <div class="media"><figure class="ba-fig reveal">
+        <div class="ba" data-ba style="--v: 50%">
+          <img src="../assets/img/compare/language-ja.webp" width="1600" height="1000" alt="The same Build Plate in Japanese" loading="lazy" />
+          <img class="ba-before" src="../assets/img/compare/language-en.webp" width="1600" height="1000" alt="The Build Plate in English" loading="lazy" />
+          <span class="ba-tag">English</span><span class="ba-tag right">日本語</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare English and Japanese" />
+        </div>
+        <figcaption>The same plate in English and Japanese. Drag to compare.</figcaption>
+      </figure></div>
     </div>
   </div>
 </section>
@@ -322,11 +406,11 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> UVox Studio</span>
-    <span class="foot-links"><a href="../features/">Features</a><a href="../printers/">Printers</a><a href="../compare/">Compare</a><a href="../guides/">Guides</a><a href="../download/">Download</a><a href="../download/#new">What's new</a><a href="../contact/">Contact</a></span>
+    <span class="foot-links"><a href="../features/">Features</a><a href="../printers/">Printers</a><a href="../compare/">Compare</a><a href="../guides/">Guides</a><a href="../download/">Download</a><a href="../download/#new">What's new</a><a href="../contact/">Help</a></span>
   </div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot" tabindex="-1"><img alt="" /></div>
-<script src="../assets/site.js?v=ec669d90"></script>
+<script src="../assets/site.js?v=f3ed4b01"></script>
 </body>
 </html>

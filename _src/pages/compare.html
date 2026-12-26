@@ -11,16 +11,19 @@
     <ul>
       <li><b>Everything free.</b> No account, no adverts and no paid plan.</li>
       <li><b>One place for your models.</b> A library with kits, tags and licences, and a print queue for each printer.</li>
-      <li><b>Real model editing.</b> Sculpt, erase, texture, bend and add hardware without opening another program.</li>
+      <li><b>Real model editing.</b> Sculpt, erase, texture, bend, add hardware or take off old supports without opening another program.</li>
       <li><b>Checks and calibration.</b> Repair finished print files, and make test plates for exposure and supports.</li>
+      <li><b>Your tablet at home.</b> Use your studio from the browser of a tablet, or from another computer, with nothing sent to a cloud.</li>
+      <li><b>Privacy.</b> UVox Studio sends nobody data about how you use it.</li>
     </ul>
   </div>
   <div>
     <h2>Choose another if you need</h2>
     <ul>
-      <li><b>Printing over Wi-Fi.</b> All three can send files to some printers. UVox Studio can't yet.</li>
+      <li><b>Printing over Wi-Fi.</b> All three can send files to some printers, and show how a print is going. UVox Studio can't yet.</li>
       <li><b>A Mac version.</b> All three have one. UVox Studio runs on Windows and Linux.</li>
-      <li><b>Checked translations.</b> UVox Studio comes in ten languages, but people who speak the other nine haven't checked them yet.</li>
+      <li><b>More languages.</b> CHITUBOX lists 19 and Lychee 17. UVox Studio has ten, and native speakers haven't checked nine of them yet.</li>
+      <li><b>STEP files.</b> PrusaSlicer opens these files from engineering programs. UVox Studio opens STL, OBJ and 3MF.</li>
       <li><b>A long track record.</b> UVox Studio is new, and many of its printers haven't been test printed yet.</li>
       <li><b>Filament printing too.</b> Lychee and PrusaSlicer do both.</li>
     </ul>
@@ -31,7 +34,7 @@
   <div class="wrap">
     <div class="center">
       <h2>Feature by feature</h2>
-      <p class="sub">We chose the rows, so they lean towards what UVox Studio does. Each of the others has features that aren't here.</p>
+      <p class="sub">We chose the rows, so they lean towards what UVox Studio does. Each of the others has features that aren't here, such as Lychee's warning when a support is too close to the model, or CHITUBOX's mask for a screen that shines unevenly.</p>
     </div>
     <div class="vs" role="group" aria-label="Compare with">
       <button class="tab" type="button" aria-pressed="true" data-vs="all">All three</button>
@@ -39,6 +42,8 @@
       <button class="tab" type="button" aria-pressed="false" data-vs="2">CHITUBOX</button>
       <button class="tab" type="button" aria-pressed="false" data-vs="3">PrusaSlicer</button>
     </div>
+    <p class="cmp-only"><label><input type="checkbox" id="cmpOnly" /> Only show where they differ</label> <span id="cmpCount" role="status"></span></p>
+    <div class="cmp-jump" id="cmpJump" role="navigation" aria-label="Parts of the table">{{compare_groups}}</div>
     <p class="key"><span class="mark yes">Included</span><span class="mark part">Partly, or in a paid plan</span><span class="mark no">Not included</span><span class="mark unlisted">Not found on the maker's pages</span></p>
     <table class="cmp" id="cmpTable" data-show="all">
       <thead><tr><th scope="col">Feature</th><th scope="col" class="app0">UVox Studio</th><th scope="col" class="app1">Lychee Slicer</th><th scope="col" class="app2">CHITUBOX</th><th scope="col" class="app3">PrusaSlicer</th></tr></thead>
@@ -60,7 +65,7 @@
         <li><b>CHITUBOX settings:</b> resin profiles saved as .cfgx or .cfg, and support settings saved as .cfg.</li>
         <li><b>Lychee settings:</b> resin profiles saved as .lyr, and support settings saved as .lyx.</li>
         <li><b>Print files:</b> open .ctb, .goo and others to check, repair or convert them.</li>
-        <li><b>Pre-supported STLs:</b> print them as they are, or split off the old supports when they are separate pieces.</li>
+        <li><b>Pre-supported STLs:</b> print them as they are, or take the old supports off.</li>
       </ul>
     </div>
     <div>
@@ -76,7 +81,7 @@
 <section id="sources">
   <div class="wrap">
     <h2>Where this comes from</h2>
-    <p class="sub">Checked on {{compare_checked}} on each maker's own pages, for UVox Studio 0.56, Lychee Slicer 8, CHITUBOX 1.4.1 and PrusaSlicer 2.9.8. We read the pages and didn't test the programs. The one exception is the login for the free CHITUBOX: its maker's pages only confirm one for Pro, so that part comes from a report. Plans and prices change, and prices are before tax, so check them before you buy.</p>
+    <p class="sub">Checked on {{compare_checked}} on each maker's own pages, for UVox Studio 0.70, Lychee Slicer 8, CHITUBOX 1.4.1 and PrusaSlicer 2.9.8. We read the pages and didn't test the programs. Some guides are older than the program, so a newer version may do more than its guide says. Plans and prices change, and prices are before tax, so check them before you buy.</p>
     <div class="sources">
 {{compare_sources}}
     </div>

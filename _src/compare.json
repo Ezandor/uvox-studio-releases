@@ -1,10 +1,20 @@
 {
- "checked": "23 December 2026",
+ "checked": "23 to 26 December 2026",
  "apps": [
   "UVox Studio",
   "Lychee Slicer",
   "CHITUBOX",
   "PrusaSlicer"
+ ],
+ "home": [
+  "Price",
+  "Works without an account",
+  "Computers",
+  "Sends prints over the network",
+  "Removes the supports a model came with",
+  "Sculpting, erasing and surface textures",
+  "Repairs layers in a print file",
+  "Library for the models you own"
  ],
  "groups": [
   {
@@ -15,7 +25,7 @@
      "note": "",
      "cells": [
       ["yes", "Free"],
-      ["part", "Lite is free, with ads on export. Plus is €9.99 a month"],
+      ["part", "Lite is free, with ads. Plus is €9.99 a month"],
       ["part", "Basic is free. Advanced is $9.99 a month, Pro $15.99"],
       ["yes", "Free"]
      ]
@@ -26,7 +36,7 @@
      "cells": [
       ["yes", "Yes"],
       ["no", "No"],
-      ["no", "No. Pro asks for a login, and the free version is reported to as well"],
+      ["part", "Paid plans need one. The guide for Basic calls it optional"],
       ["yes", "Yes"]
      ]
     },
@@ -41,6 +51,16 @@
      ]
     },
     {
+     "feature": "Sends no usage data to its maker",
+     "note": "",
+     "cells": [
+      ["yes", "Sends none"],
+      ["no", "Sends anonymous statistics"],
+      ["no", "Collects data about its use"],
+      ["unlisted", "Not listed. It says models and profiles stay on your computer"]
+     ]
+    },
+    {
      "feature": "Computers",
      "note": "CHITUBOX's install guide also names Ubuntu, but its product page doesn't",
      "cells": [
@@ -48,6 +68,46 @@
       ["yes", "Windows, macOS and Linux"],
       ["part", "Windows and macOS"],
       ["yes", "Windows, macOS and Linux"]
+     ]
+    },
+    {
+     "feature": "Faster with a graphics card",
+     "note": "For slicing or supports, not only for the 3D view",
+     "cells": [
+      ["yes", "NVIDIA and AMD, optional"],
+      ["yes", "Its release notes mention GPU slicing"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Use from a tablet or another computer",
+     "note": "The program runs on your PC, and the other device shows it",
+     "cells": [
+      ["yes", "In the browser, on your home network"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["part", "EasyPrint, a simpler slicer on Prusa's servers. Its guide only covers filament"]
+     ]
+    },
+    {
+     "feature": "Keeps your settings online for other computers",
+     "note": "",
+     "cells": [
+      ["no", "No, nothing is stored online"],
+      ["yes", "Cloud backup"],
+      ["yes", "With an account"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Languages",
+     "note": "",
+     "cells": [
+      ["part", "10, nine of them not checked by native speakers yet"],
+      ["yes", "17"],
+      ["yes", "19"],
+      ["yes", "10 on an older product page"]
      ]
     },
     {
@@ -71,7 +131,7 @@
      "cells": [
       ["yes", "{{printer_count}}"],
       ["yes", "200+"],
-      ["yes", "Most models, it says"],
+      ["yes", "187 in its list"],
       ["part", "Prusa SL1 and SL1S, and four Anycubic models"]
      ]
     },
@@ -86,6 +146,16 @@
      ]
     },
     {
+     "feature": "Shows a running print",
+     "note": "Progress, or the printer's camera",
+     "cells": [
+      ["no", "No"],
+      ["part", "Plus, on some printers"],
+      ["yes", "On some printers, with ChituManager"],
+      ["part", "For the SL1 and SL1S"]
+     ]
+    },
+    {
      "feature": "Resin settings to start from",
      "note": "",
      "cells": [
@@ -93,6 +163,16 @@
       ["yes", "Shared by the community"],
       ["yes", "From makers and the community"],
       ["yes", "Tested by Prusa for its own printers"]
+     ]
+    },
+    {
+     "feature": "Takes over resin settings from other slicers",
+     "note": "",
+     "cells": [
+      ["yes", "From CHITUBOX, Lychee and Photon Workshop"],
+      ["no", "No, it says to enter them again"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
      ]
     },
     {
@@ -108,7 +188,7 @@
    ]
   },
   {
-   "title": "Preparing models",
+   "title": "Supports and layout",
    "rows": [
     {
      "feature": "Automatic orientation and supports",
@@ -118,6 +198,36 @@
       ["yes", "Yes, with more support tools in Plus"],
       ["yes", "Yes, with more support tools in Advanced"],
       ["yes", "Yes"]
+     ]
+    },
+    {
+     "feature": "Painting where supports go or stay off",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["part", "Where they go, in Plus"],
+      ["part", "Where they go, in Pro"],
+      ["part", "Its guide only covers filament"]
+     ]
+    },
+    {
+     "feature": "Moving and editing single supports",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["yes", "Yes, with more settings in Plus"],
+      ["yes", "Yes"],
+      ["yes", "Yes"]
+     ]
+    },
+    {
+     "feature": "Removes the supports a model came with",
+     "note": "Also when they are melted into the model",
+     "cells": [
+      ["yes", "Yes, shown before they go"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
      ]
     },
     {
@@ -131,6 +241,51 @@
      ]
     },
     {
+     "feature": "Prepares a list of models by itself",
+     "note": "",
+     "cells": [
+      ["yes", "Yes, with a result for each"],
+      ["part", "Batch tool, in Plus"],
+      ["part", "Up to 100 plates, in paid plans"],
+      ["part", "By typed command"]
+     ]
+    },
+    {
+     "feature": "Several plates in one project",
+     "note": "",
+     "cells": [
+      ["yes", "Up to 100"],
+      ["part", "Limited in Lite, up to 49 in Plus"],
+      ["part", "2 in Basic, 100 in Advanced"],
+      ["yes", "Up to 9"]
+     ]
+    },
+    {
+     "feature": "Stacking small parts in tiers",
+     "note": "",
+     "cells": [
+      ["yes", "Up to 4 tiers"],
+      ["unlisted", "Not listed"],
+      ["yes", "In a protective frame"],
+      ["unlisted", "Not listed"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Editing models",
+   "rows": [
+    {
+     "feature": "Repairs broken models",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["yes", "Yes"],
+      ["yes", "Yes, with deeper repair in Pro"],
+      ["part", "Small faults by itself, more on Windows"]
+     ]
+    },
+    {
      "feature": "Hollowing and drain holes",
      "note": "",
      "cells": [
@@ -138,6 +293,16 @@
       ["part", "2D in Lite, 3D in Plus"],
       ["yes", "Yes, with more options in Advanced"],
       ["yes", "Yes"]
+     ]
+    },
+    {
+     "feature": "Lattice inside hollow models",
+     "note": "",
+     "cells": [
+      ["yes", "Gyroid or strut grid"],
+      ["yes", "With 2D hollowing. 3D has pillars"],
+      ["yes", "Three patterns"],
+      ["unlisted", "Not listed"]
      ]
     },
     {
@@ -151,6 +316,26 @@
      ]
     },
     {
+     "feature": "Cutting along a line you draw",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["unlisted", "Not listed"],
+      ["yes", "Free Cut"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Joining models into one",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["part", "Merge groups them. Its Boolean tool is for filament"],
+      ["part", "Advanced"],
+      ["part", "As parts of one object"]
+     ]
+    },
+    {
      "feature": "Text on models",
      "note": "",
      "cells": [
@@ -158,6 +343,36 @@
       ["unlisted", "Not listed"],
       ["part", "Pro"],
       ["yes", "Yes"]
+     ]
+    },
+    {
+     "feature": "Holes for magnets, screws and nuts",
+     "note": "",
+     "cells": [
+      ["yes", "Yes, in ready-made sizes"],
+      ["unlisted", "Not listed"],
+      ["part", "Plain holes, by size"],
+      ["part", "Plain shapes, by size"]
+     ]
+    },
+    {
+     "feature": "Sculpting, erasing and surface textures",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["unlisted", "Not listed"],
+      ["part", "Pictures as a relief"],
+      ["part", "Logos and patterns from SVG files"]
+     ]
+    },
+    {
+     "feature": "Bending, rounding edges and display bases",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
      ]
     },
     {
@@ -171,29 +386,29 @@
      ]
     },
     {
-     "feature": "Sculpting, erasing and surface textures",
-     "note": "",
+     "feature": "Opens STEP files",
+     "note": "The usual files from engineering programs",
      "cells": [
-      ["yes", "Yes"],
+      ["no", "No"],
       ["unlisted", "Not listed"],
-      ["unlisted", "Not listed"],
-      ["unlisted", "Not listed"]
+      ["part", "Listed for the older Pro only"],
+      ["yes", "Yes"]
      ]
     },
     {
-     "feature": "Several plates in one project",
-     "note": "",
+     "feature": "Reloads a model you changed elsewhere",
+     "note": "After a change in another program",
      "cells": [
-      ["yes", "Up to 100"],
-      ["part", "Limited in Lite, full in Plus"],
-      ["part", "2 in Basic, 100 in Advanced"],
-      ["yes", "Up to 9"]
+      ["no", "No"],
+      ["yes", "By hand in Lite, by itself in Plus"],
+      ["unlisted", "Not listed"],
+      ["yes", "By hand"]
      ]
     }
    ]
   },
   {
-   "title": "Checking before you print",
+   "title": "Slicing and checking",
    "rows": [
     {
      "feature": "Finds unsupported islands",
@@ -216,6 +431,46 @@
      ]
     },
     {
+     "feature": "Shows walls that are too thin",
+     "note": "",
+     "cells": [
+      ["yes", "Yes, and can thicken them"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Shows print time and resin cost",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["part", "Print time and amount of resin"],
+      ["yes", "Yes"],
+      ["yes", "Yes"]
+     ]
+    },
+    {
+     "feature": "Different settings by height",
+     "note": "",
+     "cells": [
+      ["yes", "Up to 16 zones"],
+      ["unlisted", "Not listed"],
+      ["part", "Paid plans, also by model and by layer area"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Makes up for shrinkage and light bleed",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["part", "For the first layers"],
+      ["yes", "Yes"],
+      ["part", "For the first layers"]
+     ]
+    },
+    {
      "feature": "Opens finished print files",
      "note": "",
      "cells": [
@@ -226,11 +481,21 @@
      ]
     },
     {
+     "feature": "Converts print files for another format",
+     "note": "",
+     "cells": [
+      ["yes", "Yes"],
+      ["no", "No, it doesn't open them"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
      "feature": "Repairs layers in a print file",
      "note": "",
      "cells": [
       ["yes", "Automatic, or fix by fix"],
-      ["unlisted", "Not listed"],
+      ["no", "No, it doesn't open them"],
       ["part", "By hand, in Advanced"],
       ["unlisted", "Not listed"]
      ]
@@ -240,9 +505,9 @@
      "note": "",
      "cells": [
       ["yes", "Yes"],
-      ["unlisted", "Not listed"],
+      ["part", "Test models to open"],
       ["part", "Test parts to download"],
-      ["part", "For the SL1 and SL1S"]
+      ["part", "Ready-made files for the SL1 and SL1S"]
      ]
     },
     {
@@ -267,7 +532,7 @@
       ["yes", "Yes"],
       ["unlisted", "Not listed"],
       ["unlisted", "Not listed"],
-      ["unlisted", "Not listed"]
+      ["part", "A gallery for your own shapes, without folders"]
      ]
     },
     {
@@ -277,7 +542,7 @@
       ["yes", "Yes, updated by hand"],
       ["part", "Print history"],
       ["part", "Sent files, with ChituManager"],
-      ["unlisted", "Not listed"]
+      ["part", "SL1 and SL1S, with Prusa Connect"]
      ]
     },
     {
@@ -285,7 +550,7 @@
      "note": "",
      "cells": [
       ["yes", "Yes"],
-      ["unlisted", "Not listed"],
+      ["part", "Notes, links and lists on a model"],
       ["unlisted", "Not listed"],
       ["unlisted", "Not listed"]
      ]
@@ -295,7 +560,7 @@
      "note": "",
      "cells": [
       ["no", "No"],
-      ["part", "Plus & Library, €19.99 a month"],
+      ["part", "A few free, the rest for €19.99 a month"],
       ["yes", "ChituHive shop"],
       ["yes", "Printables"]
      ]
@@ -334,6 +599,50 @@
     {
      "title": "Lychee's own comparison with CHITUBOX",
      "url": "https://lychee.co/chitubox-alternative"
+    },
+    {
+     "title": "Languages",
+     "url": "https://docs.mango3d.io/doc/resin-documentation/resin-preferences/configuration-general/"
+    },
+    {
+     "title": "Release notes for 8.0.0",
+     "url": "https://lychee.co/changelogs/lychee-slicer-8-0-0"
+    },
+    {
+     "title": "Release notes for 8.0.5",
+     "url": "https://lychee.co/changelogs/lychee-slicer-8-0-5"
+    },
+    {
+     "title": "Several plates (7.4.2)",
+     "url": "https://lychee.co/changelogs/lychee-slicer-version-7-4-2"
+    },
+    {
+     "title": "Batch tool",
+     "url": "https://support.mango3d.io/support/solutions/articles/79000151888-batch-tool"
+    },
+    {
+     "title": "Hollowing and infill",
+     "url": "https://support.mango3d.io/support/solutions/articles/79000151886-hollowing-2d-hollowing-3d-and-blockers"
+    },
+    {
+     "title": "Printing over Wi-Fi",
+     "url": "https://support.mango3d.io/support/solutions/articles/79000151855-send-prints-to-your-printer-over-wi-fi"
+    },
+    {
+     "title": "Notes on models",
+     "url": "https://support.mango3d.io/support/solutions/articles/79000151880-objects-list-and-object-notes"
+    },
+    {
+     "title": "Test models",
+     "url": "https://lychee.co/library/themes/calibration"
+    },
+    {
+     "title": "Free models",
+     "url": "https://lychee.co/library/free"
+    },
+    {
+     "title": "Compensation for the first layers",
+     "url": "https://docs.mango3d.io/doc/j3d-tech-s-guide-to-resin-printing/print-settings/printing-on-the-plate/"
     }
    ]
   },
@@ -373,12 +682,44 @@
      "url": "https://docs.chitubox.com/en-US/chitubox/latest/risk-detection"
     },
     {
-     "title": "Opening files (Basic guide)",
+     "title": "Opening files and languages (Basic guide)",
      "url": "https://docs.chitubox.com/en-US/chitubox-basic/latest/ui-and-features/menu"
     },
     {
      "title": "Network sending",
      "url": "https://docs.chitubox.com/en-US/chitu-manager/latest/ui-and-features/network-sending"
+    },
+    {
+     "title": "Printer list and file types",
+     "url": "https://docs.chitubox.com/en-US/chitubox/latest/introduction"
+    },
+    {
+     "title": "Account and plans",
+     "url": "https://docs.chitubox.com/chitubox/latest/license-management"
+    },
+    {
+     "title": "Supports",
+     "url": "https://docs.chitubox.com/chitubox/latest/support-your-model"
+    },
+    {
+     "title": "Print settings",
+     "url": "https://docs.chitubox.com/chitubox/latest/configure-print-settings"
+    },
+    {
+     "title": "Ways of slicing",
+     "url": "https://docs.chitubox.com/chitubox/latest/export"
+    },
+    {
+     "title": "Time and cost (Basic guide)",
+     "url": "https://docs.chitubox.com/en-US/chitubox-basic/latest/ui-and-features/preview"
+    },
+    {
+     "title": "Watching a print",
+     "url": "https://docs.chitubox.com/chitu-manager/latest/ui-and-features/operations"
+    },
+    {
+     "title": "Privacy",
+     "url": "https://www.chitubox.com/en/article/law/privacy"
     }
    ]
   },
@@ -428,6 +769,58 @@
     {
      "title": "Opening SL1 files",
      "url": "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.3.0-alpha1"
+    },
+    {
+     "title": "EasyPrint on tablets",
+     "url": "https://help.prusa3d.com/article/easyprint_898029"
+    },
+    {
+     "title": "Languages (page for version 2.7.4)",
+     "url": "https://www.prusa3d.com/page/pruslicer_424/"
+    },
+    {
+     "title": "File formats",
+     "url": "https://help.prusa3d.com/article/supported-file-formats_1772"
+    },
+    {
+     "title": "Repair",
+     "url": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205"
+    },
+    {
+     "title": "Painting supports",
+     "url": "https://help.prusa3d.com/article/paint-on-supports_168584"
+    },
+    {
+     "title": "SVG tool",
+     "url": "https://help.prusa3d.com/article/svg-embossing-tool_686167"
+    },
+    {
+     "title": "Shape Gallery",
+     "url": "https://help.prusa3d.com/article/shape-gallery_301453"
+    },
+    {
+     "title": "Subtracting shapes",
+     "url": "https://help.prusa3d.com/article/negative-volume_238503"
+    },
+    {
+     "title": "Reload from disk",
+     "url": "https://help.prusa3d.com/article/reload-from-disk_120427"
+    },
+    {
+     "title": "Watching the SL1 and SL1S",
+     "url": "https://help.prusa3d.com/article/prusalink-sl1-sl1s_146094"
+    },
+    {
+     "title": "Prusa Connect and the SL1",
+     "url": "https://help.prusa3d.com/article/prusa-connect-and-prusalink-explained_302608"
+    },
+    {
+     "title": "Print queue",
+     "url": "https://blog.prusa3d.com/prusa-connect-a-network-solution-for-remote-control-of-3d-printers_90364/"
+    },
+    {
+     "title": "First layers (2.2.0)",
+     "url": "https://blog.prusa3d.com/prusaslicer-2-2-0-is-out-hollowing-support-for-3rd-party-printers-and-more_32728/"
     }
    ]
   }

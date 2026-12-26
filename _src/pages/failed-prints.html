@@ -1,0 +1,80 @@
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="{{root}}guides/">Guides</a></p>
+    <h1>Why did my resin print fail?</h1>
+    <p class="lead">Find what you see below. Each one has the likely cause, what to change, and where to look in UVox Studio.</p>
+  </div>
+</header>
+
+<article class="wrap guide">
+  <aside class="note warn"><b>Before you print again</b><p>Bits of a failed print may be stuck to the film or floating in the resin, and the next print would press them against the screen. Put on gloves, lift out any pieces, pour the resin through a filter and look at the film for dents and holes.</p></aside>
+
+  <div class="jump" style="justify-content:flex-start;margin:0 0 10px"><a href="#plate">Nothing on the plate</a><a href="#supports">Came off its supports</a><a href="#height">Stops at one height</a><a href="#hollow">Hollow model</a><a href="#details">Soft or swollen details</a><a href="#file">File won't open</a></div>
+
+  <h2 id="plate">Nothing stuck to the plate</h2>
+  <p>The first layers didn't hold, and the print is usually a flat pancake on the film.</p>
+  <ul class="ticks">
+    <li><b>Level the plate again.</b> This is the most common cause. Clean the plate first, because old resin on it is enough to tilt it.</li>
+    <li><b>Warm the resin.</b> Cold resin is thick and cures badly. Most like about 20 to 25 °C, and the bottle says what yours needs.</li>
+    <li><b>Give the first layers more light.</b> Raise <b>Bottom Exposure</b> in your resin's settings, a few seconds at a time.</li>
+  </ul>
+
+  <h2 id="supports">The model came off its supports</h2>
+  <p>The raft and some supports are on the plate, and the rest is on the film. Something pulled harder than the tips could hold.</p>
+  <ul class="ticks">
+    <li><b>Turn the model.</b> A large flat area facing the plate pulls hardest. Press <b>Automate</b> with <b>Auto-Orient Parts</b> ticked, or tilt it yourself.</li>
+    <li><b>Add support where it let go.</b> Paint that spot with <b>Force</b> in the Support Brush and generate the supports again.</li>
+    <li><b>Check the exposure.</b> Tips that are under-cured break early. <a href="{{root}}guides/exposure/">Find your exact exposure</a> first.</li>
+    <li><b>If it keeps happening with different models,</b> your tips are too thin for that resin. <a href="{{root}}guides/support-test/">Print a support test</a> to find the size that holds.</li>
+  </ul>
+
+  <h2 id="height">It always stops at the same height</h2>
+  <p>When the same model fails twice at the same height, the cause is usually in the file. Measure how far the print got.</p>
+  <ul class="ticks">
+    <li><b>Look for an island there.</b> Slice the plate, open the <b>Slice Inspector</b> and go to that layer. An island starts with nothing under it, so it floats off and takes other parts with it.</li>
+    <li><b>Look for a heavy layer.</b> The <b>Peel-Area Curve</b> in Diagnostics shows how big each layer is. A peak at that height means the plate has to pull much harder there.</li>
+    <li><b>Go easier on that part.</b> Turn the model for a lower peak, or add a <b>Height Zone</b> with a longer wait and a slower lift just there.</li>
+  </ul>
+  <figure class="frame" data-full="{{root}}assets/img/diagnostics.webp"><img src="{{root}}assets/img/diagnostics.webp" width="1600" height="1000" alt="Diagnostics with the support check, the Peel-Area Curve and other angles to choose from" loading="lazy" /></figure>
+
+  <h2 id="hollow">A hollow model cracked, dented or let go</h2>
+  <p>A hollow shape that opens towards the plate works like a suction cup, and resin that stays inside can split the model weeks later.</p>
+  <ul class="ticks">
+    <li><b>Add holes near the plate.</b> <b>Suction Vents</b> in Diagnostics lists the places. <b>Place Holes</b> marks them for you.</li>
+    <li><b>Give it two holes at least,</b> so that air can go in while the resin runs out.</li>
+    <li><b>Make the wall thicker.</b> 2 mm is a good start, and a lattice inside keeps large flat walls stiff.</li>
+    <li><b>Wash and cure the inside too</b> before you close the holes.</li>
+  </ul>
+
+  <h2 id="details">The details are wrong</h2>
+  <table class="map">
+    <thead><tr><th scope="col">You see</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Soft, thin or missing details</th><td>Under-cured. Raise <b>Normal Exposure</b> in small steps.</td></tr>
+      <tr><th scope="row">Swollen details, closed holes</th><td>Over-cured. Lower <b>Normal Exposure</b> in small steps.</td></tr>
+      <tr><th scope="row">Only the bottom flares out</th><td>The long first layers do that. Switch on <b>Elephant's Foot Inset</b> in the Slice Inspector's auto-repair, or lift the model on supports.</td></tr>
+      <tr><th scope="row">Pegs don't fit their holes</th><td>Set a negative <b>Hole Wall Offset</b> in your resin's settings, which makes holes a little bigger.</td></tr>
+      <tr><th scope="row">Small loose bits in the resin</th><td>Tiny specks in the layers. <b>Active Pixel Auto-Repair</b> in the Slice Inspector takes them out before you print.</td></tr>
+      <tr><th scope="row">Lines or steps all round at one height</th><td>Often the printer, not the file: a loose plate, a worn film, or a pause during the print.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:20px">One <a href="{{root}}guides/exposure/">exposure test</a> answers the first two rows better than guessing.</p>
+
+  <h2 id="file">The printer won't open the file</h2>
+  <ul class="ticks">
+    <li><b>Check the printer you picked.</b> Even printers with similar names can need different files. The <a href="{{root}}printers/">Printers page</a> shows the file type for each.</li>
+    <li><b>Try another USB stick,</b> formatted as FAT32 and not too large. Many printers can't read other formats.</li>
+    <li><b>Try a small file.</b> If that opens, the big one may not have been copied completely. Eject the stick before you pull it out.</li>
+  </ul>
+
+  <h2 id="before">Catch it before it prints</h2>
+  <p>Most of these can be seen before any resin is used. Open <b>Diagnostics</b> after you add supports, and look for <b>PASS</b>. After slicing, the <b>Slice Inspector</b> checks the finished file, also one from another slicer.</p>
+</article>
+
+<div class="wrap">
+  <div class="download center">
+    <h2>Check your next print first</h2>
+    <p class="sub">UVox Studio looks for islands, suction cups and heavy layers. Free for Windows and Linux.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="{{root}}download/">Download UVox Studio</a></div>
+  </div>
+</div>
