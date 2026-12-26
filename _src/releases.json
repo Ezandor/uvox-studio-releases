@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.74",
+    "title": "A backup that looks after itself",
+    "text": "Choose a folder on another drive, and UVox keeps a second copy of your models, projects, print files, printers and settings there. Get one deleted model back, or everything on a new computer. All settings are now in one window with a search, and the menu is shorter."
+  },
+  {
+    "version": "0.73",
+    "title": "Small layers go faster, large ones gentler",
+    "text": "The plate no longer has to rise equally far after every layer. Small layers can be lifted less, large ones slower, and UVox shows where and how much time it saves. A small test print finds the right lift for your resin. You can also put two resin profiles side by side."
+  },
+  {
+    "version": "0.72",
+    "title": "Crowded plates without tangled supports",
+    "text": "Supports now go round the other models on the plate and their supports. Move a part and anything that touches turns red, with buttons to move the models apart or give those supports another way down."
+  },
+  {
+    "version": "0.71",
+    "title": "From slicing to the printer in one press",
+    "text": "Save to USB Stick copies a print file, checks the copy and ejects the stick for you. And when a model finishes downloading, UVox asks whether to add it to your Library."
+  },
+  {
     "version": "0.70",
     "title": "Let your stronger computer do the work",
     "text": "Working on a small laptop? UVox can now show you the studio of a stronger computer at home, and bring you back to your own whenever you like. Tablets get finger controls, and big models open faster over Wi-Fi."

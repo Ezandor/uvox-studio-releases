@@ -101,6 +101,16 @@
      ]
     },
     {
+     "feature": "Backs up models, projects and settings to another drive by itself",
+     "note": "",
+     "cells": [
+      ["yes", "Yes, checks each copy and keeps deleted files for a while"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
      "feature": "Languages",
      "note": "",
      "cells": [
@@ -143,6 +153,16 @@
       ["part", "Plus, on some printers"],
       ["yes", "On some printers, with ChituManager"],
       ["part", "To the SL1 and SL1S"]
+     ]
+    },
+    {
+     "feature": "Saves to a USB stick and ejects it",
+     "note": "",
+     "cells": [
+      ["yes", "Yes, and checks the copy first"],
+      ["unlisted", "Not listed"],
+      ["part", "Saves to one. Ejecting isn't listed"],
+      ["yes", "Yes"]
      ]
     },
     {
@@ -218,6 +238,26 @@
       ["yes", "Yes, with more settings in Plus"],
       ["yes", "Yes"],
       ["yes", "Yes"]
+     ]
+    },
+    {
+     "feature": "Supports keep clear of other models",
+     "note": "Also after you move a model",
+     "cells": [
+      ["yes", "Yes, and of their supports"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Warns when a support is too close to its model",
+     "note": "",
+     "cells": [
+      ["yes", "Yes, and looks for another way down"],
+      ["part", "In Plus"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
      ]
     },
     {
@@ -461,6 +501,16 @@
      ]
     },
     {
+     "feature": "Lifts that follow the size of each layer",
+     "note": "",
+     "cells": [
+      ["yes", "Shorter on small layers, slower on large ones"],
+      ["unlisted", "Not listed"],
+      ["part", "Paid plans, with a profile for each range of areas"],
+      ["part", "Two steps, for Prusa's own printers"]
+     ]
+    },
+    {
      "feature": "Makes up for shrinkage and light bleed",
      "note": "",
      "cells": [
@@ -674,6 +724,10 @@
      "url": "https://docs.chitubox.com/en-US/chitubox/latest/installation"
     },
     {
+     "title": "First steps, with saving to a USB stick",
+     "url": "https://docs.chitubox.com/en-US/chitubox/latest/quick-start"
+    },
+    {
      "title": "Model editing",
      "url": "https://docs.chitubox.com/en-US/chitubox/latest/model-editing"
     },
@@ -714,6 +768,10 @@
      "url": "https://docs.chitubox.com/en-US/chitubox-basic/latest/ui-and-features/preview"
     },
     {
+     "title": "Slice modes (Pro)",
+     "url": "https://docs.chitubox.com/en-US/chitubox-pro/latest/slice/slice-mode"
+    },
+    {
      "title": "Watching a print",
      "url": "https://docs.chitubox.com/chitu-manager/latest/ui-and-features/operations"
     },
@@ -729,6 +787,10 @@
     {
      "title": "Product page",
      "url": "https://www.prusa3d.com/p/prusaslicer/"
+    },
+    {
+     "title": "Saving to a USB stick",
+     "url": "https://help.prusa3d.com/article/export-sd-usb-flash-drive_120549"
     },
     {
      "title": "Resin guides",
@@ -805,6 +867,10 @@
     {
      "title": "Reload from disk",
      "url": "https://help.prusa3d.com/article/reload-from-disk_120427"
+    },
+    {
+     "title": "Layer separation by area on the SL1",
+     "url": "https://help.prusa3d.com/article/custom-print-profiles-sl1-sl1s_702872"
     },
     {
      "title": "Watching the SL1 and SL1S",
