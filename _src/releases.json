@@ -1,5 +1,10 @@
 [
   {
+    "version": "0.74.2",
+    "title": "Change a model, keep its supports",
+    "text": "Did you change a model in Blender or another program after making its supports? UVox notices the new file and offers to reload it. The supports that still fit stay, and new places get their own. Edits in the Model Editor keep the supports too."
+  },
+  {
     "version": "0.74",
     "title": "A backup that looks after itself",
     "text": "Choose a folder on another drive, and UVox keeps a second copy of your models, projects, print files, printers and settings there. Get one deleted model back, or everything on a new computer. All settings are now in one window with a search, and the menu is shorter."

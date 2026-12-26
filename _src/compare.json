@@ -439,7 +439,7 @@
      "feature": "Reloads a model you changed elsewhere",
      "note": "After a change in another program",
      "cells": [
-      ["no", "No"],
+      ["yes", "Asks when the file changes, and keeps the supports that still fit"],
       ["yes", "By hand in Lite, by itself in Plus"],
       ["unlisted", "Not listed"],
       ["yes", "By hand"]
