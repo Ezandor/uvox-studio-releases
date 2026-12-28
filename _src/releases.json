@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.75.1",
+    "title": "Easier to use, with a search for everything",
+    "text": "Press Ctrl+K and type what you need, and UVox takes you to that tool, setting or Help page. Warnings now have a button that puts the problem right, and each thing has one plain name throughout the app. You can also hide a part to reach what is behind it, and on a tablet UVox fills the whole screen."
+  },
+  {
+    "version": "0.75",
+    "title": "Open STEP files from your CAD program",
+    "text": "Drop a .step file from SOLIDWORKS, Fusion or FreeCAD onto UVox and it opens at the right size, with no export to STL first. If it holds several parts, you choose whether they come as one model or side by side. Change the part in CAD, save it, and UVox offers to reload it with your supports."
+  },
+  {
     "version": "0.74.8",
     "title": "A tidier Library and safer USB sticks",
     "text": "A Library card now shows the newest version of a model, and supports on their own no longer clutter it. Save to USB Stick asks which stick first, can fill several at once, and ejects each one when you say so. Aiming a support past others is easier too: the ones in front turn clear in a smooth circle."

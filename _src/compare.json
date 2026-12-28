@@ -429,7 +429,7 @@
      "feature": "Opens STEP files",
      "note": "The usual files from engineering programs",
      "cells": [
-      ["no", "No"],
+      ["yes", "Yes, and asks what to do with several parts"],
       ["unlisted", "Not listed"],
       ["part", "Listed for the older Pro only"],
       ["yes", "Yes"]
