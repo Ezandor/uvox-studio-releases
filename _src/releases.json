@@ -1,5 +1,10 @@
 [
   {
+    "version": "0.74.8",
+    "title": "A tidier Library and safer USB sticks",
+    "text": "A Library card now shows the newest version of a model, and supports on their own no longer clutter it. Save to USB Stick asks which stick first, can fill several at once, and ejects each one when you say so. Aiming a support past others is easier too: the ones in front turn clear in a smooth circle."
+  },
+  {
     "version": "0.74.7",
     "title": "More printers, and screen calibration with a ruler",
     "text": "Adds Phrozen .prz support (Mini 8K S, Mighty 12K, Mega 8K S, Mega 8K V2 and Revo models including the new Sonic Mighty Revo 16K MAX), 15 more Anycubic printers from Photon Zero to Photon P1 Max, and the Elegoo Jupiter SE (.goo). You can also calibrate your screen for Real Size (1:1) by holding a physical ruler against a 100 mm, 150 mm or 4 in on-screen bar as well as a bank card."
