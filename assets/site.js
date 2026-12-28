@@ -164,6 +164,8 @@
   // How printers are searched: every word has to be in the name, with or without its spaces and dashes
   const searchText = (name) => { const t = name.toLowerCase(); return `${t} ${t.replace(/[^a-z0-9]/g, "")}`; };
   const searchWords = (typed) => typed.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  // A number starts where a number starts: "Saturn 2" is not the "Saturn 4 Ultra 12K".
+  const found = (text, words) => words.every((w) => (/^\d/.test(w) ? new RegExp(`(^|\\D)${w}`).test(text) : text.includes(w)));
 
   // Home page: type a printer and see at once whether it is built in
   const check = $("prnCheck");
@@ -185,7 +187,7 @@
       const words = searchWords(check.value);
       const typed = words.join("");
       if (typed.length < 2) { said.replaceChildren(); return; }
-      const hits = all.filter((p) => words.every((w) => p.text.includes(w)));
+      const hits = all.filter((p) => found(p.text, words));
       const exact = hits.filter((p) => [p.full, p.name].some((n) => n.toLowerCase().replace(/[^a-z0-9]/g, "") === typed));
       const first = hits.length === 1 ? hits : exact;
       const rest = hits.filter((p) => !first.includes(p));
@@ -193,7 +195,7 @@
       if (!hits.length && /^formlabs|^form[1-4]|halotx1/.test(typed)) {
         out.push(line("maybe", bold("Sorry, not this one."), " It only reads a file type that UVox Studio can't write."));
       } else if (!hits.length) {
-        out.push(line("maybe", bold("Not built in, but it may still work."), " If it reads one of the file types below, you can ", link("printers/#custom", "add it yourself"), "."));
+        out.push(line("maybe", bold("Not built in."), " If it reads one of the file types below, you can ", link("printers/#custom", "add it yourself"), ". Printers that need an encrypted .ctb file don't work yet."));
       }
       if (rest.length) {
         const names = document.createElement("div");
@@ -239,7 +241,7 @@
         let here = 0;
         rows.forEach(({ row, btn, list, text }) => {
           const ok = (!brand.value || brand.value === body.dataset.brand)
-            && (!type.value || type.value === row.dataset.type) && words.every((w) => text.includes(w));
+            && (!type.value || type.value === row.dataset.type) && found(text, words);
           row.hidden = !ok;
           if (btn) list.hidden = !ok || btn.getAttribute("aria-expanded") !== "true";
           if (ok) here += 1;

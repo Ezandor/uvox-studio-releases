@@ -24,7 +24,7 @@
     <div class="stats reveal">
       <div class="stat"><b>{{printer_count}}</b><span>printers built in</span></div>
       <div class="stat"><b>22</b><span>Model Editor tools</span></div>
-      <div class="stat"><b>18</b><span>print file types</span></div>
+      <div class="stat"><b>{{format_count}}</b><span>print file types</span></div>
       <div class="stat"><b>Free</b><span>no account, adverts or paid plan</span></div>
     </div>
   </div>
@@ -42,12 +42,13 @@
     <div class="formats reveal">
       <span class="chip"><b>.ctb</b>Elegoo, Phrozen, EPAX and more</span>
       <span class="chip"><b>.goo</b>Newer Elegoo</span>
-      <span class="chip"><b>12 types, .pwmo to .pm7m</b>Anycubic</span>
+      <span class="chip"><b>.prz</b>Newer Phrozen</span>
+      <span class="chip"><b>26 types, .pw0 to .pp1m</b>Anycubic</span>
       <span class="chip"><b>.cxdlp / .cxdlpv4</b>Creality HALOT</span>
       <span class="chip"><b>.sl1 / .sl1s</b>Prusa</span>
       <span class="chip"><b>.cbddlp</b>Older ChiTu boards</span>
     </div>
-    <p class="fineprint reveal">Make a small test print first. The Anycubic and Creality file types were checked with UVtools, but not yet on a printer.</p>
+    <p class="fineprint reveal">Make a small test print first. The Phrozen .prz, Anycubic and Creality file types were checked with a second reader, but not yet on a real printer.</p>
   </div>
   <script type="application/json" id="prnData">{{printer_json}}</script>
 </section>

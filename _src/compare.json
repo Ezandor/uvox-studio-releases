@@ -524,7 +524,7 @@
      "feature": "Opens finished print files",
      "note": "",
      "cells": [
-      ["yes", "18 file types"],
+      ["yes", "{{format_count}} file types"],
       ["no", "No, it recommends UVtools"],
       ["yes", "Yes"],
       ["part", "SL1 files, turned back into a model"]

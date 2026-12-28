@@ -43,7 +43,7 @@ PAGES = {
                  "Everything in UVox Studio: a model library, 22 Model Editor tools, automatic orientation and tree "
                  "supports, print checks, a layer-by-layer Slice Inspector and print queues.", True),
     "printers": ("printers", "Supported resin printers: Elegoo, Anycubic, Phrozen, Creality | UVox Studio",
-                 "Check whether UVox Studio works with your resin printer. Search over 100 built-in printers by name, "
+                 "Check whether UVox Studio works with your resin printer. Search the built-in printers by name, "
                  "with build volume, screen resolution, pixel size and print file type.", True),
     "compare": ("compare", "UVox Studio vs Lychee, CHITUBOX and PrusaSlicer for resin printing",
                 "An honest comparison of UVox Studio, Lychee Slicer, CHITUBOX and PrusaSlicer for resin printing: "
@@ -82,9 +82,9 @@ NAV = [("features/", "Features", "features"), ("printers/", "Printers", "printer
 PARENT = {k: "guides" for k in ("first-print", "switching", "exposure", "support-test", "devices", "failed-prints")}  # the menu item a page belongs to
 
 PRINTERS = [p for p in CATALOG if p["model_id"] != "custom"]
-BRANDS_FIRST = ["Elegoo", "Anycubic", "Phrozen", "Creality", "UniFormation"]
+BRANDS_FIRST = ["Elegoo", "Anycubic", "Phrozen", "Creality"]
 # Printers whose own file type is in doubt (HANDOVER.md, "Formats still open").
-UNSURE = {"mini8ks", "reflex", "halotmagepro", "halotmages"}
+UNSURE: set[str] = set()
 
 
 def asset_version(name: str) -> str:
@@ -246,6 +246,7 @@ def build_page(key: str) -> str:
         "compare_short": compare_short(compare), "compare_sources": compare_sources(compare),
         "compare_checked": html.escape(compare["checked"]),
         "printer_rows": printer_rows(), "printer_json": printer_json(), "printer_count": str(len(PRINTERS)), "brand_count": str(len(brands())),
+        "format_count": str(len(FORMATS)),
         "brand_options": options(brands()),
         "type_options": options([f for f in FORMATS if any(p["format"] == f for p in PRINTERS)], "."),
         "css_v": asset_version("site.css"), "js_v": asset_version("site.js"),
