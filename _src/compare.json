@@ -1,5 +1,5 @@
 {
- "checked": "23 to 26 December 2026",
+ "checked": "23 to 28 December 2026",
  "apps": [
   "UVox Studio",
   "Lychee Slicer",
@@ -450,6 +450,16 @@
   {
    "title": "Slicing and checking",
    "rows": [
+    {
+     "feature": "One list of checks before slicing",
+     "note": "Fit, mid-air starts, supports, trapped resin, licences and drive space together",
+     "cells": [
+      ["yes", "Yes, with a button to fix each"],
+      ["part", "Separate detectors, such as islands and suction cups"],
+      ["part", "Separate detection of overhangs, islands, cavities and collisions"],
+      ["unlisted", "Not listed"]
+     ]
+    },
     {
      "feature": "Finds unsupported islands",
      "note": "",

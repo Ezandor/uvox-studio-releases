@@ -1,5 +1,10 @@
 [
   {
+    "version": "0.75.2",
+    "title": "Is the plate ready to print?",
+    "text": "The Create Print File window now looks over your plate and lists what would spoil the print: parts off the plate or in mid-air, trapped resin, supports in the way and more. Each line has a button that puts it right. Meant to be like that? Dismiss it, and UVox only warns again when you change the part."
+  },
+  {
     "version": "0.75.1",
     "title": "Easier to use, with a search for everything",
     "text": "Press Ctrl+K and type what you need, and UVox takes you to that tool, setting or Help page. Warnings now have a button that puts the problem right, and each thing has one plain name throughout the app. You can also hide a part to reach what is behind it, and on a tablet UVox fills the whole screen."
