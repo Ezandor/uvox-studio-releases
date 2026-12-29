@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.78.4",
+    "title": "Choose the pose after printing",
+    "text": "Cut off an arm or a head and give it an ellipsoid joint: a smooth nub on the body, and an open cavity that tilts and turns over it. Nothing has to snap in, so nothing breaks. After a cut into several pieces, a list takes you from seam to seam. And hold one button in the Model Editor to see your model as it was before the edits."
+  },
+  {
+    "version": "0.78.3",
+    "title": "Every part says its name",
+    "text": "Thirty little arms and legs look much the same after washing. UVox can now write a number or the name of the part on each raft, in raised letters, wherever there is room between the supports. Want something else on one of them? Right-click the part and type it."
+  },
+  {
+    "version": "0.78.2",
+    "title": "Prepare one, then all the others",
+    "text": "Got one miniature just right? Copy its preparation and paste it onto the others: they are hollowed, turned and supported the same way, in one go. Save it as a preset for next time. You can also fill the rest of the plate with copies of a part, and line parts up or space them evenly with one press."
+  },
+  {
     "version": "0.78.0",
     "title": "A bad spot? Print around it",
     "text": "A dead spot on the screen or a scratch in the film doesn't have to stop you. Mark it on your printer's plate, and Arrange lays your parts around it; whatever is still over it turns red. Not sure where it is? Print the new plate map and click the squares that came out badly."

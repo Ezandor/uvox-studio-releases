@@ -311,6 +311,36 @@
      ]
     },
     {
+     "feature": "Prepares other models like one you have done",
+     "note": "Hollowing, turn, supports and lift height",
+     "cells": [
+      ["yes", "Copied from the model, or saved as a preset"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Fills the plate with copies of a model",
+     "note": "With its supports, around what is there already",
+     "cells": [
+      ["yes", "Yes, and says how many fit first"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
+     "feature": "Writes on each raft which part it is",
+     "note": "To tell the parts of a kit apart after washing",
+     "cells": [
+      ["yes", "Names, numbers or your own text, where there is room"],
+      ["unlisted", "Not listed"],
+      ["part", "A label you place on the model yourself"],
+      ["part", "A text you place on the model yourself"]
+     ]
+    },
+    {
      "feature": "Several plates in one project",
      "note": "",
      "cells": [
