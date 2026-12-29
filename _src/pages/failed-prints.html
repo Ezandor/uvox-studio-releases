@@ -9,6 +9,8 @@
 <article class="wrap guide">
   <aside class="note warn"><b>Before you print again</b><p>Bits of a failed print may be stuck to the film or floating in the resin, and the next print would press them against the screen. Put on gloves, lift out any pieces, pour the resin through a filter and look at the film for dents and holes.</p></aside>
 
+  <aside class="note"><b>UVox Studio can help you look</b><p>Slide the print to <b>Removed</b> in the Print Queue and choose <b>Failed…</b>. Pick the picture that looks like your print, and UVox names the likely cause, checks how your other prints with that resin went, and offers one change at a time.</p></aside>
+
   <div class="jump" style="justify-content:flex-start;margin:0 0 10px"><a href="#plate">Nothing on the plate</a><a href="#supports">Came off its supports</a><a href="#height">Stops at one height</a><a href="#hollow">Hollow model</a><a href="#details">Soft or swollen details</a><a href="#file">File won't open</a></div>
 
   <h2 id="plate">Nothing stuck to the plate</h2>
@@ -23,15 +25,16 @@
   <p>The raft and some supports are on the plate, and the rest is on the film. Something pulled harder than the tips could hold.</p>
   <ul class="ticks">
     <li><b>Turn the model.</b> A large flat area facing the plate pulls hardest. Press <b>Automate</b> with <b>Auto-Orient Parts</b> ticked, or tilt it yourself.</li>
-    <li><b>Add support where it let go.</b> Paint that spot with <b>Force</b> in the Support Brush and generate the supports again.</li>
+    <li><b>Add support where it let go.</b> In the <b>Print History</b>, press <b>What Went Wrong?</b> and then <b>Mark the Places…</b> Paint the spots, look at the supports UVox would add, and press <b>Add Them</b>. The other supports stay as they are.</li>
     <li><b>Check the exposure.</b> Tips that are under-cured break early. <a href="{{root}}guides/exposure/">Find your exact exposure</a> first.</li>
     <li><b>If it keeps happening with different models,</b> your tips are too thin for that resin. <a href="{{root}}guides/support-test/">Print a support test</a> to find the size that holds.</li>
   </ul>
+  <figure class="frame" data-full="{{root}}assets/img/failed-places.webp"><img src="{{root}}assets/img/failed-places.webp" width="1600" height="1000" alt="Failed Places: the tip of an arm painted orange on a supported model, with dots and lines where nine new supports would go" loading="lazy" /></figure>
 
   <h2 id="height">It always stops at the same height</h2>
   <p>When the same model fails twice at the same height, the cause is usually in the file. Measure how far the print got.</p>
   <ul class="ticks">
-    <li><b>Look for an island there.</b> Slice the plate, open the <b>Slice Inspector</b> and go to that layer. An island starts with nothing under it, so it floats off and takes other parts with it.</li>
+    <li><b>Look for an island there.</b> Slice the plate, open the <b>Slice Inspector</b> and go to that layer. An island starts with nothing under it, so it floats off and takes other parts with it. <b>Add Support</b> beside the island takes you to its spot on the model.</li>
     <li><b>Look for a heavy layer.</b> The <b>Peel-Area Curve</b> in Diagnostics shows how big each layer is. A peak at that height means the plate has to pull much harder there.</li>
     <li><b>Go easier on that part.</b> Turn the model for a lower peak, or add a <b>Height Zone</b> with a longer wait and a slower lift just there.</li>
   </ul>

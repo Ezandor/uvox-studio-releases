@@ -1,5 +1,30 @@
 [
   {
+    "version": "0.77.0",
+    "title": "See the gaps while you move a part",
+    "text": "Drag a part and lines show how many millimetres are left to its neighbours and to the edge of the plate: green for enough room, amber for tight, red for an overlap. And you can switch perspective off, on the plate and in the Model Editor, so that equal lengths look equal and parts are easy to line up."
+  },
+  {
+    "version": "0.76.3",
+    "title": "From an island to its support",
+    "text": "The Slice Inspector finds a piece that starts in mid-air, and one press now takes you to that very spot on the model, where you add a support. Slice again and the island is gone. Large print files also open much sooner: one with 1,275 layers is checked in a few seconds."
+  },
+  {
+    "version": "0.76.2",
+    "title": "Fix supports with one button",
+    "text": "Now and then a support goes through the model it holds. Fix All finds each one another way down, or moves its tip by up to a millimetre. You can also select supports by group, such as all the heavy ones or all the islands, and change them together. And supports for hollow models are ready much sooner."
+  },
+  {
+    "version": "0.76.1",
+    "title": "Paint where a print let go",
+    "text": "Did a print come off its supports? Paint the spots where it let go, and UVox adds stronger supports just there. You see them before anything changes, and the rest of the model keeps the supports it has."
+  },
+  {
+    "version": "0.76",
+    "title": "What went wrong?",
+    "text": "Take a print off the queue and UVox asks how it came out. If it failed, pick the picture that looks like yours: UVox names the likely cause, looks at how your other prints with that resin went, and offers one change at a time, with a button to put it back. It also keeps the plate, so you can open a past print just as it was."
+  },
+  {
     "version": "0.75.2",
     "title": "Is the plate ready to print?",
     "text": "The Create Print File window now looks over your plate and lists what would spoil the print: parts off the plate or in mid-air, trapped resin, supports in the way and more. Each line has a button that puts it right. Meant to be like that? Dismiss it, and UVox only warns again when you change the part."

@@ -254,7 +254,7 @@
      "feature": "Warns when a support is too close to its model",
      "note": "",
      "cells": [
-      ["yes", "Yes, and looks for another way down"],
+      ["yes", "Yes, and one button fixes those that go through it"],
       ["part", "In Plus"],
       ["unlisted", "Not listed"],
       ["unlisted", "Not listed"]
@@ -298,6 +298,16 @@
       ["part", "Limited in Lite, up to 49 in Plus"],
       ["part", "2 in Basic, 100 in Advanced"],
       ["yes", "Up to 9"]
+     ]
+    },
+    {
+     "feature": "Shows the gaps while you move a part",
+     "note": "",
+     "cells": [
+      ["yes", "To its neighbours and the edge of the plate"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
      ]
     },
     {
@@ -464,7 +474,7 @@
      "feature": "Finds unsupported islands",
      "note": "",
      "cells": [
-      ["yes", "Yes"],
+      ["yes", "Yes, and takes you from the sliced layer to the spot on the model"],
       ["yes", "Yes"],
       ["yes", "Yes"],
       ["part", "Adds supports to them automatically"]
@@ -606,6 +616,36 @@
      ]
     },
     {
+     "feature": "Keeps track of how prints came out",
+     "note": "",
+     "cells": [
+      ["yes", "Good or failed, counted for each resin"],
+      ["yes", "History with notes and ratings"],
+      ["part", "Print records, with ChituManager"],
+      ["part", "SL1 and SL1S, with Prusa Connect"]
+     ]
+    },
+    {
+     "feature": "Helps after a failed print",
+     "note": "",
+     "cells": [
+      ["yes", "Names the likely cause and offers the change"],
+      ["part", "A guide in its documentation"],
+      ["part", "A guide in its documentation"],
+      ["part", "A guide in its documentation"]
+     ]
+    },
+    {
+     "feature": "Opens the plate of an earlier print again",
+     "note": "As it was, without saving a project",
+     "cells": [
+      ["yes", "The last 40"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
      "feature": "Projects with tasks and shopping lists",
      "note": "",
      "cells": [
@@ -671,6 +711,14 @@
     {
      "title": "Release notes for 8.0.5",
      "url": "https://lychee.co/changelogs/lychee-slicer-8-0-5"
+    },
+    {
+     "title": "Print history",
+     "url": "https://support.mango3d.io/support/solutions/articles/79000151882-3d-printing-history"
+    },
+    {
+     "title": "Failed prints",
+     "url": "https://docs.mango3d.io/doc/troubleshooting-print-failures/"
     },
     {
      "title": "Several plates (7.4.2)",
@@ -742,6 +790,14 @@
      "url": "https://docs.chitubox.com/en-US/chitubox/latest/model-editing"
     },
     {
+     "title": "Failed prints",
+     "url": "https://docs.chitubox.com/en-US/academy/all-you-need-to-know-about-failed-printing"
+    },
+    {
+     "title": "Print records in ChituManager",
+     "url": "https://docs.chitubox.com/en-US/chitu-manager/latest/ui-and-features/operations"
+    },
+    {
      "title": "Risk detection",
      "url": "https://docs.chitubox.com/en-US/chitubox/latest/risk-detection"
     },
@@ -809,6 +865,14 @@
     {
      "title": "Supports",
      "url": "https://help.prusa3d.com/article/tree-supports_1515"
+    },
+    {
+     "title": "A resin print that doesn't stick",
+     "url": "https://help.prusa3d.com/article/first-layer-does-not-stick-sl1-sl1s_1944"
+    },
+    {
+     "title": "Print history in Prusa Connect",
+     "url": "https://blog.prusa3d.com/prusa-connect-a-network-solution-for-remote-control-of-3d-printers_90364/"
     },
     {
      "title": "Hollowing",
