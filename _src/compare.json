@@ -1,5 +1,5 @@
 {
- "checked": "23 to 28 December 2026",
+ "checked": "23 to 29 December 2026",
  "apps": [
   "UVox Studio",
   "Lychee Slicer",
@@ -221,6 +221,26 @@
      ]
     },
     {
+     "feature": "Turns the side you want to look its best up",
+     "note": "In automatic orientation",
+     "cells": [
+      ["yes", "Paint it, and supports keep off it too"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed"],
+      ["unlisted", "Not listed. It offers three goals, one of them best surface quality"]
+     ]
+    },
+    {
+     "feature": "Shows overhangs on the model",
+     "note": "",
+     "cells": [
+      ["yes", "In colour, while you turn it or all the time"],
+      ["yes", "In colour, with Overhang Mode"],
+      ["part", "As a list to go through one by one"],
+      ["unlisted", "Not listed"]
+     ]
+    },
+    {
      "feature": "Painting where supports go or stay off",
      "note": "",
      "cells": [
@@ -298,6 +318,16 @@
       ["part", "Limited in Lite, up to 49 in Plus"],
       ["part", "2 in Basic, 100 in Advanced"],
       ["yes", "Up to 9"]
+     ]
+    },
+    {
+     "feature": "Leaves a bad spot of the plate empty",
+     "note": "A dead spot on the screen, a scratch in the film",
+     "cells": [
+      ["yes", "Any spot, for each printer, and a test print to find it"],
+      ["unlisted", "Not listed"],
+      ["part", "Only along the edges of the screen"],
+      ["unlisted", "Not listed"]
      ]
     },
     {
@@ -751,6 +781,14 @@
     {
      "title": "Compensation for the first layers",
      "url": "https://docs.mango3d.io/doc/j3d-tech-s-guide-to-resin-printing/print-settings/printing-on-the-plate/"
+    },
+    {
+     "title": "Ways to look at a model",
+     "url": "https://doc.mango3d.io/doc/resin-documentation/resin-3d-view/view-options/"
+    },
+    {
+     "title": "Turning a model",
+     "url": "https://docs.mango3d.io/doc/resin-documentation/resin-layout/rotate/"
     }
    ]
   },
@@ -826,6 +864,10 @@
      "url": "https://docs.chitubox.com/chitubox/latest/configure-print-settings"
     },
     {
+     "title": "Leaving out the edges of the screen (Pro)",
+     "url": "https://docs.chitubox.com/en-US/chitubox-pro/v1.4.1/setting-up/configure-print-parameters"
+    },
+    {
      "title": "Ways of slicing",
      "url": "https://docs.chitubox.com/chitubox/latest/export"
     },
@@ -844,6 +886,10 @@
     {
      "title": "Privacy",
      "url": "https://www.chitubox.com/en/article/law/privacy"
+    },
+    {
+     "title": "Orientation and layout",
+     "url": "https://docs.chitubox.com/en-US/chitubox/latest/orientation-and-layout"
     }
    ]
   },
@@ -961,6 +1007,10 @@
     {
      "title": "First layers (2.2.0)",
      "url": "https://blog.prusa3d.com/prusaslicer-2-2-0-is-out-hollowing-support-for-3rd-party-printers-and-more_32728/"
+    },
+    {
+     "title": "Orientation of resin prints",
+     "url": "https://help.prusa3d.com/article/object-orientation_1658"
     }
    ]
   }

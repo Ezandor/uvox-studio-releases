@@ -63,7 +63,7 @@
 
   <aside class="note"><b>UVox Studio can help you look</b><p>Slide the print to <b>Removed</b> in the Print Queue and choose <b>Failed…</b>. Pick the picture that looks like your print, and UVox names the likely cause, checks how your other prints with that resin went, and offers one change at a time.</p></aside>
 
-  <div class="jump" style="justify-content:flex-start;margin:0 0 10px"><a href="#plate">Nothing on the plate</a><a href="#supports">Came off its supports</a><a href="#height">Stops at one height</a><a href="#hollow">Hollow model</a><a href="#details">Soft or swollen details</a><a href="#file">File won't open</a></div>
+  <div class="jump" style="justify-content:flex-start;margin:0 0 10px"><a href="#plate">Nothing on the plate</a><a href="#supports">Came off its supports</a><a href="#height">Stops at one height</a><a href="#spot">Always the same spot</a><a href="#hollow">Hollow model</a><a href="#details">Soft or swollen details</a><a href="#file">File won't open</a></div>
 
   <h2 id="plate">Nothing stuck to the plate</h2>
   <p>The first layers didn't hold, and the print is usually a flat pancake on the film.</p>
@@ -76,7 +76,8 @@
   <h2 id="supports">The model came off its supports</h2>
   <p>The raft and some supports are on the plate, and the rest is on the film. Something pulled harder than the tips could hold.</p>
   <ul class="ticks">
-    <li><b>Turn the model.</b> A large flat area facing the plate pulls hardest. Press <b>Automate</b> with <b>Auto-Orient Parts</b> ticked, or tilt it yourself.</li>
+    <li><b>Turn the model.</b> A large flat area facing the plate pulls hardest. Press <b>Automate</b> with <b>Auto-Orient Parts</b> ticked, or tilt it yourself. While you turn it, red shows what needs supports.</li>
+    <li><b>Take off some paint.</b> Did you paint large areas <b>Keep-Out</b> or <b>Best Side</b>? Then supports had few places left. <b>What Went Wrong?</b> says so when it was a quarter or more, and <b>Show the Paint</b> opens the plate with the Eraser.</li>
     <li><b>Add support where it let go.</b> In the <b>Print History</b>, press <b>What Went Wrong?</b> and then <b>Mark the Places…</b> Paint the spots, look at the supports UVox would add, and press <b>Add Them</b>. The other supports stay as they are.</li>
     <li><b>Check the exposure.</b> Tips that are under-cured break early. <a href="../../guides/exposure/">Find your exact exposure</a> first.</li>
     <li><b>If it keeps happening with different models,</b> your tips are too thin for that resin. <a href="../../guides/support-test/">Print a support test</a> to find the size that holds.</li>
@@ -91,6 +92,14 @@
     <li><b>Go easier on that part.</b> Turn the model for a lower peak, or add a <b>Height Zone</b> with a longer wait and a slower lift just there.</li>
   </ul>
   <figure class="frame" data-full="../../assets/img/diagnostics.webp"><img src="../../assets/img/diagnostics.webp" width="1600" height="1000" alt="Diagnostics with the support check, the Peel-Area Curve and other angles to choose from" loading="lazy" /></figure>
+
+  <h2 id="spot">It always goes wrong at the same spot of the plate</h2>
+  <p>Different models, but the hole or the rough patch is always in the same place? Then the screen may have a dead spot there, or the film a scratch.</p>
+  <ul class="ticks">
+    <li><b>Clean first.</b> Look at the film and the screen for hardened resin and dirt.</li>
+    <li><b>Find the exact place.</b> In your printer's settings, press <b>Print a Plate Map…</b> and click the squares that came out badly.</li>
+    <li><b>Print around it</b> until you change the part. The place is now an area to leave empty, and <b>Arrange</b> lays your models around it.</li>
+  </ul>
 
   <h2 id="hollow">A hollow model cracked, dented or let go</h2>
   <p>A hollow shape that opens towards the plate works like a suction cup, and resin that stays inside can split the model weeks later.</p>
