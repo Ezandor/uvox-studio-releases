@@ -1,5 +1,10 @@
 [
   {
+    "version": "0.80.0",
+    "title": "See your print from bottom to top",
+    "text": "A new strip beside your plate shows how much is printed at every height, and marks what needs a look: closed cavities, large layers and, after slicing, islands. Press a mark and the model is cut open right there. And Quick Search (Ctrl+K) now does things as well: type “hollow 2, copy 5, arrange” and it does all three, one after the other."
+  },
+  {
     "version": "0.78.4",
     "title": "Choose the pose after printing",
     "text": "Cut off an arm or a head and give it an ellipsoid joint: a smooth nub on the body, and an open cavity that tilts and turns over it. Nothing has to snap in, so nothing breaks. After a cut into several pieces, a list takes you from seam to seam. And hold one button in the Model Editor to see your model as it was before the edits."
